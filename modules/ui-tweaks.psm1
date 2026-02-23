@@ -1,0 +1,165 @@
+# modules/ui-tweaks.psm1
+# UI and quality of life module: Explorer defaults, classic context menu, taskbar cleanup, Edge suppression, dark mode.
+# Uses Write-Status from common.psm1 and Set-RegistryTweak from registry.psm1 (loaded by orchestrator).
+
+# --- Private: Set-ExplorerDefaults ---
+
+function Set-ExplorerDefaults {
+    Write-Status -Status "INFO" -Message "Applying Explorer defaults"
+
+    $explorerAdvancedPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+
+    # Show file extensions
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "HideFileExt" -Value 0 `
+        -Description "Show file extensions"
+
+    # Show hidden files and folders
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "Hidden" -Value 1 `
+        -Description "Show hidden files and folders"
+
+    # Expand navigation pane to current folder
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "NavPaneExpandToCurrentFolder" -Value 1 `
+        -Description "Expand nav pane to current folder"
+
+    # Show full path in title bar
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\CabinetState" `
+        -Name "FullPath" -Value 1 -Description "Show full path in title bar"
+
+    # Classic right-click context menu (Win 11 trick, safe no-op on Win 10)
+    $contextMenuGuid = "{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
+    $contextMenuPath = "HKCU:\Software\Classes\CLSID\$contextMenuGuid\InprocServer32"
+    try {
+        if (Test-Path $contextMenuPath) {
+            $currentDefault = (Get-ItemProperty -Path $contextMenuPath -Name "(Default)" -ErrorAction SilentlyContinue)."(Default)"
+            if ($currentDefault -eq "") {
+                Write-Status -Status "SKIP" -Message "Classic right-click context menu" -Detail "Already set"
+                return
+            }
+        }
+        New-Item -Path $contextMenuPath -Force | Out-Null
+        Set-ItemProperty -Path $contextMenuPath -Name "(Default)" -Value "" -Force
+        Write-Status -Status "DONE" -Message "Classic right-click context menu"
+    }
+    catch {
+        Write-Status -Status "FAIL" -Message "Classic right-click context menu" -Detail $_.Exception.Message
+    }
+}
+
+# --- Private: Set-TaskbarDefaults ---
+
+function Set-TaskbarDefaults {
+    Write-Status -Status "INFO" -Message "Cleaning up taskbar"
+
+    $explorerAdvancedPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+
+    # Remove Widgets button (Win 11 -- safe no-op on Win 10)
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "TaskbarDa" -Value 0 `
+        -Description "Remove Widgets button from taskbar"
+
+    # Remove Chat/Teams button (Win 11 -- safe no-op on Win 10)
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "TaskbarMn" -Value 0 `
+        -Description "Remove Chat/Teams button from taskbar"
+
+    # Note: Search and Task View are intentionally preserved (user decision)
+}
+
+# --- Private: Suppress-EdgeNagging ---
+
+function Suppress-EdgeNagging {
+    Write-Status -Status "INFO" -Message "Suppressing Edge nagging and bloat"
+
+    $edgePolicyPath = "HKLM:\SOFTWARE\Policies\Microsoft\Edge"
+
+    # First-run experience
+    Set-RegistryTweak -Path $edgePolicyPath -Name "HideFirstRunExperience" -Value 1 `
+        -Description "Hide Edge first run experience"
+
+    # Default browser nag
+    Set-RegistryTweak -Path $edgePolicyPath -Name "DefaultBrowserSettingsCampaignEnabled" -Value 0 `
+        -Description "Disable Edge default browser campaign"
+
+    # Sidebar
+    Set-RegistryTweak -Path $edgePolicyPath -Name "StandaloneHubsSidebarEnabled" -Value 0 `
+        -Description "Disable Edge standalone sidebar"
+
+    # Startup boost (background processes)
+    Set-RegistryTweak -Path $edgePolicyPath -Name "StartupBoostEnabled" -Value 0 `
+        -Description "Disable Edge startup boost"
+
+    # Sign-in prompts
+    Set-RegistryTweak -Path $edgePolicyPath -Name "BrowserSignin" -Value 0 `
+        -Description "Disable Edge sign-in prompts"
+
+    # Copilot in Edge
+    Set-RegistryTweak -Path $edgePolicyPath -Name "CopilotPageContext" -Value 0 `
+        -Description "Disable Copilot page context in Edge"
+    Set-RegistryTweak -Path $edgePolicyPath -Name "NewTabPageBingChatEnabled" -Value 0 `
+        -Description "Disable Bing Chat on Edge new tab"
+    Set-RegistryTweak -Path $edgePolicyPath -Name "Microsoft365CopilotChatIconEnabled" -Value 0 `
+        -Description "Disable Microsoft 365 Copilot chat icon in Edge"
+
+    # Collections
+    Set-RegistryTweak -Path $edgePolicyPath -Name "EdgeCollectionsEnabled" -Value 0 `
+        -Description "Disable Edge Collections"
+
+    # New tab content
+    Set-RegistryTweak -Path $edgePolicyPath -Name "NewTabPageContentEnabled" -Value 0 `
+        -Description "Disable Edge new tab page content"
+    Set-RegistryTweak -Path $edgePolicyPath -Name "NewTabPageHideDefaultTopSites" -Value 1 `
+        -Description "Hide default top sites on Edge new tab"
+
+    # Recommendations
+    Set-RegistryTweak -Path $edgePolicyPath -Name "ShowRecommendationsEnabled" -Value 0 `
+        -Description "Disable Edge recommendations"
+
+    # Recommended policies (shopping, rewards, sidebar)
+    $edgeRecommendedPath = "$edgePolicyPath\Recommended"
+    Set-RegistryTweak -Path $edgeRecommendedPath -Name "EdgeShoppingAssistantEnabled" -Value 0 `
+        -Description "Disable Edge shopping assistant"
+    Set-RegistryTweak -Path $edgeRecommendedPath -Name "ShowMicrosoftRewards" -Value 0 `
+        -Description "Disable Microsoft Rewards in Edge"
+    Set-RegistryTweak -Path $edgeRecommendedPath -Name "HubsSidebarEnabled" -Value 0 `
+        -Description "Disable Edge hubs sidebar"
+}
+
+# --- Private: Set-DarkMode ---
+
+function Set-DarkMode {
+    Write-Status -Status "INFO" -Message "Setting dark mode"
+
+    $themePath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+
+    # Dark mode for system UI (taskbar, action center)
+    Set-RegistryTweak -Path $themePath -Name "SystemUsesLightTheme" -Value 0 `
+        -Description "Dark mode for system UI"
+
+    # Dark mode for apps
+    Set-RegistryTweak -Path $themePath -Name "AppsUseLightTheme" -Value 0 `
+        -Description "Dark mode for apps"
+}
+
+# --- Private: Restart-ExplorerShell ---
+
+function Restart-ExplorerShell {
+    Write-Status -Status "INFO" -Message "Restarting Explorer to apply UI changes"
+    Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Seconds 2
+    if (-not (Get-Process -Name explorer -ErrorAction SilentlyContinue)) {
+        Start-Process explorer.exe
+    }
+    Write-Status -Status "DONE" -Message "Explorer restarted"
+}
+
+# --- Exported: Invoke-UITweaks ---
+
+function Invoke-UITweaks {
+    [CmdletBinding()]
+    param()
+    Set-ExplorerDefaults
+    Set-TaskbarDefaults
+    Suppress-EdgeNagging
+    Set-DarkMode
+    Restart-ExplorerShell
+}
+
+Export-ModuleMember -Function Invoke-UITweaks
