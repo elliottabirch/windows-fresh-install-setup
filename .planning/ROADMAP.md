@@ -12,7 +12,7 @@ This roadmap transforms a fresh Windows 11 install into a fully configured gamin
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Framework Adaptation** - Adapt pulled orchestrator and module system; establish idempotency patterns and restore point creation
+- [x] **Phase 1: Framework Adaptation** - Adapt pulled orchestrator and module system; establish idempotency patterns and restore point creation
 - [ ] **Phase 2: Debloating** - Remove preinstalled bloatware, Copilot, Widgets, Cortana, Bing, OneDrive, and silent app installs
 - [ ] **Phase 3: Privacy and Telemetry** - Disable telemetry collection, tracking services, advertising ID, and telemetry scheduled tasks
 - [ ] **Phase 4: UI and Quality of Life** - Restore classic context menu, clean up Explorer/Start/Taskbar, suppress Edge annoyances, set dark mode
@@ -168,7 +168,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Framework Adaptation | 1/2 | In Progress | - |
+| 1. Framework Adaptation | 2/2 | Complete | 2026-02-23 |
 | 2. Debloating | 0/? | Not started | - |
 | 3. Privacy and Telemetry | 0/? | Not started | - |
 | 4. UI and Quality of Life | 0/? | Not started | - |

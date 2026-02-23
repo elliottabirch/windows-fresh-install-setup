@@ -9,28 +9,28 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 
 ## Current Position
 
-Phase: 1 of 9 (Framework Adaptation)
-Plan: 1 of 2 in current phase
-Status: Executing
-Last activity: 2026-02-23 -- Plan 01-01 complete (flatten repo, registry helpers, modules.json v2)
+Phase: 1 of 9 (Framework Adaptation) -- COMPLETE
+Plan: 2 of 2 in current phase
+Status: Phase Complete
+Last activity: 2026-02-23 -- Plan 01-02 complete (module split, stubs, orchestrator rewrite)
 
-Progress: [#.........] 5%
+Progress: [##........] 10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 3 min
-- Total execution time: 0.05 hours
+- Total plans completed: 2
+- Average duration: 4 min
+- Total execution time: 0.13 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Framework Adaptation | 1 | 3 min | 3 min |
+| 1. Framework Adaptation | 2 | 8 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min
+- Last 5 plans: 3 min, 5 min
 - Trend: baseline
 
 *Updated after each plan completion*
@@ -53,6 +53,9 @@ Recent decisions affecting current work:
 - [Phase 1]: Remove Xbox Game Bar (user uses ShadowPlay/RTSS). Remove setup.sh. Full cleanup of old refs.
 - [Plan 01-01]: Moved Test-RegistryValue to registry.psm1 alongside Set-RegistryTweak (pair together, reduce coupling).
 - [Plan 01-01]: modules.json v2 uses both order integer (sort key) and depends array (validation).
+- [Plan 01-02]: Split hardening.psm1 by concern area: debloat/privacy/ui-tweaks, each exports one Invoke-* function.
+- [Plan 01-02]: System check reduced to WinGet and PS version only (other tools installed BY setup, not prerequisites).
+- [Plan 01-02]: Restore point created at orchestrator level before any module runs, not per-module.
 
 ### Pending Todos
 
@@ -67,5 +70,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-23
-Stopped at: Completed 01-01-PLAN.md
+Stopped at: Completed 01-02-PLAN.md (Phase 1 complete)
 Resume file: .planning/phases/01-framework-adaptation/.continue-here.md

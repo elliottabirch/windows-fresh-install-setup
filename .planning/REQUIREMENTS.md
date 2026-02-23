@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **FRMW-01**: Pull orchestrator framework from windows-dev-setup (setup.ps1, lib/common.psm1, lib/menu.psm1, lib/checkpoint.psm1, config/modules.json) and adapt for this repo `[EXISTING]`
 - [x] **FRMW-02**: Module registry (modules.json) updated with all new modules for this repo
-- [ ] **FRMW-03**: All modules follow existing patterns: self-elevating, idempotent, status output via Write-Status, Set-RegistryTweak for registry changes
+- [x] **FRMW-03**: All modules follow existing patterns: self-elevating, idempotent, status output via Write-Status, Set-RegistryTweak for registry changes
 
 ### Debloating
 
@@ -87,7 +87,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Configuration Management
 
-- [ ] **CONF-01**: Script creates automatic system restore point before any modifications begin `[EXISTING]`
+- [x] **CONF-01**: Script creates automatic system restore point before any modifications begin `[EXISTING]`
 - [ ] **CONF-02**: Script exports per-component registry backup before each change category (stored in repo) `[NEW]`
 - [ ] **CONF-03**: Repo contains app config backup/restore manifest listing known config file paths per application (AppData, etc.) `[NEW]`
 - [ ] **CONF-04**: Script restores application configs from backup location on E: drive `[NEW]`
@@ -96,7 +96,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **UPDT-01**: Script or scheduled task detects when Windows Update has reverted debloating/privacy/UI changes `[NEW]`
 - [ ] **UPDT-02**: Remediation re-applies all registry tweaks, service disables, and bloatware removal idempotently `[NEW]`
-- [ ] **UPDT-03**: All scripts are designed to be idempotent (check current state before applying, safe to re-run) `[EXISTING pattern -- Set-RegistryTweak already idempotent]`
+- [x] **UPDT-03**: All scripts are designed to be idempotent (check current state before applying, safe to re-run) `[EXISTING pattern -- Set-RegistryTweak already idempotent]`
 
 ### Manual Steps & Checklists
 
@@ -154,7 +154,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | FRMW-01 | Phase 1: Framework Adaptation | Complete |
 | FRMW-02 | Phase 1: Framework Adaptation | Complete |
-| FRMW-03 | Phase 1: Framework Adaptation | Pending |
+| FRMW-03 | Phase 1: Framework Adaptation | Complete |
 | DBLT-01 | Phase 2: Debloating | Pending |
 | DBLT-02 | Phase 2: Debloating | Pending |
 | DBLT-03 | Phase 2: Debloating | Pending |
@@ -198,13 +198,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GAME-05 | Phase 7: Gaming Optimization | Pending |
 | GAME-06 | Phase 7: Gaming Optimization | Pending |
 | GAME-07 | Phase 7: Gaming Optimization | Pending |
-| CONF-01 | Phase 1: Framework Adaptation | Pending |
+| CONF-01 | Phase 1: Framework Adaptation | Complete |
 | CONF-02 | Phase 8: Configuration Backup and Checklists | Pending |
 | CONF-03 | Phase 8: Configuration Backup and Checklists | Pending |
 | CONF-04 | Phase 8: Configuration Backup and Checklists | Pending |
 | UPDT-01 | Phase 9: Post-Update Remediation | Pending |
 | UPDT-02 | Phase 9: Post-Update Remediation | Pending |
-| UPDT-03 | Phase 1: Framework Adaptation | Pending |
+| UPDT-03 | Phase 1: Framework Adaptation | Complete |
 | MANL-01 | Phase 5: Program Installation | Pending |
 | MANL-02 | Phase 8: Configuration Backup and Checklists | Pending |
 | MANL-03 | Phase 8: Configuration Backup and Checklists | Pending |
