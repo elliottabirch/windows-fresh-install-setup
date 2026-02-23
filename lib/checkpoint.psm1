@@ -1,5 +1,5 @@
-# windows/lib/checkpoint.psm1
-# Reboot checkpoint management for the Windows setup tool.
+# lib/checkpoint.psm1
+# Reboot checkpoint management for the Windows Fresh Install Setup tool.
 # Provides scheduled task registration and JSON state persistence for
 # resuming setup after a Windows reboot (e.g., after WSL2 installation).
 
@@ -21,7 +21,7 @@ function Register-RebootResume {
         [string[]]$CompletedModules = @()
     )
 
-    $setupRoot = (Resolve-Path (Join-Path (Join-Path $PSScriptRoot "..") "..")).Path
+    $setupRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
     $statePath = Join-Path $setupRoot ".setup-state.json"
 
     # Build state object
@@ -37,13 +37,13 @@ function Register-RebootResume {
     [System.IO.File]::WriteAllText($statePath, $json)
 
     # Create a one-time scheduled task to re-launch setup with -Resume
-    $setupScript = Join-Path $setupRoot "windows\setup.ps1"
+    $setupScript = Join-Path $setupRoot "setup.ps1"
     $action = New-ScheduledTaskAction -Execute "PowerShell.exe" `
         -Argument "-ExecutionPolicy Bypass -NoProfile -File `"$setupScript`" -Resume"
     $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-    Register-ScheduledTask -TaskName "DevSetup-Resume" -Action $action -Trigger $trigger `
-        -Settings $settings -Description "Resume dev setup after reboot" -Force | Out-Null
+    Register-ScheduledTask -TaskName "FreshInstallSetup-Resume" -Action $action -Trigger $trigger `
+        -Settings $settings -Description "Resume Fresh Install Setup after reboot" -Force | Out-Null
 
     Write-Host ""
     Write-Host "Setup will resume automatically after reboot." -ForegroundColor Cyan
@@ -55,9 +55,9 @@ function Remove-RebootResume {
     .SYNOPSIS
     Removes the scheduled task and deletes the state file.
     #>
-    $setupRoot = (Resolve-Path (Join-Path (Join-Path $PSScriptRoot "..") "..")).Path
+    $setupRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
-    Unregister-ScheduledTask -TaskName "DevSetup-Resume" -Confirm:$false -ErrorAction SilentlyContinue
+    Unregister-ScheduledTask -TaskName "FreshInstallSetup-Resume" -Confirm:$false -ErrorAction SilentlyContinue
     Remove-Item (Join-Path $setupRoot ".setup-state.json") -ErrorAction SilentlyContinue
 }
 
@@ -69,7 +69,7 @@ function Get-ResumeState {
     .OUTPUTS
     [PSObject] The parsed state object, or $null if no state file exists or version mismatch.
     #>
-    $setupRoot = (Resolve-Path (Join-Path (Join-Path $PSScriptRoot "..") "..")).Path
+    $setupRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
     $statePath = Join-Path $setupRoot ".setup-state.json"
 
     if (-not (Test-Path $statePath)) {

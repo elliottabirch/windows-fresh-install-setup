@@ -1,6 +1,6 @@
-# windows/lib/menu.psm1
-# Menu display and input handling for the Windows setup tool.
-# Provides grouped module listing with platform tags and status reflection.
+# lib/menu.psm1
+# Menu display and input handling for the Windows Fresh Install Setup tool.
+# Provides grouped module listing with status reflection.
 
 function Show-Menu {
     <#
@@ -12,25 +12,19 @@ function Show-Menu {
 
     .PARAMETER Status
     Hashtable mapping module IDs to their current status (DONE/SKIP/FAIL).
-
-    .PARAMETER CurrentPlatform
-    The current platform string (e.g., "windows").
     #>
     param(
         [Parameter(Mandatory)]
         [array]$Modules,
 
         [Parameter(Mandatory)]
-        [hashtable]$Status,
-
-        [Parameter(Mandatory)]
-        [string]$CurrentPlatform
+        [hashtable]$Status
     )
 
     Clear-Host
     Write-Host ""
     Write-Host "  ========================================" -ForegroundColor Cyan
-    Write-Host "    Dev Setup - Windows" -ForegroundColor Cyan
+    Write-Host "    Windows Fresh Install Setup" -ForegroundColor Cyan
     Write-Host "  ========================================" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "  0. Run all modules" -ForegroundColor White
@@ -46,32 +40,25 @@ function Show-Menu {
             Write-Host "  [$currentGroup]" -ForegroundColor DarkCyan
         }
 
-        if ($mod.platform -ne $CurrentPlatform) {
-            # Cross-platform module: show as unavailable
-            $platformLabel = "$($mod.platform) only"
-            Write-Host "     $($mod.name) " -ForegroundColor DarkGray -NoNewline
-            Write-Host "[$platformLabel]" -ForegroundColor DarkGray
-        } else {
-            # Current platform module: show with status and number
-            $statusTag = $Status[$mod.id]
+        # Show module with status and number
+        $statusTag = $Status[$mod.id]
 
-            if ($statusTag) {
-                $tagColor = switch ($statusTag) {
-                    "DONE" { "Green" }
-                    "SKIP" { "Yellow" }
-                    "FAIL" { "Red" }
-                    default { "White" }
-                }
-                $tagText = "[$statusTag]"
-                Write-Host "  $displayIndex. " -ForegroundColor White -NoNewline
-                Write-Host "$tagText " -ForegroundColor $tagColor -NoNewline
-                Write-Host "$($mod.name)" -ForegroundColor White
-            } else {
-                Write-Host "  $displayIndex. $($mod.name)" -ForegroundColor White
+        if ($statusTag) {
+            $tagColor = switch ($statusTag) {
+                "DONE" { "Green" }
+                "SKIP" { "Yellow" }
+                "FAIL" { "Red" }
+                default { "White" }
             }
-
-            $displayIndex++
+            $tagText = "[$statusTag]"
+            Write-Host "  $displayIndex. " -ForegroundColor White -NoNewline
+            Write-Host "$tagText " -ForegroundColor $tagColor -NoNewline
+            Write-Host "$($mod.name)" -ForegroundColor White
+        } else {
+            Write-Host "  $displayIndex. $($mod.name)" -ForegroundColor White
         }
+
+        $displayIndex++
     }
 
     Write-Host ""
@@ -87,21 +74,15 @@ function Get-ModuleSelection {
     .PARAMETER Modules
     Array of module objects from the registry.
 
-    .PARAMETER CurrentPlatform
-    The current platform string (e.g., "windows").
-
     .OUTPUTS
     [string] The validated selection: "Q", "0", or a module number string.
     #>
     param(
         [Parameter(Mandatory)]
-        [array]$Modules,
-
-        [Parameter(Mandatory)]
-        [string]$CurrentPlatform
+        [array]$Modules
     )
 
-    $selectableCount = @($Modules | Where-Object { $_.platform -eq $CurrentPlatform }).Count
+    $selectableCount = $Modules.Count
 
     do {
         $input = Read-Host "  Select option"
