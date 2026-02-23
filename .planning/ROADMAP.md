@@ -33,11 +33,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Running a single module via the orchestrator creates a system restore point before making any changes
   3. Each module follows the idempotent pattern: running it twice produces the same result with no errors or side effects
   4. The module registry (modules.json) lists all modules for this repo and the orchestrator discovers them
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md -- Flatten repo structure, extract registry helpers to lib/registry.psm1, create modules.json v2
+- [ ] 01-02-PLAN.md -- Split hardening.psm1 into 3 modules, create 5 stubs, rewrite orchestrator with restore point and run-all
 
 ### Phase 2: Debloating
 **Goal**: All preinstalled bloatware, unwanted system features (Copilot, Widgets, Cortana, Bing), and silent app delivery mechanisms are removed from a fresh install
