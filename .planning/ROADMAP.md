@@ -168,7 +168,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Framework Adaptation | 2/2 | Complete | 2026-02-23 |
+| 1. Framework Adaptation | 2/2 | Complete    | 2026-02-23 |
 | 2. Debloating | 0/? | Not started | - |
 | 3. Privacy and Telemetry | 0/? | Not started | - |
 | 4. UI and Quality of Life | 0/? | Not started | - |
