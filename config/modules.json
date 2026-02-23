@@ -1,31 +1,92 @@
 {
-    "version": 1,
+    "version": 2,
     "modules": [
         {
-            "id": "stub-windows",
-            "name": "Test Module (Windows)",
+            "id": "debloat",
+            "name": "Debloating",
             "group": "System",
-            "platform": "windows",
-            "script": "windows/modules/stub.psm1",
-            "function": "Invoke-Stub",
+            "phase": 2,
+            "order": 10,
+            "depends": [],
+            "script": "modules/debloat.psm1",
+            "function": "Invoke-Debloat",
+            "requiresAdmin": true
+        },
+        {
+            "id": "privacy",
+            "name": "Privacy & Telemetry",
+            "group": "System",
+            "phase": 3,
+            "order": 20,
+            "depends": [],
+            "script": "modules/privacy.psm1",
+            "function": "Invoke-Privacy",
+            "requiresAdmin": true
+        },
+        {
+            "id": "ui-tweaks",
+            "name": "UI & Quality of Life",
+            "group": "System",
+            "phase": 4,
+            "order": 30,
+            "depends": ["debloat"],
+            "script": "modules/ui-tweaks.psm1",
+            "function": "Invoke-UITweaks",
+            "requiresAdmin": true
+        },
+        {
+            "id": "install",
+            "name": "Program Installation",
+            "group": "Setup",
+            "phase": 5,
+            "order": 40,
+            "depends": ["debloat"],
+            "script": "modules/install.psm1",
+            "function": "Invoke-Install",
+            "requiresAdmin": true
+        },
+        {
+            "id": "edrive",
+            "name": "E: Drive Re-Registration",
+            "group": "Setup",
+            "phase": 6,
+            "order": 50,
+            "depends": ["install"],
+            "script": "modules/edrive.psm1",
+            "function": "Invoke-EDrive",
+            "requiresAdmin": true
+        },
+        {
+            "id": "gaming",
+            "name": "Gaming Optimization",
+            "group": "Performance",
+            "phase": 7,
+            "order": 60,
+            "depends": ["install"],
+            "script": "modules/gaming.psm1",
+            "function": "Invoke-Gaming",
+            "requiresAdmin": true
+        },
+        {
+            "id": "config-backup",
+            "name": "Configuration Backup & Restore",
+            "group": "Configuration",
+            "phase": 8,
+            "order": 70,
+            "depends": ["install"],
+            "script": "modules/config-backup.psm1",
+            "function": "Invoke-ConfigBackup",
             "requiresAdmin": false
         },
         {
-            "id": "stub-macos",
-            "name": "Test Module (macOS)",
-            "group": "System",
-            "platform": "macos",
-            "script": "macos/modules/stub.sh",
-            "function": "run_stub",
-            "requiresAdmin": false
-        },
-        {
-            "id": "hardening",
-            "name": "Windows Hardening",
-            "group": "System",
-            "platform": "windows",
-            "script": "windows/modules/hardening.psm1",
-            "function": "Invoke-Hardening",
+            "id": "remediation",
+            "name": "Post-Update Remediation",
+            "group": "Maintenance",
+            "phase": 9,
+            "order": 80,
+            "depends": ["debloat", "privacy", "ui-tweaks"],
+            "script": "modules/remediation.psm1",
+            "function": "Invoke-Remediation",
             "requiresAdmin": true
         }
     ]
