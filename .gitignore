@@ -1,0 +1,16 @@
+# Runtime logs
+logs/
+
+# Setup state file (generated during reboot checkpoint)
+.setup-state.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Machine-specific override files (.gitconfig.local, .zshrc.local, etc.)
+*.local
+
+# Claude Code local settings (not portable)
+dotfiles/claude/settings.local.json

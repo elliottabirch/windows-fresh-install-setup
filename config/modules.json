@@ -1,0 +1,32 @@
+{
+    "version": 1,
+    "modules": [
+        {
+            "id": "stub-windows",
+            "name": "Test Module (Windows)",
+            "group": "System",
+            "platform": "windows",
+            "script": "windows/modules/stub.psm1",
+            "function": "Invoke-Stub",
+            "requiresAdmin": false
+        },
+        {
+            "id": "stub-macos",
+            "name": "Test Module (macOS)",
+            "group": "System",
+            "platform": "macos",
+            "script": "macos/modules/stub.sh",
+            "function": "run_stub",
+            "requiresAdmin": false
+        },
+        {
+            "id": "hardening",
+            "name": "Windows Hardening",
+            "group": "System",
+            "platform": "windows",
+            "script": "windows/modules/hardening.psm1",
+            "function": "Invoke-Hardening",
+            "requiresAdmin": true
+        }
+    ]
+}

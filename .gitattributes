@@ -1,0 +1,20 @@
+# Default: all text files use LF (Unix-style)
+* text=auto eol=lf
+
+# Windows-specific files use CRLF
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary files
+*.png binary
+*.ico binary
+*.ttf binary
+*.otf binary
+
+# Shell scripts explicitly LF
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
