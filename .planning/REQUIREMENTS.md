@@ -1,0 +1,221 @@
+# Requirements: Windows Fresh Install Setup
+
+**Defined:** 2026-02-22
+**Core Value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional — programs installed, bloat removed, settings applied — with a clear checklist for the remaining manual steps.
+
+**Prior Art:** Framework and hardening base pulled from `E:\Code\windows-dev-setup` (lib/, setup.ps1, hardening.psm1). Existing code is marked with `[EXISTING]` — needs review/extension, not rebuild.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Framework (from windows-dev-setup)
+
+- [ ] **FRMW-01**: Pull orchestrator framework from windows-dev-setup (setup.ps1, lib/common.psm1, lib/menu.psm1, lib/checkpoint.psm1, config/modules.json) and adapt for this repo `[EXISTING]`
+- [ ] **FRMW-02**: Module registry (modules.json) updated with all new modules for this repo
+- [ ] **FRMW-03**: All modules follow existing patterns: self-elevating, idempotent, status output via Write-Status, Set-RegistryTweak for registry changes
+
+### Debloating
+
+- [ ] **DBLT-01**: Script removes preinstalled UWP bloatware (Candy Crush, TikTok, Spotify, Clipchamp, Solitaire, News, etc.) and prevents reinstall on new profiles `[EXISTING — review app list for completeness]`
+- [ ] **DBLT-02**: Script removes Copilot and blocks re-installation via Windows Update `[EXISTING]`
+- [ ] **DBLT-03**: Script removes Widgets from taskbar and disables background process `[EXISTING]`
+- [ ] **DBLT-04**: Script disables Cortana and removes background processes `[EXISTING]`
+- [ ] **DBLT-05**: Script disables Bing search integration in Start menu while keeping the search box visible `[EXISTING]`
+- [ ] **DBLT-06**: Script removes or neuters OneDrive (uninstall + remove Explorer nav entry) `[EXISTING]`
+
+### Privacy & Telemetry
+
+- [ ] **PRIV-01**: Script disables Windows diagnostic data / telemetry to minimum level `[EXISTING]`
+- [ ] **PRIV-02**: Script disables DiagTrack (Connected User Experiences) service `[EXISTING]`
+- [ ] **PRIV-03**: Script disables Advertising ID, Activity History, and Tailored Experiences `[EXISTING]`
+- [ ] **PRIV-04**: Script disables location tracking, speech/inking telemetry `[EXISTING]`
+- [ ] **PRIV-05**: Script disables Windows Spotlight / lock screen suggestions and ads `[EXISTING — partial, extend]`
+- [ ] **PRIV-06**: Script disables Delivery Optimization P2P sharing `[NEW]`
+- [ ] **PRIV-07**: Script disables telemetry scheduled tasks (Consolidator, UsbCeip, DmClient, XblGameSaveTask) `[NEW]`
+
+### UI & Quality of Life
+
+- [ ] **UIQO-01**: Script restores classic/full right-click context menu (with 24H2 fallback detection and alternative approach if registry hack is broken) `[EXISTING — extend with 24H2 detection]`
+- [ ] **UIQO-02**: Script enables showing file extensions and hidden files in Explorer `[EXISTING]`
+- [ ] **UIQO-03**: Script removes Gallery, Home, and OneDrive entries from Explorer navigation pane `[EXISTING OneDrive only — extend with Gallery/Home]`
+- [ ] **UIQO-04**: Script sets Explorer default open location to This PC instead of Home `[NEW]`
+- [ ] **UIQO-05**: Script disables folder type auto-detection in Explorer (prevents layout changes for media folders) `[NEW]`
+- [ ] **UIQO-06**: Script removes Recommended section from Start menu `[EXISTING — partial via content delivery, extend]`
+- [ ] **UIQO-07**: Script removes Start menu ads and suggested app promotions `[EXISTING]`
+- [ ] **UIQO-08**: Script removes Task View and Chat/Teams icon from taskbar `[EXISTING Chat only — extend with Task View]`
+- [ ] **UIQO-09**: Script sets taskbar to never combine buttons (show labels) `[NEW]`
+- [ ] **UIQO-10**: Script provides custom pinned app layout for Start menu (after bloatware removal) `[NEW]`
+
+### Edge Suppression
+
+- [ ] **EDGE-01**: Script suppresses Edge first-run experience, default browser nag, sidebar, startup boost, sign-in prompts `[EXISTING]`
+- [ ] **EDGE-02**: Script disables Copilot in Edge, Bing Chat on new tab, Microsoft 365 Copilot icon `[EXISTING]`
+- [ ] **EDGE-03**: Script disables Edge shopping assistant, Microsoft Rewards, collections, new tab content `[EXISTING]`
+
+### Notification & Content Suppression
+
+- [ ] **NOTF-01**: Script disables content delivery, silent app installs, OEM pre-installed apps, and soft landing tips `[EXISTING]`
+- [ ] **NOTF-02**: Script disables all SubscribedContent types (Welcome Experience, tips, suggestions, Timeline) `[EXISTING]`
+
+### Dark Mode
+
+- [ ] **DARK-01**: Script sets dark mode for both system UI and apps `[EXISTING]`
+
+### Program Installation
+
+- [ ] **INST-01**: Script bootstraps winget if not immediately available on fresh install `[NEW]`
+- [ ] **INST-02**: Repo contains version-controlled winget package list (JSON) of all C:-installed programs `[NEW]`
+- [ ] **INST-03**: Script performs bulk silent install of all packages from the winget list `[NEW]`
+- [ ] **INST-04**: Repo contains driver installation checklist with direct download URLs (AMD chipset, NVIDIA GPU, Focusrite, Creative Sound Blaster) `[NEW]`
+
+### E: Drive Re-Registration
+
+- [ ] **EDRV-01**: Script restores PATH environment variable entries for all E:\Utilities programs from a config manifest `[NEW]`
+- [ ] **EDRV-02**: Script adds Windows Defender exclusions for flagged E:\Utilities programs (FanControl/Winring0, etc.) `[NEW]`
+- [ ] **EDRV-03**: Script creates startup entries (registry Run keys or Task Scheduler) for E:\Utilities programs that need auto-start (FanControl, HWiNFO, MSI Afterburner, RTSS) `[NEW]`
+
+### Gaming Optimization
+
+- [ ] **GAME-01**: Script disables VBS / Memory Integrity (Core Isolation) for 5-15% FPS improvement `[NEW]`
+- [ ] **GAME-02**: Script sets power plan to High Performance and verifies Game Mode is enabled `[NEW]`
+- [ ] **GAME-03**: Script disables unnecessary services (SysMain, DiagTrack, Xbox services when not using Xbox) `[NEW — DiagTrack partially covered in PRIV-02]`
+- [ ] **GAME-04**: Script applies SystemResponsiveness (10%) and Win32PrioritySeparation (0x26) registry tweaks `[NEW]`
+- [ ] **GAME-05**: Script or checklist configures NVIDIA Control Panel settings (Power Management, Low Latency Mode, Shader Cache) `[NEW]`
+- [ ] **GAME-06**: Script exports/imports NVIDIA GPU profiles from DRS directory backup `[NEW]`
+- [ ] **GAME-07**: Script or checklist re-points game launcher library paths to D: drive (Steam steamapps, Battle.net scan, Epic manifests) `[NEW]`
+
+### Configuration Management
+
+- [ ] **CONF-01**: Script creates automatic system restore point before any modifications begin `[EXISTING]`
+- [ ] **CONF-02**: Script exports per-component registry backup before each change category (stored in repo) `[NEW]`
+- [ ] **CONF-03**: Repo contains app config backup/restore manifest listing known config file paths per application (AppData, etc.) `[NEW]`
+- [ ] **CONF-04**: Script restores application configs from backup location on E: drive `[NEW]`
+
+### Post-Update Remediation
+
+- [ ] **UPDT-01**: Script or scheduled task detects when Windows Update has reverted debloating/privacy/UI changes `[NEW]`
+- [ ] **UPDT-02**: Remediation re-applies all registry tweaks, service disables, and bloatware removal idempotently `[NEW]`
+- [ ] **UPDT-03**: All scripts are designed to be idempotent (check current state before applying, safe to re-run) `[EXISTING pattern — Set-RegistryTweak already idempotent]`
+
+### Manual Steps & Checklists
+
+- [ ] **MANL-01**: Repo contains checklist for driver installation with download URLs and install order `[NEW]`
+- [ ] **MANL-02**: Repo contains checklist for peripheral software installation (Logitech G Hub, Razer Synapse, SteelSeries GG, Azeron) with download URLs `[NEW]`
+- [ ] **MANL-03**: Repo contains checklist for licensed software installation (Adobe Creative Cloud, IMatch, Lightroom Classic, darktable) `[NEW]`
+- [ ] **MANL-04**: Repo contains checklist for account logins and sync setup (browser profile, VS Code Settings Sync, Steam, Battle.net, Epic) `[NEW — dotfiles in windows-dev-setup cover VS Code/git/shell]`
+- [ ] **MANL-05**: Repo contains checklist for WoW development prerequisites (Lua runtime, AHK v2, Node.js, Python, C++ build tools) `[NEW]`
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### E: Drive Advanced
+
+- **EDRV-04**: File association restoration using SetUserFTA or DISM export/import (complex — UserChoice hash protection)
+- **EDRV-05**: App-specific registry entry re-registration for portable apps with registry dependencies
+
+### Infrastructure
+
+- **INFR-01**: WinGet DSC (Desired State Configuration) YAML manifests for declarative machine state
+- **INFR-02**: Dry-run / preview mode showing what changes would be made without applying
+- **INFR-03**: Multi-machine config overlays (base.json + per-machine overrides when divergence is needed)
+- **INFR-04**: Pre-flight validation (verify drive layout, internet, admin rights, winget, Windows version)
+- **INFR-05**: Windows feature toggle script (enable/disable WSL, Sandbox, VMP for different workflows)
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Custom Windows ISO / MicroWin | Post-install focus; ISOs are fragile across Windows versions |
+| Disabling Windows Defender | Negligible gaming impact per benchmarks; massive security risk |
+| TCP/IP "optimizations" (Nagle, TcpNoDelay, TcpAckFrequency) | Snake oil — debunked for modern networking; zero measurable benefit |
+| Timer resolution hacks (NtSetTimerResolution, HPET changes) | Snake oil — increases power consumption; games manage their own timer |
+| Disabling CPU P-States / frequency scaling | Increases heat/power; modern Ryzen boosts within 1ms; no benefit |
+| RAM "optimization" registry tweaks (ClearPageFile, LargeSystemCache) | Windows XP-era tweaks that hurt modern memory management |
+| Aggressive service disabling beyond specific targets | Breaks Windows Update, Store, Bluetooth, printing unpredictably |
+| Removing Microsoft Store | Required for winget to function; breaks UWP updates |
+| Removing Microsoft Edge | Breaks WebView2 runtime used by Office, Widgets, and dozens of apps |
+| Removing Xbox Game Bar | Breaks game capture, HDR, and game performance overlay |
+| GUI wrapper for scripts | Over-engineering for a personal tool on 2 machines |
+| Full system image backup/restore | Different problem domain; config-as-code is more maintainable |
+| DNS-over-HTTPS setup | User has local DNS resolver; not applicable |
+| Multiple Windows user profiles | No workflow conflicts between use cases |
+| Full dev environment setup | Separate config scripts already exist; this repo handles prerequisites only |
+| Dotfiles management | Stays in windows-dev-setup repo; referenced in checklist only |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FRMW-01 | — | Pending |
+| FRMW-02 | — | Pending |
+| FRMW-03 | — | Pending |
+| DBLT-01 | — | Pending |
+| DBLT-02 | — | Pending |
+| DBLT-03 | — | Pending |
+| DBLT-04 | — | Pending |
+| DBLT-05 | — | Pending |
+| DBLT-06 | — | Pending |
+| PRIV-01 | — | Pending |
+| PRIV-02 | — | Pending |
+| PRIV-03 | — | Pending |
+| PRIV-04 | — | Pending |
+| PRIV-05 | — | Pending |
+| PRIV-06 | — | Pending |
+| PRIV-07 | — | Pending |
+| UIQO-01 | — | Pending |
+| UIQO-02 | — | Pending |
+| UIQO-03 | — | Pending |
+| UIQO-04 | — | Pending |
+| UIQO-05 | — | Pending |
+| UIQO-06 | — | Pending |
+| UIQO-07 | — | Pending |
+| UIQO-08 | — | Pending |
+| UIQO-09 | — | Pending |
+| UIQO-10 | — | Pending |
+| EDGE-01 | — | Pending |
+| EDGE-02 | — | Pending |
+| EDGE-03 | — | Pending |
+| NOTF-01 | — | Pending |
+| NOTF-02 | — | Pending |
+| DARK-01 | — | Pending |
+| INST-01 | — | Pending |
+| INST-02 | — | Pending |
+| INST-03 | — | Pending |
+| INST-04 | — | Pending |
+| EDRV-01 | — | Pending |
+| EDRV-02 | — | Pending |
+| EDRV-03 | — | Pending |
+| GAME-01 | — | Pending |
+| GAME-02 | — | Pending |
+| GAME-03 | — | Pending |
+| GAME-04 | — | Pending |
+| GAME-05 | — | Pending |
+| GAME-06 | — | Pending |
+| GAME-07 | — | Pending |
+| CONF-01 | — | Pending |
+| CONF-02 | — | Pending |
+| CONF-03 | — | Pending |
+| CONF-04 | — | Pending |
+| UPDT-01 | — | Pending |
+| UPDT-02 | — | Pending |
+| UPDT-03 | — | Pending |
+| MANL-01 | — | Pending |
+| MANL-02 | — | Pending |
+| MANL-03 | — | Pending |
+| MANL-04 | — | Pending |
+| MANL-05 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 52 total (21 existing/extend, 31 new)
+- Mapped to phases: 0
+- Unmapped: 52
+
+---
+*Requirements defined: 2026-02-22*
+*Last updated: 2026-02-22 after windows-dev-setup audit*

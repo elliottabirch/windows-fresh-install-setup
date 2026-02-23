@@ -98,6 +98,8 @@ darktable, DBeaver, FanControl, HWiNFO64, IMatch, Microsoft VS Code, MSI Afterbu
 | Hybrid automation | Some installs require manual steps (Adobe, licenses) | — Pending |
 | Same config for both PCs | Similar hardware, same use cases | — Pending |
 | PowerShell as primary scripting language | Native to Windows, no additional dependencies on fresh install | — Pending |
+| Pull framework from windows-dev-setup | Existing repo has battle-tested orchestrator, module system, idempotent registry helpers, checkpoint/resume, and comprehensive hardening module covering ~60% of debloating/privacy/UI requirements. No sense rebuilding. | — Pending |
+| Dotfiles stay in windows-dev-setup | Separation of concerns — this repo is system-level setup, that repo is dev environment config. Referenced in checklists. | — Pending |
 
 ---
-*Last updated: 2026-02-22 after initialization*
+*Last updated: 2026-02-22 after windows-dev-setup audit*
