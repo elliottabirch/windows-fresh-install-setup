@@ -11,8 +11,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Framework (from windows-dev-setup)
 
-- [ ] **FRMW-01**: Pull orchestrator framework from windows-dev-setup (setup.ps1, lib/common.psm1, lib/menu.psm1, lib/checkpoint.psm1, config/modules.json) and adapt for this repo `[EXISTING]`
-- [ ] **FRMW-02**: Module registry (modules.json) updated with all new modules for this repo
+- [x] **FRMW-01**: Pull orchestrator framework from windows-dev-setup (setup.ps1, lib/common.psm1, lib/menu.psm1, lib/checkpoint.psm1, config/modules.json) and adapt for this repo `[EXISTING]`
+- [x] **FRMW-02**: Module registry (modules.json) updated with all new modules for this repo
 - [ ] **FRMW-03**: All modules follow existing patterns: self-elevating, idempotent, status output via Write-Status, Set-RegistryTweak for registry changes
 
 ### Debloating
@@ -152,8 +152,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FRMW-01 | Phase 1: Framework Adaptation | Pending |
-| FRMW-02 | Phase 1: Framework Adaptation | Pending |
+| FRMW-01 | Phase 1: Framework Adaptation | Complete |
+| FRMW-02 | Phase 1: Framework Adaptation | Complete |
 | FRMW-03 | Phase 1: Framework Adaptation | Pending |
 | DBLT-01 | Phase 2: Debloating | Pending |
 | DBLT-02 | Phase 2: Debloating | Pending |

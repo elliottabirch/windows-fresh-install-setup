@@ -36,7 +36,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md -- Flatten repo structure, extract registry helpers to lib/registry.psm1, create modules.json v2
+- [x] 01-01-PLAN.md -- Flatten repo structure, extract registry helpers to lib/registry.psm1, create modules.json v2
 - [ ] 01-02-PLAN.md -- Split hardening.psm1 into 3 modules, create 5 stubs, rewrite orchestrator with restore point and run-all
 
 ### Phase 2: Debloating
@@ -168,7 +168,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Framework Adaptation | 0/? | Not started | - |
+| 1. Framework Adaptation | 1/2 | In Progress | - |
 | 2. Debloating | 0/? | Not started | - |
 | 3. Privacy and Telemetry | 0/? | Not started | - |
 | 4. UI and Quality of Life | 0/? | Not started | - |
