@@ -1,9 +1,9 @@
 # Requirements: Windows Fresh Install Setup
 
 **Defined:** 2026-02-22
-**Core Value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional — programs installed, bloat removed, settings applied — with a clear checklist for the remaining manual steps.
+**Core Value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
 
-**Prior Art:** Framework and hardening base pulled from `E:\Code\windows-dev-setup` (lib/, setup.ps1, hardening.psm1). Existing code is marked with `[EXISTING]` — needs review/extension, not rebuild.
+**Prior Art:** Framework and hardening base pulled from `E:\Code\windows-dev-setup` (lib/, setup.ps1, hardening.psm1). Existing code is marked with `[EXISTING]` -- needs review/extension, not rebuild.
 
 ## v1 Requirements
 
@@ -17,7 +17,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Debloating
 
-- [ ] **DBLT-01**: Script removes preinstalled UWP bloatware (Candy Crush, TikTok, Spotify, Clipchamp, Solitaire, News, etc.) and prevents reinstall on new profiles `[EXISTING — review app list for completeness]`
+- [ ] **DBLT-01**: Script removes preinstalled UWP bloatware (Candy Crush, TikTok, Spotify, Clipchamp, Solitaire, News, etc.) and prevents reinstall on new profiles `[EXISTING -- review app list for completeness]`
 - [ ] **DBLT-02**: Script removes Copilot and blocks re-installation via Windows Update `[EXISTING]`
 - [ ] **DBLT-03**: Script removes Widgets from taskbar and disables background process `[EXISTING]`
 - [ ] **DBLT-04**: Script disables Cortana and removes background processes `[EXISTING]`
@@ -30,20 +30,20 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **PRIV-02**: Script disables DiagTrack (Connected User Experiences) service `[EXISTING]`
 - [ ] **PRIV-03**: Script disables Advertising ID, Activity History, and Tailored Experiences `[EXISTING]`
 - [ ] **PRIV-04**: Script disables location tracking, speech/inking telemetry `[EXISTING]`
-- [ ] **PRIV-05**: Script disables Windows Spotlight / lock screen suggestions and ads `[EXISTING — partial, extend]`
+- [ ] **PRIV-05**: Script disables Windows Spotlight / lock screen suggestions and ads `[EXISTING -- partial, extend]`
 - [ ] **PRIV-06**: Script disables Delivery Optimization P2P sharing `[NEW]`
 - [ ] **PRIV-07**: Script disables telemetry scheduled tasks (Consolidator, UsbCeip, DmClient, XblGameSaveTask) `[NEW]`
 
 ### UI & Quality of Life
 
-- [ ] **UIQO-01**: Script restores classic/full right-click context menu (with 24H2 fallback detection and alternative approach if registry hack is broken) `[EXISTING — extend with 24H2 detection]`
+- [ ] **UIQO-01**: Script restores classic/full right-click context menu (with 24H2 fallback detection and alternative approach if registry hack is broken) `[EXISTING -- extend with 24H2 detection]`
 - [ ] **UIQO-02**: Script enables showing file extensions and hidden files in Explorer `[EXISTING]`
-- [ ] **UIQO-03**: Script removes Gallery, Home, and OneDrive entries from Explorer navigation pane `[EXISTING OneDrive only — extend with Gallery/Home]`
+- [ ] **UIQO-03**: Script removes Gallery, Home, and OneDrive entries from Explorer navigation pane `[EXISTING OneDrive only -- extend with Gallery/Home]`
 - [ ] **UIQO-04**: Script sets Explorer default open location to This PC instead of Home `[NEW]`
 - [ ] **UIQO-05**: Script disables folder type auto-detection in Explorer (prevents layout changes for media folders) `[NEW]`
-- [ ] **UIQO-06**: Script removes Recommended section from Start menu `[EXISTING — partial via content delivery, extend]`
+- [ ] **UIQO-06**: Script removes Recommended section from Start menu `[EXISTING -- partial via content delivery, extend]`
 - [ ] **UIQO-07**: Script removes Start menu ads and suggested app promotions `[EXISTING]`
-- [ ] **UIQO-08**: Script removes Task View and Chat/Teams icon from taskbar `[EXISTING Chat only — extend with Task View]`
+- [ ] **UIQO-08**: Script removes Task View and Chat/Teams icon from taskbar `[EXISTING Chat only -- extend with Task View]`
 - [ ] **UIQO-09**: Script sets taskbar to never combine buttons (show labels) `[NEW]`
 - [ ] **UIQO-10**: Script provides custom pinned app layout for Start menu (after bloatware removal) `[NEW]`
 
@@ -79,7 +79,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **GAME-01**: Script disables VBS / Memory Integrity (Core Isolation) for 5-15% FPS improvement `[NEW]`
 - [ ] **GAME-02**: Script sets power plan to High Performance and verifies Game Mode is enabled `[NEW]`
-- [ ] **GAME-03**: Script disables unnecessary services (SysMain, DiagTrack, Xbox services when not using Xbox) `[NEW — DiagTrack partially covered in PRIV-02]`
+- [ ] **GAME-03**: Script disables unnecessary services (SysMain, DiagTrack, Xbox services when not using Xbox) `[NEW -- DiagTrack partially covered in PRIV-02]`
 - [ ] **GAME-04**: Script applies SystemResponsiveness (10%) and Win32PrioritySeparation (0x26) registry tweaks `[NEW]`
 - [ ] **GAME-05**: Script or checklist configures NVIDIA Control Panel settings (Power Management, Low Latency Mode, Shader Cache) `[NEW]`
 - [ ] **GAME-06**: Script exports/imports NVIDIA GPU profiles from DRS directory backup `[NEW]`
@@ -96,14 +96,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **UPDT-01**: Script or scheduled task detects when Windows Update has reverted debloating/privacy/UI changes `[NEW]`
 - [ ] **UPDT-02**: Remediation re-applies all registry tweaks, service disables, and bloatware removal idempotently `[NEW]`
-- [ ] **UPDT-03**: All scripts are designed to be idempotent (check current state before applying, safe to re-run) `[EXISTING pattern — Set-RegistryTweak already idempotent]`
+- [ ] **UPDT-03**: All scripts are designed to be idempotent (check current state before applying, safe to re-run) `[EXISTING pattern -- Set-RegistryTweak already idempotent]`
 
 ### Manual Steps & Checklists
 
 - [ ] **MANL-01**: Repo contains checklist for driver installation with download URLs and install order `[NEW]`
 - [ ] **MANL-02**: Repo contains checklist for peripheral software installation (Logitech G Hub, Razer Synapse, SteelSeries GG, Azeron) with download URLs `[NEW]`
 - [ ] **MANL-03**: Repo contains checklist for licensed software installation (Adobe Creative Cloud, IMatch, Lightroom Classic, darktable) `[NEW]`
-- [ ] **MANL-04**: Repo contains checklist for account logins and sync setup (browser profile, VS Code Settings Sync, Steam, Battle.net, Epic) `[NEW — dotfiles in windows-dev-setup cover VS Code/git/shell]`
+- [ ] **MANL-04**: Repo contains checklist for account logins and sync setup (browser profile, VS Code Settings Sync, Steam, Battle.net, Epic) `[NEW -- dotfiles in windows-dev-setup cover VS Code/git/shell]`
 - [ ] **MANL-05**: Repo contains checklist for WoW development prerequisites (Lua runtime, AHK v2, Node.js, Python, C++ build tools) `[NEW]`
 
 ## v2 Requirements
@@ -112,7 +112,7 @@ Deferred to future release. Tracked but not in current roadmap.
 
 ### E: Drive Advanced
 
-- **EDRV-04**: File association restoration using SetUserFTA or DISM export/import (complex — UserChoice hash protection)
+- **EDRV-04**: File association restoration using SetUserFTA or DISM export/import (complex -- UserChoice hash protection)
 - **EDRV-05**: App-specific registry entry re-registration for portable apps with registry dependencies
 
 ### Infrastructure
@@ -131,8 +131,8 @@ Explicitly excluded. Documented to prevent scope creep.
 |---------|--------|
 | Custom Windows ISO / MicroWin | Post-install focus; ISOs are fragile across Windows versions |
 | Disabling Windows Defender | Negligible gaming impact per benchmarks; massive security risk |
-| TCP/IP "optimizations" (Nagle, TcpNoDelay, TcpAckFrequency) | Snake oil — debunked for modern networking; zero measurable benefit |
-| Timer resolution hacks (NtSetTimerResolution, HPET changes) | Snake oil — increases power consumption; games manage their own timer |
+| TCP/IP "optimizations" (Nagle, TcpNoDelay, TcpAckFrequency) | Snake oil -- debunked for modern networking; zero measurable benefit |
+| Timer resolution hacks (NtSetTimerResolution, HPET changes) | Snake oil -- increases power consumption; games manage their own timer |
 | Disabling CPU P-States / frequency scaling | Increases heat/power; modern Ryzen boosts within 1ms; no benefit |
 | RAM "optimization" registry tweaks (ClearPageFile, LargeSystemCache) | Windows XP-era tweaks that hurt modern memory management |
 | Aggressive service disabling beyond specific targets | Breaks Windows Update, Store, Bluetooth, printing unpredictably |
@@ -152,70 +152,70 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FRMW-01 | — | Pending |
-| FRMW-02 | — | Pending |
-| FRMW-03 | — | Pending |
-| DBLT-01 | — | Pending |
-| DBLT-02 | — | Pending |
-| DBLT-03 | — | Pending |
-| DBLT-04 | — | Pending |
-| DBLT-05 | — | Pending |
-| DBLT-06 | — | Pending |
-| PRIV-01 | — | Pending |
-| PRIV-02 | — | Pending |
-| PRIV-03 | — | Pending |
-| PRIV-04 | — | Pending |
-| PRIV-05 | — | Pending |
-| PRIV-06 | — | Pending |
-| PRIV-07 | — | Pending |
-| UIQO-01 | — | Pending |
-| UIQO-02 | — | Pending |
-| UIQO-03 | — | Pending |
-| UIQO-04 | — | Pending |
-| UIQO-05 | — | Pending |
-| UIQO-06 | — | Pending |
-| UIQO-07 | — | Pending |
-| UIQO-08 | — | Pending |
-| UIQO-09 | — | Pending |
-| UIQO-10 | — | Pending |
-| EDGE-01 | — | Pending |
-| EDGE-02 | — | Pending |
-| EDGE-03 | — | Pending |
-| NOTF-01 | — | Pending |
-| NOTF-02 | — | Pending |
-| DARK-01 | — | Pending |
-| INST-01 | — | Pending |
-| INST-02 | — | Pending |
-| INST-03 | — | Pending |
-| INST-04 | — | Pending |
-| EDRV-01 | — | Pending |
-| EDRV-02 | — | Pending |
-| EDRV-03 | — | Pending |
-| GAME-01 | — | Pending |
-| GAME-02 | — | Pending |
-| GAME-03 | — | Pending |
-| GAME-04 | — | Pending |
-| GAME-05 | — | Pending |
-| GAME-06 | — | Pending |
-| GAME-07 | — | Pending |
-| CONF-01 | — | Pending |
-| CONF-02 | — | Pending |
-| CONF-03 | — | Pending |
-| CONF-04 | — | Pending |
-| UPDT-01 | — | Pending |
-| UPDT-02 | — | Pending |
-| UPDT-03 | — | Pending |
-| MANL-01 | — | Pending |
-| MANL-02 | — | Pending |
-| MANL-03 | — | Pending |
-| MANL-04 | — | Pending |
-| MANL-05 | — | Pending |
+| FRMW-01 | Phase 1: Framework Adaptation | Pending |
+| FRMW-02 | Phase 1: Framework Adaptation | Pending |
+| FRMW-03 | Phase 1: Framework Adaptation | Pending |
+| DBLT-01 | Phase 2: Debloating | Pending |
+| DBLT-02 | Phase 2: Debloating | Pending |
+| DBLT-03 | Phase 2: Debloating | Pending |
+| DBLT-04 | Phase 2: Debloating | Pending |
+| DBLT-05 | Phase 2: Debloating | Pending |
+| DBLT-06 | Phase 2: Debloating | Pending |
+| PRIV-01 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-02 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-03 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-04 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-05 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-06 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-07 | Phase 3: Privacy and Telemetry | Pending |
+| UIQO-01 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-02 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-03 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-04 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-05 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-06 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-07 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-08 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-09 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-10 | Phase 4: UI and Quality of Life | Pending |
+| EDGE-01 | Phase 4: UI and Quality of Life | Pending |
+| EDGE-02 | Phase 4: UI and Quality of Life | Pending |
+| EDGE-03 | Phase 4: UI and Quality of Life | Pending |
+| NOTF-01 | Phase 2: Debloating | Pending |
+| NOTF-02 | Phase 2: Debloating | Pending |
+| DARK-01 | Phase 4: UI and Quality of Life | Pending |
+| INST-01 | Phase 5: Program Installation | Pending |
+| INST-02 | Phase 5: Program Installation | Pending |
+| INST-03 | Phase 5: Program Installation | Pending |
+| INST-04 | Phase 5: Program Installation | Pending |
+| EDRV-01 | Phase 6: E: Drive Re-Registration | Pending |
+| EDRV-02 | Phase 6: E: Drive Re-Registration | Pending |
+| EDRV-03 | Phase 6: E: Drive Re-Registration | Pending |
+| GAME-01 | Phase 7: Gaming Optimization | Pending |
+| GAME-02 | Phase 7: Gaming Optimization | Pending |
+| GAME-03 | Phase 7: Gaming Optimization | Pending |
+| GAME-04 | Phase 7: Gaming Optimization | Pending |
+| GAME-05 | Phase 7: Gaming Optimization | Pending |
+| GAME-06 | Phase 7: Gaming Optimization | Pending |
+| GAME-07 | Phase 7: Gaming Optimization | Pending |
+| CONF-01 | Phase 1: Framework Adaptation | Pending |
+| CONF-02 | Phase 8: Configuration Backup and Checklists | Pending |
+| CONF-03 | Phase 8: Configuration Backup and Checklists | Pending |
+| CONF-04 | Phase 8: Configuration Backup and Checklists | Pending |
+| UPDT-01 | Phase 9: Post-Update Remediation | Pending |
+| UPDT-02 | Phase 9: Post-Update Remediation | Pending |
+| UPDT-03 | Phase 1: Framework Adaptation | Pending |
+| MANL-01 | Phase 5: Program Installation | Pending |
+| MANL-02 | Phase 8: Configuration Backup and Checklists | Pending |
+| MANL-03 | Phase 8: Configuration Backup and Checklists | Pending |
+| MANL-04 | Phase 8: Configuration Backup and Checklists | Pending |
+| MANL-05 | Phase 5: Program Installation | Pending |
 
 **Coverage:**
-- v1 requirements: 52 total (21 existing/extend, 31 new)
-- Mapped to phases: 0
-- Unmapped: 52
+- v1 requirements: 58 total (21 existing/extend, 37 new)
+- Mapped to phases: 58
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-22*
-*Last updated: 2026-02-22 after windows-dev-setup audit*
+*Last updated: 2026-02-22 -- traceability updated during roadmap creation*

@@ -1,0 +1,179 @@
+# Roadmap: Windows Fresh Install Setup
+
+## Overview
+
+This roadmap transforms a fresh Windows 11 install into a fully configured gaming/development workstation through nine phases. The journey starts by adapting the existing framework from windows-dev-setup, then systematically strips Windows down (debloating, privacy, UI fixes), builds it back up (program installation, E: drive re-registration, gaming optimization), backs up the configuration layer, and finally installs a scheduled task to defend all changes against Windows Update reversions. Every phase produces an independently re-runnable module so individual concerns can be corrected after future updates.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Framework Adaptation** - Adapt pulled orchestrator and module system; establish idempotency patterns and restore point creation
+- [ ] **Phase 2: Debloating** - Remove preinstalled bloatware, Copilot, Widgets, Cortana, Bing, OneDrive, and silent app installs
+- [ ] **Phase 3: Privacy and Telemetry** - Disable telemetry collection, tracking services, advertising ID, and telemetry scheduled tasks
+- [ ] **Phase 4: UI and Quality of Life** - Restore classic context menu, clean up Explorer/Start/Taskbar, suppress Edge annoyances, set dark mode
+- [ ] **Phase 5: Program Installation** - Bootstrap winget, bulk install C: drive programs, create driver and dev prerequisite checklists
+- [ ] **Phase 6: E: Drive Re-Registration** - Restore PATH entries, Defender exclusions, and startup entries for portable apps on E: drive
+- [ ] **Phase 7: Gaming Optimization** - Disable VBS, set power plan, optimize services, apply performance registry tweaks, configure GPU settings
+- [ ] **Phase 8: Configuration Backup and Checklists** - Per-component registry backups, app config restore from E: drive, manual step checklists
+- [ ] **Phase 9: Post-Update Remediation** - Scheduled task to detect and re-apply changes reverted by Windows Update
+
+## Phase Details
+
+### Phase 1: Framework Adaptation
+**Goal**: The orchestrator runs on a fresh Windows 11 install, modules can be selected and executed independently, and a restore point exists before any changes
+**Depends on**: Nothing (first phase)
+**Requirements**: FRMW-01, FRMW-02, FRMW-03, CONF-01, UPDT-03
+**Success Criteria** (what must be TRUE):
+  1. Running `setup.ps1` on a fresh Windows 11 install presents a menu of available modules and allows selecting which to run
+  2. Running a single module via the orchestrator creates a system restore point before making any changes
+  3. Each module follows the idempotent pattern: running it twice produces the same result with no errors or side effects
+  4. The module registry (modules.json) lists all modules for this repo and the orchestrator discovers them
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: TBD
+- [ ] 01-02: TBD
+
+### Phase 2: Debloating
+**Goal**: All preinstalled bloatware, unwanted system features (Copilot, Widgets, Cortana, Bing), and silent app delivery mechanisms are removed from a fresh install
+**Depends on**: Phase 1
+**Requirements**: DBLT-01, DBLT-02, DBLT-03, DBLT-04, DBLT-05, DBLT-06, NOTF-01, NOTF-02
+**Success Criteria** (what must be TRUE):
+  1. After running the debloat module, Candy Crush, TikTok, Spotify, Clipchamp, and other preinstalled UWP apps are gone from Start menu and Apps list
+  2. Copilot icon is removed from taskbar and Copilot does not return after creating a new user profile
+  3. Widgets panel is inaccessible from the taskbar and its background process is not running
+  4. Searching from Start menu returns local results only (no Bing web results)
+  5. OneDrive is uninstalled and its Explorer navigation entry is removed
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: TBD
+- [ ] 02-02: TBD
+
+### Phase 3: Privacy and Telemetry
+**Goal**: Windows telemetry, tracking, and advertising features are disabled to the minimum functional level
+**Depends on**: Phase 1
+**Requirements**: PRIV-01, PRIV-02, PRIV-03, PRIV-04, PRIV-05, PRIV-06, PRIV-07
+**Success Criteria** (what must be TRUE):
+  1. Windows diagnostic data is set to the minimum level and the DiagTrack service is stopped and disabled
+  2. Settings > Privacy shows Advertising ID, Activity History, and Tailored Experiences all toggled off
+  3. Lock screen shows a plain wallpaper with no Spotlight images, tips, or suggestions
+  4. Telemetry scheduled tasks (Consolidator, UsbCeip, DmClient, XblGameSaveTask) are disabled in Task Scheduler
+  5. Delivery Optimization is set to "This PC only" (no P2P sharing with internet peers)
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: TBD
+- [ ] 03-02: TBD
+
+### Phase 4: UI and Quality of Life
+**Goal**: Windows 11 looks and behaves like a power user environment -- classic context menu, clean Explorer, decluttered Start and Taskbar, Edge tamed, dark mode everywhere
+**Depends on**: Phase 2 (debloating clears the slate for UI customization)
+**Requirements**: UIQO-01, UIQO-02, UIQO-03, UIQO-04, UIQO-05, UIQO-06, UIQO-07, UIQO-08, UIQO-09, UIQO-10, EDGE-01, EDGE-02, EDGE-03, DARK-01
+**Success Criteria** (what must be TRUE):
+  1. Right-clicking a file shows the full classic context menu (not the truncated Windows 11 menu), with a documented fallback approach for 24H2 if the registry method is broken
+  2. File Explorer opens to This PC, shows file extensions and hidden files, and the navigation pane has no Gallery, Home, or OneDrive entries
+  3. Start menu shows pinned apps only with no Recommended section, no ads, and no suggested app promotions
+  4. Taskbar shows separate labeled buttons for each window (never combined), and Task View / Chat icons are removed
+  5. Opening Edge shows no first-run wizard, no default browser nag, no sidebar, no Copilot, no shopping assistant, and new tab is clean
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+- [ ] 04-03: TBD
+
+### Phase 5: Program Installation
+**Goal**: All standard C: drive programs are installed via winget from a version-controlled package list, and checklists exist for drivers and dev prerequisites that require manual steps
+**Depends on**: Phase 2 (debloating before install prevents stripping new app shortcuts)
+**Requirements**: INST-01, INST-02, INST-03, INST-04, MANL-01, MANL-05
+**Success Criteria** (what must be TRUE):
+  1. Running the install module on a fresh Windows 11 install bootstraps winget if it is not yet available, then installs all packages from the package list without manual intervention
+  2. The winget package list (JSON) is version-controlled in the repo and can be edited to add/remove programs
+  3. A driver installation checklist exists with direct download URLs and install order for AMD chipset, NVIDIA GPU, Focusrite, and Creative Sound Blaster
+  4. A WoW development prerequisites checklist exists covering Lua runtime, AHK v2, Node.js, Python, and C++ build tools (with winget IDs where available)
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: TBD
+- [ ] 05-02: TBD
+
+### Phase 6: E: Drive Re-Registration
+**Goal**: Portable applications on E:\Utilities are visible to Windows -- on the PATH, in Defender exclusion lists, and starting automatically where needed
+**Depends on**: Phase 5 (C: drive installs first; some E: drive apps override associations set by winget packages)
+**Requirements**: EDRV-01, EDRV-02, EDRV-03
+**Success Criteria** (what must be TRUE):
+  1. After running the module, typing any E:\Utilities program name (e.g., `code`, `vlc`, `obs64`) in a terminal launches the correct executable from E: drive
+  2. Windows Defender does not flag FanControl or other known false-positive programs from E:\Utilities during normal operation
+  3. FanControl, HWiNFO, MSI Afterburner, and RTSS start automatically on boot without manual intervention
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD
+- [ ] 06-02: TBD
+
+### Phase 7: Gaming Optimization
+**Goal**: The system is tuned for gaming performance with only evidence-based optimizations applied, and GPU settings are restored from backup
+**Depends on**: Phase 5 (GPU drivers must be installed before NVIDIA settings can be configured)
+**Requirements**: GAME-01, GAME-02, GAME-03, GAME-04, GAME-05, GAME-06, GAME-07
+**Success Criteria** (what must be TRUE):
+  1. Windows Security > Device Security > Core Isolation shows Memory Integrity is OFF
+  2. Power plan is set to High Performance and Game Mode is enabled in Settings > Gaming
+  3. SysMain service is disabled and non-essential Xbox services are disabled (without breaking Xbox Game Bar)
+  4. NVIDIA Control Panel shows power management set to Prefer Maximum Performance, Low Latency Mode enabled, and shader cache is on (via script or documented checklist)
+  5. Steam, Battle.net, and Epic Games library paths point to D: drive game folders
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: TBD
+- [ ] 07-02: TBD
+
+### Phase 8: Configuration Backup and Checklists
+**Goal**: Application configurations are restored from E: drive backups, and comprehensive checklists cover all manual steps that cannot be automated
+**Depends on**: Phase 5 (programs must be installed before their configs can be restored)
+**Requirements**: CONF-02, CONF-03, CONF-04, MANL-02, MANL-03, MANL-04
+**Success Criteria** (what must be TRUE):
+  1. Before each change category, the module exports a registry backup (.reg file) that is stored in the repo for rollback reference
+  2. A config manifest (JSON) documents known config file paths per application (AppData locations, etc.) and a script restores them from E: drive backup
+  3. Checklists exist for peripheral software (Logitech G Hub, Razer Synapse, SteelSeries GG, Azeron), licensed software (Adobe CC, IMatch, Lightroom, darktable), and account logins/sync setup (browser, VS Code, Steam, Battle.net, Epic)
+**Plans**: TBD
+
+Plans:
+- [ ] 08-01: TBD
+- [ ] 08-02: TBD
+
+### Phase 9: Post-Update Remediation
+**Goal**: A scheduled task automatically detects when Windows Update has reverted debloating, privacy, or UI changes and re-applies them
+**Depends on**: Phases 2, 3, 4 (must know which changes to re-apply)
+**Requirements**: UPDT-01, UPDT-02
+**Success Criteria** (what must be TRUE):
+  1. After a Windows cumulative update, a scheduled task triggers and re-applies all registry tweaks, service disables, and bloatware removal without manual intervention
+  2. The remediation script is idempotent -- running it when nothing has been reverted produces no errors and no unnecessary changes
+**Plans**: TBD
+
+Plans:
+- [ ] 09-01: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
+
+Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1) and could theoretically run in either order. Phase 4 depends on Phase 2. Phases 5-8 form a sequential chain. Phase 9 depends on Phases 2, 3, and 4.
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Framework Adaptation | 0/? | Not started | - |
+| 2. Debloating | 0/? | Not started | - |
+| 3. Privacy and Telemetry | 0/? | Not started | - |
+| 4. UI and Quality of Life | 0/? | Not started | - |
+| 5. Program Installation | 0/? | Not started | - |
+| 6. E: Drive Re-Registration | 0/? | Not started | - |
+| 7. Gaming Optimization | 0/? | Not started | - |
+| 8. Configuration Backup and Checklists | 0/? | Not started | - |
+| 9. Post-Update Remediation | 0/? | Not started | - |
