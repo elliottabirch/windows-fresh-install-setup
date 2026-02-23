@@ -11,8 +11,8 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 
 Phase: 1 of 9 (Framework Adaptation)
 Plan: 0 of ? in current phase
-Status: Ready to plan
-Last activity: 2026-02-22 -- Roadmap created with 9 phases covering 58 requirements
+Status: Context gathered, ready to plan
+Last activity: 2026-02-22 -- Phase 1 context gathered (module splitting, execution flow, repo restructure, code cleanup)
 
 Progress: [..........] 0%
 
@@ -46,6 +46,11 @@ Recent decisions affecting current work:
 - [Roadmap]: Debloat runs before program install to prevent stripping new app shortcuts.
 - [Roadmap]: File associations deferred to v2 (UserChoice hash protection too complex for v1).
 - [Roadmap]: Post-update remediation is v1 scope -- scheduled task to re-apply after Windows Update.
+- [Phase 1]: Split hardening.psm1 into debloat/privacy/ui-tweaks aligned with roadmap phases.
+- [Phase 1]: Flatten repo from windows/ prefix to root. Per-module config. Checklists as root markdown.
+- [Phase 1]: Extract Set-RegistryTweak to lib/registry.psm1. Create stubs for all future modules.
+- [Phase 1]: Add run-all with enforced execution order and phase banners. Keep menu as secondary path.
+- [Phase 1]: Remove Xbox Game Bar (user uses ShadowPlay/RTSS). Remove setup.sh. Full cleanup of old refs.
 
 ### Pending Todos
 
@@ -60,5 +65,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-22
-Stopped at: Roadmap created, ready to plan Phase 1
-Resume file: None
+Stopped at: Phase 1 context gathered, ready for /gsd:plan-phase 1
+Resume file: .planning/phases/01-framework-adaptation/01-CONTEXT.md
