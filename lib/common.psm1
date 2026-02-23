@@ -1,6 +1,7 @@
-# windows/lib/common.psm1
+# lib/common.psm1
 # Shared helper library for Windows setup modules.
 # Provides colored status output, idempotency checks, and module error handling.
+# Note: Registry helpers (Set-RegistryTweak, Test-RegistryValue) are in lib/registry.psm1.
 
 # --- Status Counters ---
 $script:Counters = @{ Done = 0; Skip = 0; Fail = 0 }
@@ -112,48 +113,6 @@ function Test-CommandExists {
     return ($null -ne (Get-Command $Command -ErrorAction SilentlyContinue))
 }
 
-function Test-RegistryValue {
-    <#
-    .SYNOPSIS
-    Checks if a registry key has the expected value.
-
-    .PARAMETER Path
-    The registry path (e.g., HKLM:\SOFTWARE\...).
-
-    .PARAMETER Name
-    The registry value name.
-
-    .PARAMETER ExpectedValue
-    The expected value to compare against.
-
-    .OUTPUTS
-    [bool] True if the value matches, False otherwise.
-    #>
-    param(
-        [Parameter(Mandatory)]
-        [string]$Path,
-
-        [Parameter(Mandatory)]
-        [string]$Name,
-
-        [Parameter(Mandatory)]
-        $ExpectedValue
-    )
-
-    if (-not (Test-Path $Path)) { return $false }
-
-    # Use Get-ItemProperty (non-terminating) instead of Get-ItemPropertyValue
-    # (terminating) to avoid noisy TerminatingError output in transcripts
-    # when the property doesn't exist yet.
-    $item = Get-ItemProperty -Path $Path -ErrorAction SilentlyContinue
-    if ($null -eq $item) { return $false }
-
-    $prop = $item.PSObject.Properties[$Name]
-    if ($null -eq $prop) { return $false }
-
-    return ($prop.Value -eq $ExpectedValue)
-}
-
 function Test-AppInstalled {
     <#
     .SYNOPSIS
@@ -215,7 +174,6 @@ Export-ModuleMember -Function @(
     'Write-ModuleSummary',
     'Reset-StatusCounters',
     'Test-CommandExists',
-    'Test-RegistryValue',
     'Test-AppInstalled',
     'Invoke-ModuleWithErrorHandling'
 )
