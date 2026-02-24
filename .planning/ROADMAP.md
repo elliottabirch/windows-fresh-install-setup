@@ -101,8 +101,8 @@ Plans:
 
 Plans:
 - [x] 05-01-PLAN.md -- Create packages.json schema and implement install module (WinGet bootstrap, topo sort, bulk install, retry)
-- [ ] 05-02-PLAN.md -- Create driver and WoW dev prerequisites checklists with interactive runner script
-- [ ] 05-03-PLAN.md -- Populate packages.json from user's program-discovery.md markings
+- [x] 05-02-PLAN.md -- Create driver and WoW dev prerequisites checklists with interactive runner script
+- [x] 05-03-PLAN.md -- Populate packages.json from user's program-discovery.md markings
 
 ### Phase 6: E: Drive Re-Registration
 **Goal**: Portable applications on E:\Utilities are visible to Windows -- on the PATH, in Defender exclusion lists, and starting automatically where needed

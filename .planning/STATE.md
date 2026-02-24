@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 5: Program Installation -- Plan 02 complete. Continuing with Plan 03.
+**Current focus:** Phase 5: Program Installation -- Complete. All 3 plans executed. Ready for Phase 6.
 
 ## Current Position
 
-Phase: 5 of 9 (Program Installation)
-Plan: 2 of 3 in current phase
-Status: Executing Phase 05
-Last activity: 2026-02-24 -- Plan 05-02 complete (driver and WoW dev prerequisites checklists + interactive runner)
+Phase: 5 of 9 (Program Installation) -- COMPLETE
+Plan: 3 of 3 in current phase
+Status: Phase 05 complete
+Last activity: 2026-02-24 -- Plan 05-03 complete (packages.json populated with real data, checklists updated)
 
-Progress: [######....] 61%
+Progress: [######....] 67%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 3 min
-- Total execution time: 0.46 hours
+- Total execution time: 0.51 hours
 
 **By Phase:**
 
@@ -31,6 +31,7 @@ Progress: [######....] 61%
 | 2. Debloating | 2 | 5 min | 2.5 min |
 | 3. Privacy and Telemetry | 2 | 5 min | 2.5 min |
 | 4. UI and Quality of Life | 3 | 6 min | 2 min |
+| 5. Program Installation | 3 | 7 min | 2.3 min |
 
 **Recent Trend:**
 - Last 5 plans: 2 min, 2 min, 2 min, 2 min, 2 min
@@ -40,6 +41,7 @@ Progress: [######....] 61%
 | Phase 04 P03 | 2min | 2 tasks | 1 files |
 | Phase 05 P01 | 2min | 2 tasks | 2 files |
 | Phase 05 P02 | 2min | 2 tasks | 3 files |
+| Phase 05 P03 | 3min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -92,6 +94,11 @@ Recent decisions affecting current work:
 - [Plan 05-02]: Checklist markdown uses H2 numbered headers with bold-label fields (Download/Command/Action/Verify/Notes) for machine parseability.
 - [Plan 05-02]: Invoke-Checklist.ps1 is standalone (no lib/common.psm1 dependency) with its own display helpers.
 - [Plan 05-02]: Driver URLs point to stable landing pages, not version-specific download links.
+- [Plan 05-03]: VS Build Tools depends_on VS Community 2022 (not VS Code) since both are full VS installer family.
+- [Plan 05-03]: Overwolf sub-apps (CurseForge, RaiderIO, Warcraft Logs, Porofessor) consolidated as single Overwolf checklist entry.
+- [Plan 05-03]: Firefox and Git removed from packages.json -- placeholder examples from Plan 01, not in user's inventory.
+- [Plan 05-03]: Discord moved from packages.json to manual-installs.md checklist (user marked C, no winget ID).
+- [Plan 05-03]: ASUS motherboard software gets own checklist (8 entries) as cohesive vendor-specific group.
 
 ### Pending Todos
 
@@ -106,5 +113,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 05-02-PLAN.md
-Resume file: .planning/phases/05-testing/05-02-SUMMARY.md
+Stopped at: Completed 05-03-PLAN.md (Phase 05 complete)
+Resume file: .planning/phases/05-testing/05-03-SUMMARY.md
