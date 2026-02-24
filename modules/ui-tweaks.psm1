@@ -257,6 +257,44 @@ function Suppress-EdgeNagging {
     Set-RegistryTweak -Path $edgePolicyPath -Name "ShowRecommendationsEnabled" -Value 0 `
         -Description "Disable Edge recommendations"
 
+    # --- 24H2 additions (researched 2026-02) ---
+
+    # Acrobat subscription upsell
+    Set-RegistryTweak -Path $edgePolicyPath -Name "ShowAcrobatSubscriptionButton" -Value 0 `
+        -Description "Disable Acrobat subscription button in Edge"
+
+    # App launcher on new tab page
+    Set-RegistryTweak -Path $edgePolicyPath -Name "NewTabPageAppLauncherEnabled" -Value 0 `
+        -Description "Disable app launcher on Edge new tab"
+
+    # Browser switch / migration prompts
+    Set-RegistryTweak -Path $edgePolicyPath -Name "GuidedSwitchEnabled" -Value 0 `
+        -Description "Disable Edge browser switch prompts"
+
+    # Feedback and personalization
+    Set-RegistryTweak -Path $edgePolicyPath -Name "UserFeedbackAllowed" -Value 0 `
+        -Description "Disable Edge feedback prompts"
+    Set-RegistryTweak -Path $edgePolicyPath -Name "PersonalizationReportingEnabled" -Value 0 `
+        -Description "Disable Edge personalization reporting"
+
+    # Forced sync and sign-in
+    Set-RegistryTweak -Path $edgePolicyPath -Name "ForceSync" -Value 0 `
+        -Description "Disable Edge forced sync"
+    Set-RegistryTweak -Path $edgePolicyPath -Name "WebToBrowserSignInEnabled" -Value 0 `
+        -Description "Disable Edge web-to-browser sign-in"
+    Set-RegistryTweak -Path $edgePolicyPath -Name "ImplicitSignInEnabled" -Value 0 `
+        -Description "Disable Edge implicit sign-in"
+    Set-RegistryTweak -Path $edgePolicyPath -Name "NonRemovableProfileEnabled" -Value 0 `
+        -Description "Prevent Edge non-removable profiles"
+
+    # IE redirect prompts
+    Set-RegistryTweak -Path $edgePolicyPath -Name "HideInternetExplorerRedirectUXForIncompatibleSitesEnabled" -Value 1 `
+        -Description "Hide IE redirect prompts in Edge"
+
+    # Local AI model features
+    Set-RegistryTweak -Path $edgePolicyPath -Name "GenAILocalFoundationalModelSettings" -Value 0 `
+        -Description "Disable Edge local AI models"
+
     # Recommended policies (shopping, rewards, sidebar)
     $edgeRecommendedPath = "$edgePolicyPath\Recommended"
     Set-RegistryTweak -Path $edgeRecommendedPath -Name "EdgeShoppingAssistantEnabled" -Value 0 `
@@ -265,6 +303,22 @@ function Suppress-EdgeNagging {
         -Description "Disable Microsoft Rewards in Edge"
     Set-RegistryTweak -Path $edgeRecommendedPath -Name "HubsSidebarEnabled" -Value 0 `
         -Description "Disable Edge hubs sidebar"
+
+    # Wallet checkout
+    Set-RegistryTweak -Path $edgeRecommendedPath -Name "EdgeWalletCheckoutEnabled" -Value 0 `
+        -Description "Disable Edge Wallet checkout"
+
+    # Quick search mini menu
+    Set-RegistryTweak -Path $edgeRecommendedPath -Name "QuickSearchShowMiniMenu" -Value 0 `
+        -Description "Disable Edge quick search mini menu"
+
+    # Browser essentials toolbar pin
+    Set-RegistryTweak -Path $edgeRecommendedPath -Name "PinBrowserEssentialsToolbarButton" -Value 0 `
+        -Description "Disable Browser Essentials toolbar pin"
+
+    # Visual search
+    Set-RegistryTweak -Path $edgeRecommendedPath -Name "VisualSearchEnabled" -Value 0 `
+        -Description "Disable Edge visual search"
 }
 
 # --- Private: Set-DarkMode ---
