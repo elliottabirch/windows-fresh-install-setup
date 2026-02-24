@@ -13,7 +13,7 @@ This roadmap transforms a fresh Windows 11 install into a fully configured gamin
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Framework Adaptation** - Adapt pulled orchestrator and module system; establish idempotency patterns and restore point creation
-- [ ] **Phase 2: Debloating** - Remove preinstalled bloatware, Copilot, Widgets, Cortana, Bing, OneDrive, and silent app installs
+- [x] **Phase 2: Debloating** - Remove preinstalled bloatware, Copilot, Widgets, Cortana, Bing, OneDrive, and silent app installs
 - [ ] **Phase 3: Privacy and Telemetry** - Disable telemetry collection, tracking services, advertising ID, and telemetry scheduled tasks
 - [ ] **Phase 4: UI and Quality of Life** - Restore classic context menu, clean up Explorer/Start/Taskbar, suppress Edge annoyances, set dark mode
 - [ ] **Phase 5: Program Installation** - Bootstrap winget, bulk install C: drive programs, create driver and dev prerequisite checklists
@@ -53,7 +53,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md -- Create config/debloat.json and refactor debloat.psm1 to config-driven architecture with keep-list safety
-- [ ] 02-02-PLAN.md -- Rewrite Copilot/Widgets/Cortana/Bing functions with layered 24H2 removal, add Store auto-update disable, complete notification suppression
+- [x] 02-02-PLAN.md -- Rewrite Copilot/Widgets/Cortana/Bing functions with layered 24H2 removal, add Store auto-update disable, complete notification suppression
 
 ### Phase 3: Privacy and Telemetry
 **Goal**: Windows telemetry, tracking, and advertising features are disabled to the minimum functional level
@@ -169,7 +169,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Framework Adaptation | 2/2 | Complete    | 2026-02-23 |
-| 2. Debloating | 1/2 | In Progress | - |
+| 2. Debloating | 2/2 | Complete    | 2026-02-24 |
 | 3. Privacy and Telemetry | 0/? | Not started | - |
 | 4. UI and Quality of Life | 0/? | Not started | - |
 | 5. Program Installation | 0/? | Not started | - |
