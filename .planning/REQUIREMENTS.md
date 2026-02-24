@@ -67,7 +67,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **INST-01**: Script bootstraps winget if not immediately available on fresh install `[NEW]`
 - [x] **INST-02**: Repo contains version-controlled winget package list (JSON) of all C:-installed programs `[NEW]`
 - [x] **INST-03**: Script performs bulk silent install of all packages from the winget list `[NEW]`
-- [ ] **INST-04**: Repo contains driver installation checklist with direct download URLs (AMD chipset, NVIDIA GPU, Focusrite, Creative Sound Blaster) `[NEW]`
+- [x] **INST-04**: Repo contains driver installation checklist with direct download URLs (AMD chipset, NVIDIA GPU, Focusrite, Creative Sound Blaster) `[NEW]`
 
 ### E: Drive Re-Registration
 
@@ -100,11 +100,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Manual Steps & Checklists
 
-- [ ] **MANL-01**: Repo contains checklist for driver installation with download URLs and install order `[NEW]`
+- [x] **MANL-01**: Repo contains checklist for driver installation with download URLs and install order `[NEW]`
 - [ ] **MANL-02**: Repo contains checklist for peripheral software installation (Logitech G Hub, Razer Synapse, SteelSeries GG, Azeron) with download URLs `[NEW]`
 - [ ] **MANL-03**: Repo contains checklist for licensed software installation (Adobe Creative Cloud, IMatch, Lightroom Classic, darktable) `[NEW]`
 - [ ] **MANL-04**: Repo contains checklist for account logins and sync setup (browser profile, VS Code Settings Sync, Steam, Battle.net, Epic) `[NEW -- dotfiles in windows-dev-setup cover VS Code/git/shell]`
-- [ ] **MANL-05**: Repo contains checklist for WoW development prerequisites (Lua runtime, AHK v2, Node.js, Python, C++ build tools) `[NEW]`
+- [x] **MANL-05**: Repo contains checklist for WoW development prerequisites (Lua runtime, AHK v2, Node.js, Python, C++ build tools) `[NEW]`
 
 ## v2 Requirements
 
@@ -187,7 +187,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INST-01 | Phase 5: Program Installation | Complete |
 | INST-02 | Phase 5: Program Installation | Complete |
 | INST-03 | Phase 5: Program Installation | Complete |
-| INST-04 | Phase 5: Program Installation | Pending |
+| INST-04 | Phase 5: Program Installation | Complete |
 | EDRV-01 | Phase 6: E: Drive Re-Registration | Pending |
 | EDRV-02 | Phase 6: E: Drive Re-Registration | Pending |
 | EDRV-03 | Phase 6: E: Drive Re-Registration | Pending |
@@ -205,11 +205,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UPDT-01 | Phase 9: Post-Update Remediation | Pending |
 | UPDT-02 | Phase 9: Post-Update Remediation | Pending |
 | UPDT-03 | Phase 1: Framework Adaptation | Complete |
-| MANL-01 | Phase 5: Program Installation | Pending |
+| MANL-01 | Phase 5: Program Installation | Complete |
 | MANL-02 | Phase 8: Configuration Backup and Checklists | Pending |
 | MANL-03 | Phase 8: Configuration Backup and Checklists | Pending |
 | MANL-04 | Phase 8: Configuration Backup and Checklists | Pending |
-| MANL-05 | Phase 5: Program Installation | Pending |
+| MANL-05 | Phase 5: Program Installation | Complete |
 
 **Coverage:**
 - v1 requirements: 58 total (21 existing/extend, 37 new)

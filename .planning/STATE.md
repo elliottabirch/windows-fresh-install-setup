@@ -14,7 +14,7 @@ Plan: 2 of 3 in current phase
 Status: Executing Phase 05
 Last activity: 2026-02-24 -- Plan 05-02 complete (driver and WoW dev prerequisites checklists + interactive runner)
 
-Progress: [######....] 56%
+Progress: [######....] 61%
 
 ## Performance Metrics
 
@@ -33,12 +33,13 @@ Progress: [######....] 56%
 | 4. UI and Quality of Life | 3 | 6 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 2 min, 2 min, 2 min, 2 min
+- Last 5 plans: 2 min, 2 min, 2 min, 2 min, 2 min
 - Trend: stable/improving
 
 *Updated after each plan completion*
 | Phase 04 P03 | 2min | 2 tasks | 1 files |
 | Phase 05 P01 | 2min | 2 tasks | 2 files |
+| Phase 05 P02 | 2min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,9 @@ Recent decisions affecting current work:
 - [Plan 04-03]: 24H2 Edge policy additions marked with dated section boundary comment for auditability.
 - [Plan 04-03]: DARK-01 confirmed satisfied by existing Set-DarkMode without changes.
 - [Plan 05-01]: Comments avoid literal forbidden flags to pass verification scripts cleanly.
+- [Plan 05-02]: Checklist markdown uses H2 numbered headers with bold-label fields (Download/Command/Action/Verify/Notes) for machine parseability.
+- [Plan 05-02]: Invoke-Checklist.ps1 is standalone (no lib/common.psm1 dependency) with its own display helpers.
+- [Plan 05-02]: Driver URLs point to stable landing pages, not version-specific download links.
 
 ### Pending Todos
 
@@ -102,5 +106,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 05-01-PLAN.md
-Resume file: .planning/phases/05-testing/05-01-SUMMARY.md
+Stopped at: Completed 05-02-PLAN.md
+Resume file: .planning/phases/05-testing/05-02-SUMMARY.md
