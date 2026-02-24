@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 3: Privacy and Telemetry -- COMPLETE. Ready for Phase 4 planning.
+**Current focus:** Phase 4: UI and Quality of Life -- Plan 01 complete, 2 remaining.
 
 ## Current Position
 
-Phase: 3 of 9 (Privacy and Telemetry) -- COMPLETE
-Plan: 2 of 2 in current phase (all complete)
-Status: Phase 03 Complete
-Last activity: 2026-02-24 -- Plan 03-02 complete (Spotlight, Delivery Optimization, telemetry scheduled tasks)
+Phase: 4 of 9 (UI and Quality of Life)
+Plan: 1 of 3 in current phase
+Status: Executing Phase 04
+Last activity: 2026-02-24 -- Plan 04-01 complete (Explorer defaults + nav pane cleanup)
 
-Progress: [####......] 33%
+Progress: [####......] 39%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
+- Total plans completed: 7
 - Average duration: 3 min
-- Total execution time: 0.30 hours
+- Total execution time: 0.33 hours
 
 **By Phase:**
 
@@ -30,10 +30,11 @@ Progress: [####......] 33%
 | 1. Framework Adaptation | 2 | 8 min | 4 min |
 | 2. Debloating | 2 | 5 min | 2.5 min |
 | 3. Privacy and Telemetry | 2 | 5 min | 2.5 min |
+| 4. UI and Quality of Life | 1 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 5 min, 3 min, 3 min, 2 min
-- Trend: stable
+- Last 5 plans: 5 min, 3 min, 3 min, 2 min, 2 min
+- Trend: stable/improving
 
 *Updated after each plan completion*
 
@@ -73,6 +74,10 @@ Recent decisions affecting current work:
 - [Plan 03-02]: DODownloadMode=0 registry-only: disables P2P but keeps DoSvc for CDN acceleration.
 - [Plan 03-02]: Scheduled tasks disabled (not deleted) for reversibility; Phase 9 remediation can re-disable.
 - [Plan 03-02]: SubscribedContent-338387Enabled intentionally duplicated between privacy and debloat modules for self-containment.
+- [Plan 04-01]: FolderType uses REG_SZ NotSpecified via Set-RegistryTweak -Type String, not DWORD.
+- [Plan 04-01]: Nav pane CLSID hiding uses Set-ItemProperty directly (not Set-RegistryTweak) for CLSID key creation pattern.
+- [Plan 04-01]: OneDrive nav pane entry explicitly skipped with note pointing to Phase 2 debloat.
+- [Plan 04-01]: 24H2 context menu comment documents deprecation risk and registry-only constraint.
 
 ### Pending Todos
 
@@ -80,12 +85,12 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 4: Classic context menu 24H2 deprecation needs current workaround validation during planning.
+- Phase 4: Classic context menu 24H2 deprecation documented with dated comment (works as of 2026-02, no alternative).
 - Phase 6: E:\Utilities app manifest requires per-app audit -- cannot be scripted generically.
 - Phase 7: NVIDIA Control Panel settings cannot be automated via native PowerShell. May become checklist item.
 
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-ui-and-quality-of-life/04-CONTEXT.md
+Stopped at: Completed 04-01-PLAN.md
+Resume file: .planning/phases/04-ui-and-quality-of-life/04-01-SUMMARY.md

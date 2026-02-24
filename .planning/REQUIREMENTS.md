@@ -36,11 +36,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### UI & Quality of Life
 
-- [ ] **UIQO-01**: Script restores classic/full right-click context menu (with 24H2 fallback detection and alternative approach if registry hack is broken) `[EXISTING -- extend with 24H2 detection]`
-- [ ] **UIQO-02**: Script enables showing file extensions and hidden files in Explorer `[EXISTING]`
-- [ ] **UIQO-03**: Script removes Gallery, Home, and OneDrive entries from Explorer navigation pane `[EXISTING OneDrive only -- extend with Gallery/Home]`
-- [ ] **UIQO-04**: Script sets Explorer default open location to This PC instead of Home `[NEW]`
-- [ ] **UIQO-05**: Script disables folder type auto-detection in Explorer (prevents layout changes for media folders) `[NEW]`
+- [x] **UIQO-01**: Script restores classic/full right-click context menu (with 24H2 fallback detection and alternative approach if registry hack is broken) `[EXISTING -- extend with 24H2 detection]`
+- [x] **UIQO-02**: Script enables showing file extensions and hidden files in Explorer `[EXISTING]`
+- [x] **UIQO-03**: Script removes Gallery, Home, and OneDrive entries from Explorer navigation pane `[EXISTING OneDrive only -- extend with Gallery/Home]`
+- [x] **UIQO-04**: Script sets Explorer default open location to This PC instead of Home `[NEW]`
+- [x] **UIQO-05**: Script disables folder type auto-detection in Explorer (prevents layout changes for media folders) `[NEW]`
 - [ ] **UIQO-06**: Script removes Recommended section from Start menu `[EXISTING -- partial via content delivery, extend]`
 - [ ] **UIQO-07**: Script removes Start menu ads and suggested app promotions `[EXISTING]`
 - [ ] **UIQO-08**: Script removes Task View and Chat/Teams icon from taskbar `[EXISTING Chat only -- extend with Task View]`
@@ -168,11 +168,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRIV-05 | Phase 3: Privacy and Telemetry | Complete |
 | PRIV-06 | Phase 3: Privacy and Telemetry | Complete |
 | PRIV-07 | Phase 3: Privacy and Telemetry | Complete |
-| UIQO-01 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-02 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-03 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-04 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-05 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-01 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-02 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-03 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-04 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-05 | Phase 4: UI and Quality of Life | Complete |
 | UIQO-06 | Phase 4: UI and Quality of Life | Pending |
 | UIQO-07 | Phase 4: UI and Quality of Life | Pending |
 | UIQO-08 | Phase 4: UI and Quality of Life | Pending |
