@@ -42,14 +42,81 @@ function Disable-TelemetryServices {
     }
 }
 
-# --- Private: Set-PrivacyToggles (placeholder -- Task 2 fills this in) ---
+# --- Private: Set-PrivacyToggles ---
+
+function Set-PrivacyToggles {
+    Write-Status -Status "INFO" -Message "Configuring privacy toggles"
+
+    # Advertising ID (HKLM policy)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo" `
+        -Name "DisabledByGroupPolicy" -Value 1 -Description "Disable advertising ID"
+
+    # Activity history (HKLM policy)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\System" `
+        -Name "EnableActivityFeed" -Value 0 -Description "Disable activity feed"
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\System" `
+        -Name "PublishUserActivities" -Value 0 -Description "Disable publish user activities"
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\System" `
+        -Name "UploadUserActivities" -Value 0 -Description "Disable upload user activities"
+
+    # Tailored Experiences -- two layers (direct setting + policy)
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Privacy" `
+        -Name "TailoredExperiencesWithDiagnosticDataEnabled" -Value 0 `
+        -Description "Disable tailored experiences"
+    Set-RegistryTweak -Path "HKCU:\Software\Policies\Microsoft\Windows\CloudContent" `
+        -Name "DisableTailoredExperiencesWithDiagnosticData" -Value 1 `
+        -Description "Disable tailored experiences (policy)"
+
+    # Location -- per-app HKCU ConsentStore default deny (not global HKLM disable)
+    # REG_SZ "Deny" defaults location to off for all apps, but users can still
+    # enable per-app via Settings > Privacy > Location
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location" `
+        -Name "Value" -Value "Deny" -Type String -Description "Default deny location access (per-app override via Settings)"
+
+    # Remove the old HKLM global disable if it exists (from previous code or prior runs)
+    # This undoes the global disable to allow per-app control
+    $hklmLocationPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors"
+    if (Test-Path $hklmLocationPath) {
+        Remove-ItemProperty -Path $hklmLocationPath -Name "DisableLocation" -ErrorAction SilentlyContinue
+        Write-Status -Status "DONE" -Message "Remove global location disable" -Detail "Allows per-app control"
+    }
+
+    # Online Speech Recognition
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy" `
+        -Name "HasAccepted" -Value 0 -Description "Disable online speech recognition"
+
+    # Find My Device
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\FindMyDevice" `
+        -Name "AllowFindMyDevice" -Value 0 -Description "Disable Find My Device"
+
+    # Inking & typing (HKCU)
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\InputPersonalization" `
+        -Name "RestrictImplicitInkCollection" -Value 1 -Description "Restrict implicit ink collection"
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\InputPersonalization" `
+        -Name "RestrictImplicitTextCollection" -Value 1 -Description "Restrict implicit text collection"
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\InputPersonalization\TrainedDataStore" `
+        -Name "HarvestContacts" -Value 0 -Description "Disable contact harvesting for typing"
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Personalization\Settings" `
+        -Name "AcceptedPrivacyPolicy" -Value 0 -Description "Reject personalization privacy policy"
+
+    # Feedback frequency (HKCU)
+    Set-RegistryTweak -Path "HKCU:\SOFTWARE\Microsoft\Siuf\Rules" `
+        -Name "NumberOfSIUFInPeriod" -Value 0 -Description "Disable feedback prompts"
+    Remove-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Siuf\Rules" -Name "PeriodInNanoSeconds" -ErrorAction SilentlyContinue
+
+    # App Launch Tracking -- prevents Windows from tracking which apps you launch
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" `
+        -Name "Start_TrackProgs" -Value 0 -Description "Disable app launch tracking"
+}
 
 # --- Exported: Invoke-Privacy ---
 
 function Invoke-Privacy {
     [CmdletBinding()]
     param()
-    Set-PrivacySettings
+    Set-TelemetrySettings
+    Disable-TelemetryServices
+    Set-PrivacyToggles
 }
 
 Export-ModuleMember -Function Invoke-Privacy
