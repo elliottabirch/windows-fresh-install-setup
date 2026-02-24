@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Browsers",
+      "packages": [
+        {
+          "id": "Google.Chrome.EXE",
+          "name": "Google Chrome"
+        },
+        {
+          "id": "Mozilla.Firefox",
+          "name": "Mozilla Firefox"
+        }
+      ]
+    },
+    {
+      "name": "Dev Tools",
+      "packages": [
+        {
+          "id": "Microsoft.VisualStudioCode",
+          "name": "Visual Studio Code"
+        },
+        {
+          "id": "Microsoft.VisualStudio.2022.BuildTools",
+          "name": "Visual Studio Build Tools 2022",
+          "depends_on": ["Microsoft.VisualStudioCode"],
+          "override": "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+        },
+        {
+          "id": "Git.Git",
+          "name": "Git"
+        }
+      ]
+    },
+    {
+      "name": "Communication",
+      "packages": [
+        {
+          "id": "SlackTechnologies.Slack",
+          "name": "Slack"
+        },
+        {
+          "id": "Discord.Discord",
+          "name": "Discord"
+        }
+      ]
+    }
+  ]
+}
