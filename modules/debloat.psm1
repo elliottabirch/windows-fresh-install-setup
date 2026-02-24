@@ -302,6 +302,8 @@ function Suppress-Notifications {
         -Description "Disable soft landing tips"
     Set-RegistryTweak -Path $cdmPath -Name "SystemPaneSuggestionsEnabled" -Value 0 `
         -Description "Disable system pane suggestions"
+    Set-RegistryTweak -Path $cdmPath -Name "FeatureManagementEnabled" -Value 0 `
+        -Description "Disable feature management (24H2 content delivery)"
 
     # Disable specific subscribed content types
     Set-RegistryTweak -Path $cdmPath -Name "SubscribedContent-310093Enabled" -Value 0 `
@@ -320,6 +322,14 @@ function Suppress-Notifications {
         -Description "Disable suggested content in Settings"
     Set-RegistryTweak -Path $cdmPath -Name "SubscribedContent-353698Enabled" -Value 0 `
         -Description "Disable Timeline suggestions"
+    Set-RegistryTweak -Path $cdmPath -Name "SubscribedContent-310094Enabled" -Value 0 `
+        -Description "Disable tips, tricks and suggestions notifications"
+    Set-RegistryTweak -Path $cdmPath -Name "SubscribedContent-338387Enabled" -Value 0 `
+        -Description "Disable Get Fun Facts, Tips, etc. on lock screen"
+    Set-RegistryTweak -Path $cdmPath -Name "SubscribedContent-346480Enabled" -Value 0 `
+        -Description "Disable Suggested in Settings"
+    Set-RegistryTweak -Path $cdmPath -Name "SubscribedContent-346481Enabled" -Value 0 `
+        -Description "Disable account-related notifications"
 
     # Start menu recommendations and recent items
     $explorerAdvancedPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
@@ -327,6 +337,16 @@ function Suppress-Notifications {
         -Description "Disable Start menu recommendations"
     Set-RegistryTweak -Path $explorerAdvancedPath -Name "Start_TrackDocs" -Value 0 `
         -Description "Disable recently opened items in Start menu"
+
+    # Disable "Suggest ways I can finish setting up my device" in Settings
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement" `
+        -Name "ScoobeSystemSettingEnabled" -Value 0 `
+        -Description "Disable 'finish setting up' suggestions"
+
+    # Disable tips and suggestions notifications toast
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested" `
+        -Name "Enabled" -Value 0 `
+        -Description "Disable suggested notifications toast"
 }
 
 # --- Exported: Invoke-Debloat ---
