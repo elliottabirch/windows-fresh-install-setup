@@ -178,26 +178,106 @@ function Remove-OneDrive {
     Set-RegistryTweak -Path $clsid -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Description "Remove OneDrive from Explorer nav pane"
 }
 
-# --- Private: Disable-CortanaAndSearch ---
+# --- Private: Disable-SystemFeatures ---
 
-function Disable-CortanaAndSearch {
-    Write-Status -Status "INFO" -Message "Disabling Cortana, web search, and Copilot"
+function Disable-SystemFeatures {
+    # Copilot removal -- layered approach for 24H2 durability
+    Write-Status -Status "INFO" -Message "Removing Copilot"
+    foreach ($name in @("Microsoft.Copilot", "Microsoft.Windows.Copilot")) {
+        $pkg = Get-AppxPackage -AllUsers -Name $name -ErrorAction SilentlyContinue
+        if ($pkg) {
+            $pkg | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
+            Write-Status -Status "DONE" -Message "Uninstall $name"
+        }
+    }
 
-    # Cortana (HKLM policy)
+    # Deprovision Copilot (prevent install on new profiles)
+    Get-AppxProvisionedPackage -Online |
+        Where-Object { $_.DisplayName -like "*Copilot*" } |
+        ForEach-Object {
+            Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction SilentlyContinue | Out-Null
+            Write-Status -Status "DONE" -Message "Deprovision Copilot" -Detail $_.DisplayName
+        }
+
+    # HKLM policy (more durable than HKCU on 24H2)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot" `
+        -Name "TurnOffWindowsCopilot" -Value 1 -Description "Disable Windows Copilot (HKLM policy)"
+
+    # HKCU policy (backward compat layer)
+    Set-RegistryTweak -Path "HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot" `
+        -Name "TurnOffWindowsCopilot" -Value 1 -Description "Disable Windows Copilot (HKCU policy)"
+
+    # Widgets removal -- full removal for 24H2
+    Write-Status -Status "INFO" -Message "Removing Widgets"
+    $widgetPkg = Get-AppxPackage -AllUsers -Name "MicrosoftWindows.Client.WebExperience" -ErrorAction SilentlyContinue
+    if ($widgetPkg) {
+        $widgetPkg | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
+        Write-Status -Status "DONE" -Message "Uninstall Widgets package"
+    } else {
+        Write-Status -Status "SKIP" -Message "Uninstall Widgets package" -Detail "Not installed"
+    }
+
+    # Deprovision Widgets
+    Get-AppxProvisionedPackage -Online |
+        Where-Object { $_.DisplayName -like "*WebExperience*" } |
+        ForEach-Object {
+            Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction SilentlyContinue | Out-Null
+            Write-Status -Status "DONE" -Message "Deprovision Widgets" -Detail $_.DisplayName
+        }
+
+    # Widgets Group Policy (works on all editions including Home)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Dsh" `
+        -Name "AllowNewsAndInterests" -Value 0 -Description "Disable Widgets via policy"
+
+    # Hide Widgets taskbar icon
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" `
+        -Name "TaskbarDa" -Value 0 -Description "Hide Widgets taskbar icon"
+
+    # Kill Widgets background processes
+    Stop-Process -Name "Widgets" -Force -ErrorAction SilentlyContinue
+    Stop-Process -Name "WidgetService" -Force -ErrorAction SilentlyContinue
+
+    # Cortana cleanup -- defensive, handles both fresh 24H2 and upgrade scenarios
+    Write-Status -Status "INFO" -Message "Cleaning up Cortana"
+    $cortanaPkg = Get-AppxPackage -AllUsers -Name "Microsoft.549981C3F5F10" -ErrorAction SilentlyContinue
+    if ($cortanaPkg) {
+        $cortanaPkg | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
+        Write-Status -Status "DONE" -Message "Uninstall Cortana"
+    } else {
+        Write-Status -Status "SKIP" -Message "Uninstall Cortana" -Detail "Not installed (expected on fresh 24H2)"
+    }
+
+    # Cortana policy
     Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search" `
         -Name "AllowCortana" -Value 0 -Description "Disable Cortana"
 
-    # Bing/web search (HKCU + HKLM)
+    # Disable Cortana scheduled tasks if they exist
+    $cortanaTasks = Get-ScheduledTask -TaskPath "\Microsoft\Windows\*" -ErrorAction SilentlyContinue |
+        Where-Object { $_.TaskName -like "*Cortana*" }
+    foreach ($task in $cortanaTasks) {
+        Disable-ScheduledTask -TaskName $task.TaskName -TaskPath $task.TaskPath -ErrorAction SilentlyContinue | Out-Null
+        Write-Status -Status "DONE" -Message "Disable Cortana task" -Detail $task.TaskName
+    }
+
+    # Bing search disable -- HKLM policy primary, HKCU secondary
+    Write-Status -Status "INFO" -Message "Disabling Bing web search in Start menu"
+
+    # Primary: HKLM policy (system-wide, survives profile resets)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer" `
+        -Name "DisableSearchBoxSuggestions" -Value 1 -Description "Disable search box web suggestions (policy)"
+
+    # Secondary: HKCU (per-user, covers edge cases)
     Set-RegistryTweak -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" `
         -Name "BingSearchEnabled" -Value 0 -Description "Disable Bing search in Start menu"
-    Set-RegistryTweak -Path "HKCU:\SOFTWARE\Policies\Microsoft\Windows\Explorer" `
-        -Name "DisableSearchBoxSuggestions" -Value 1 -Description "Disable search box suggestions"
+
+    # Tertiary: Disable dynamic search content
     Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search" `
         -Name "EnableDynamicContentInWSB" -Value 0 -Description "Disable dynamic content in search"
 
-    # Windows Copilot (HKCU policy -- Win 11 only, safe no-op on Win 10)
-    Set-RegistryTweak -Path "HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot" `
-        -Name "TurnOffWindowsCopilot" -Value 1 -Description "Disable Windows Copilot"
+    # Microsoft Store auto-update disable (user wants full control)
+    Write-Status -Status "INFO" -Message "Disabling Microsoft Store auto-updates"
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore" `
+        -Name "AutoDownload" -Value 2 -Description "Disable Microsoft Store auto-updates"
 }
 
 # --- Private: Suppress-Notifications ---
@@ -256,7 +336,7 @@ function Invoke-Debloat {
     param()
     Remove-BloatwareApps
     Remove-OneDrive
-    Disable-CortanaAndSearch
+    Disable-SystemFeatures
     Suppress-Notifications
 }
 
