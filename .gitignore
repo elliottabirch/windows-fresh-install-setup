@@ -14,3 +14,7 @@ Desktop.ini
 
 # Claude Code local settings (not portable)
 dotfiles/claude/settings.local.json
+
+# VM artifacts (large binaries)
+*.iso
+*.vhdx
