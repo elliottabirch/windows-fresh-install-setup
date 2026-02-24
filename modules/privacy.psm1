@@ -148,6 +148,46 @@ function Set-DeliveryOptimization {
         -Description "Set Delivery Optimization to HTTP Only (no P2P)"
 }
 
+# --- Private: Disable-TelemetryTasks ---
+
+function Disable-TelemetryTasks {
+    # Disable only (not delete) -- reversible. Phase 9 remediation can re-disable if Windows Update re-enables.
+    Write-Status -Status "INFO" -Message "Disabling telemetry scheduled tasks"
+
+    $telemetryTasks = @(
+        # Customer Experience Improvement Program
+        @{ Path = "\Microsoft\Windows\Customer Experience Improvement Program\"; Name = "Consolidator" }
+        @{ Path = "\Microsoft\Windows\Customer Experience Improvement Program\"; Name = "UsbCeip" }
+        @{ Path = "\Microsoft\Windows\Customer Experience Improvement Program\"; Name = "KernelCeipTask" }
+        # Device Management / Feedback
+        @{ Path = "\Microsoft\Windows\Feedback\Siuf\"; Name = "DmClient" }
+        @{ Path = "\Microsoft\Windows\Feedback\Siuf\"; Name = "DmClientOnScenarioDownload" }
+        # Xbox telemetry
+        @{ Path = "\Microsoft\XblGameSave\"; Name = "XblGameSaveTask" }
+        # Disk diagnostic data
+        @{ Path = "\Microsoft\Windows\DiskDiagnostic\"; Name = "Microsoft-Windows-DiskDiagnosticDataCollector" }
+        # Windows Error Reporting queue
+        @{ Path = "\Microsoft\Windows\Windows Error Reporting\"; Name = "QueueReporting" }
+        # Maps telemetry
+        @{ Path = "\Microsoft\Windows\Maps\"; Name = "MapsToastTask" }
+        @{ Path = "\Microsoft\Windows\Maps\"; Name = "MapsUpdateTask" }
+    )
+
+    foreach ($taskDef in $telemetryTasks) {
+        $task = Get-ScheduledTask -TaskName $taskDef.Name -TaskPath $taskDef.Path -ErrorAction SilentlyContinue
+        if ($null -eq $task) {
+            Write-Status -Status "SKIP" -Message "Disable task $($taskDef.Name)" -Detail "Not found"
+            continue
+        }
+        if ($task.State -eq "Disabled") {
+            Write-Status -Status "SKIP" -Message "Disable task $($taskDef.Name)" -Detail "Already disabled"
+            continue
+        }
+        Disable-ScheduledTask -TaskName $taskDef.Name -TaskPath $taskDef.Path -ErrorAction SilentlyContinue | Out-Null
+        Write-Status -Status "DONE" -Message "Disable task $($taskDef.Name)"
+    }
+}
+
 # --- Exported: Invoke-Privacy ---
 
 function Invoke-Privacy {
@@ -156,6 +196,9 @@ function Invoke-Privacy {
     Set-TelemetrySettings
     Disable-TelemetryServices
     Set-PrivacyToggles
+    Disable-WindowsSpotlight
+    Set-DeliveryOptimization
+    Disable-TelemetryTasks
 }
 
 Export-ModuleMember -Function Invoke-Privacy
