@@ -25,7 +25,32 @@ function Set-ExplorerDefaults {
     Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\CabinetState" `
         -Name "FullPath" -Value 1 -Description "Show full path in title bar"
 
-    # Classic right-click context menu (Win 11 trick, safe no-op on Win 10)
+    # Open Explorer to This PC instead of Home
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "LaunchTo" -Value 1 `
+        -Description "Open Explorer to This PC"
+
+    # Enable compact view (tighter Windows 10-style spacing)
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "UseCompactMode" -Value 1 `
+        -Description "Enable compact view in Explorer"
+
+    # Disable folder type auto-detection (force General Items for all folders)
+    $bagsFolderPath = "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell"
+    try {
+        if (-not (Test-Path $bagsFolderPath)) {
+            New-Item -Path $bagsFolderPath -Force | Out-Null
+        }
+        Set-RegistryTweak -Path $bagsFolderPath -Name "FolderType" -Value "NotSpecified" `
+            -Type String -Description "Disable folder type auto-detection (General Items for all)"
+    }
+    catch {
+        Write-Status -Status "FAIL" -Message "Disable folder type auto-detection" -Detail $_.Exception.Message
+    }
+
+    # Classic right-click context menu via CLSID InprocServer32 hack.
+    # Status (2026-02): Works on 24H2 but Microsoft has signaled deprecation.
+    # No alternative registry-only method exists. If this breaks in a future
+    # cumulative update, right-clicking will show the truncated Win11 menu.
+    # The user constraint is: registry-only, no third-party tools.
     $contextMenuGuid = "{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
     $contextMenuPath = "HKCU:\Software\Classes\CLSID\$contextMenuGuid\InprocServer32"
     try {
