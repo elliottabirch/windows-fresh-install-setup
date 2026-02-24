@@ -208,6 +208,50 @@ function Set-TaskbarDefaults {
         -Detail "Settings > Personalization > Taskbar > Other system tray icons"
 }
 
+# --- Private: Unpin-DefaultTaskbarApps ---
+
+function Unpin-DefaultTaskbarApps {
+    Write-Status -Status "INFO" -Message "Unpinning default taskbar apps"
+
+    # COM Shell.Application taskbar namespace does not work from elevated sessions.
+    # Detect elevation and skip gracefully rather than hanging or throwing Access Denied.
+    $isElevated = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
+        [Security.Principal.WindowsBuiltInRole]::Administrator)
+    if ($isElevated) {
+        Write-Status -Status "SKIP" -Message "Unpin default taskbar apps" `
+            -Detail "COM Shell verbs unavailable in elevated session; run from standard user context"
+        return
+    }
+
+    try {
+        $shell = New-Object -ComObject Shell.Application
+        $taskbar = $shell.NameSpace('shell:::{4234d49b-0245-4df3-b780-3893943456e1}')
+
+        if ($null -eq $taskbar) {
+            Write-Status -Status "SKIP" -Message "Unpin default taskbar apps" -Detail "Taskbar namespace unavailable"
+            return
+        }
+
+        foreach ($appName in @("Microsoft Edge", "Microsoft Store")) {
+            $app = $taskbar.Items() | Where-Object { $_.Name -eq $appName }
+            if ($null -eq $app) {
+                Write-Status -Status "SKIP" -Message "Unpin $appName" -Detail "Not pinned"
+                continue
+            }
+            $verb = $app.Verbs() | Where-Object { $_.Name -replace '&','' -match 'Unpin from taskbar' }
+            if ($null -eq $verb) {
+                Write-Status -Status "SKIP" -Message "Unpin $appName" -Detail "No unpin verb available"
+                continue
+            }
+            $verb.DoIt()
+            Write-Status -Status "DONE" -Message "Unpin $appName from taskbar"
+        }
+    }
+    catch {
+        Write-Status -Status "FAIL" -Message "Unpin default taskbar apps" -Detail $_.Exception.Message
+    }
+}
+
 # --- Private: Suppress-EdgeNagging ---
 
 function Suppress-EdgeNagging {
@@ -358,6 +402,7 @@ function Invoke-UITweaks {
     Remove-NavPaneClutter
     Set-StartMenuDefaults
     Set-TaskbarDefaults
+    Unpin-DefaultTaskbarApps
     Suppress-EdgeNagging
     Set-DarkMode
     Restart-ExplorerShell

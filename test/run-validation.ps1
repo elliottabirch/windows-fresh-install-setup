@@ -124,6 +124,7 @@ Write-Host ""
 
 $results = Invoke-Command -VMName $VMName -Credential $Credential -ScriptBlock {
     param($scriptPath, $args)
+    Set-ExecutionPolicy Bypass -Scope Process -Force
     & $scriptPath @args
 } -ArgumentList $validatePath, $argList
 

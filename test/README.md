@@ -44,6 +44,16 @@ $cred = Get-Credential   # VM's local admin credentials
 .\test\deploy-to-vm.ps1 -Credential $cred -Snapshot
 ```
 
+run from host:
+```powershell
+  Invoke-Command -VMName "FreshInstallTest" -Credential $cred -ScriptBlock {
+      Set-ExecutionPolicy Bypass -Scope Process -Force
+      cd C:\FreshInstallSetup
+      .\setup.ps1
+  }
+```
+OR IF THAT DOESTN WORK TRY
+
 Then connect to the VM and run setup:
 
 ```powershell
@@ -57,7 +67,10 @@ cd C:\FreshInstallSetup
 ### 5. Validate
 
 ```powershell
-.\test\run-validation.ps1 -Credential $cred -Detailed
+
+      .\test\run-validation.ps1 -Credential $cred -Detailed
+
+
 ```
 
 ### 6. Save post-setup state

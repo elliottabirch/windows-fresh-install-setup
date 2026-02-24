@@ -202,6 +202,7 @@ if ($RunSetup) {
 
     Invoke-Command -VMName $VMName -Credential $Credential -ScriptBlock {
         param($dest)
+        Set-ExecutionPolicy Bypass -Scope Process -Force
         Set-Location $dest
         & "$dest\setup.ps1"
     } -ArgumentList $DestinationPath

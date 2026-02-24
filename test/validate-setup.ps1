@@ -377,10 +377,17 @@ if ($Phase -in @("All", "Debloat")) {
         -Name "AllowNewsAndInterests" -Expected 0 `
         -Description "Widgets disabled via policy"
 
-    Test-RegistryCheck -Phase "Debloat" `
-        -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" `
-        -Name "TaskbarDa" -Expected 0 `
-        -Description "Widgets taskbar icon hidden"
+    # TaskbarDa may not exist on 24H2 when Widgets app is uninstalled -- Explorer
+    # doesn't create/retain the value without the component. Check value OR app removal.
+    $taskbarDaVal = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -ErrorAction SilentlyContinue).TaskbarDa
+    $widgetsGone = $null -eq (Get-AppxPackage -Name "MicrosoftWindows.Client.WebExperience" -AllUsers -ErrorAction SilentlyContinue)
+    if ($taskbarDaVal -eq 0) {
+        Add-CheckResult -Phase "Debloat" -Check "Widgets taskbar icon hidden" -Status "PASS" -Detail "TaskbarDa = 0"
+    } elseif ($widgetsGone) {
+        Add-CheckResult -Phase "Debloat" -Check "Widgets taskbar icon hidden" -Status "PASS" -Detail "Widgets app uninstalled (TaskbarDa unnecessary on 24H2)"
+    } else {
+        Add-CheckResult -Phase "Debloat" -Check "Widgets taskbar icon hidden" -Status "FAIL" -Detail "TaskbarDa not set and Widgets app still installed"
+    }
 
     # --- Cortana ---
 
@@ -722,8 +729,16 @@ if ($Phase -in @("All", "UITweaks")) {
 
     # --- Taskbar ---
 
-    Test-RegistryCheck -Phase "UITweaks" -Path $explorerAdvanced `
-        -Name "TaskbarDa" -Expected 0 -Description "Widgets button removed from taskbar"
+    # TaskbarDa may not exist on 24H2 when Widgets app is uninstalled
+    $taskbarDaVal = (Get-ItemProperty $explorerAdvanced -ErrorAction SilentlyContinue).TaskbarDa
+    $widgetsGone = $null -eq (Get-AppxPackage -Name "MicrosoftWindows.Client.WebExperience" -AllUsers -ErrorAction SilentlyContinue)
+    if ($taskbarDaVal -eq 0) {
+        Add-CheckResult -Phase "UITweaks" -Check "Widgets button removed from taskbar" -Status "PASS" -Detail "TaskbarDa = 0"
+    } elseif ($widgetsGone) {
+        Add-CheckResult -Phase "UITweaks" -Check "Widgets button removed from taskbar" -Status "PASS" -Detail "Widgets app uninstalled (TaskbarDa unnecessary on 24H2)"
+    } else {
+        Add-CheckResult -Phase "UITweaks" -Check "Widgets button removed from taskbar" -Status "FAIL" -Detail "TaskbarDa not set and Widgets app still installed"
+    }
 
     Test-RegistryCheck -Phase "UITweaks" -Path $explorerAdvanced `
         -Name "TaskbarMn" -Expected 0 -Description "Chat/Teams button removed"
@@ -739,10 +754,46 @@ if ($Phase -in @("All", "UITweaks")) {
     Test-RegistryCheck -Phase "UITweaks" -Path $explorerAdvanced `
         -Name "TaskbarGlomLevel" -Expected 2 -Description "Taskbar buttons never combined"
 
-    Test-RegistryCheck -Phase "UITweaks" `
-        -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Feeds" `
-        -Name "ShellFeedsTaskbarViewMode" -Expected 2 `
-        -Description "News and Interests disabled on taskbar"
+    # ShellFeedsTaskbarViewMode / Feeds key doesn't exist on 24H2 -- News and Interests
+    # was removed from the OS. The feature can't appear without the Feeds component.
+    $feedsKey = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Feeds" -ErrorAction SilentlyContinue
+    if ($feedsKey -and $feedsKey.ShellFeedsTaskbarViewMode -eq 2) {
+        Add-CheckResult -Phase "UITweaks" -Check "News and Interests disabled on taskbar" -Status "PASS" -Detail "ShellFeedsTaskbarViewMode = 2"
+    } elseif ($null -eq $feedsKey) {
+        Add-CheckResult -Phase "UITweaks" -Check "News and Interests disabled on taskbar" -Status "PASS" -Detail "Feeds key absent (feature not present on 24H2)"
+    } else {
+        Add-CheckResult -Phase "UITweaks" -Check "News and Interests disabled on taskbar" -Status "FAIL" -Detail "Feeds key exists but ShellFeedsTaskbarViewMode != 2"
+    }
+
+    # --- Taskbar app pins (Edge, Store) ---
+    # COM Shell.Application taskbar namespace requires a non-elevated Explorer session.
+    # Validation script may run elevated, so handle gracefully.
+
+    try {
+        $shell = New-Object -ComObject Shell.Application
+        $taskbar = $shell.NameSpace('shell:::{4234d49b-0245-4df3-b780-3893943456e1}')
+        if ($null -eq $taskbar) {
+            foreach ($appName in @("Microsoft Edge", "Microsoft Store")) {
+                Add-CheckResult -Phase "UITweaks" -Check "$appName unpinned from taskbar" -Status "SKIP" -Detail "Taskbar namespace unavailable (elevated session?)"
+            }
+        }
+        else {
+            foreach ($appName in @("Microsoft Edge", "Microsoft Store")) {
+                $app = $taskbar.Items() | Where-Object { $_.Name -eq $appName }
+                if ($null -eq $app) {
+                    Add-CheckResult -Phase "UITweaks" -Check "$appName unpinned from taskbar" -Status "PASS" -Detail "Not found in taskbar namespace"
+                }
+                else {
+                    Add-CheckResult -Phase "UITweaks" -Check "$appName unpinned from taskbar" -Status "FAIL" -Detail "Still pinned to taskbar"
+                }
+            }
+        }
+    }
+    catch {
+        foreach ($appName in @("Microsoft Edge", "Microsoft Store")) {
+            Add-CheckResult -Phase "UITweaks" -Check "$appName unpinned from taskbar" -Status "SKIP" -Detail "COM taskbar check failed: $($_.Exception.Message)"
+        }
+    }
 
     # --- Edge policies ---
 

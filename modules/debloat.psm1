@@ -36,6 +36,9 @@ function Remove-BloatwareApps {
     # Deprovisioned registry base path for belt-and-suspenders key creation
     $deprovBase = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned"
 
+    # Registry base for NonRemovable override (24H2 system-protected apps)
+    $inboxBase = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\InboxApplications"
+
     # Process exact-name apps
     foreach ($appName in $BloatwareApps) {
         $pkg = Get-AppxPackage -Name $appName -AllUsers -ErrorAction SilentlyContinue
@@ -43,6 +46,20 @@ function Remove-BloatwareApps {
             Write-Status -Status "SKIP" -Message "Remove $appName" -Detail "Not installed"
         }
         else {
+            # Override NonRemovable flag if set (required for system-protected apps on 24H2)
+            if ($pkg.NonRemovable) {
+                try {
+                    $inboxKeys = Get-ChildItem $inboxBase -ErrorAction SilentlyContinue |
+                        Where-Object { $_.Name -match [regex]::Escape($appName) }
+                    foreach ($key in $inboxKeys) {
+                        Set-ItemProperty -Path $key.PSPath -Name "NonRemovable" -Value 0 -Type DWord -Force
+                    }
+                }
+                catch {
+                    Write-Status -Status "FAIL" -Message "Override NonRemovable for $appName" -Detail $_.Exception.Message
+                }
+            }
+
             # Remove for all users. Often returns 0x80070002 for apps whose
             # package files are already gone; SilentlyContinue lets deprovision
             # handle the rest (deprovision is the authoritative cleanup step).
@@ -51,7 +68,7 @@ function Remove-BloatwareApps {
             if ($null -eq $remaining) {
                 Write-Status -Status "DONE" -Message "Remove $appName"
             } else {
-                Write-Status -Status "DONE" -Message "Remove $appName" -Detail "Stale registration; deprovision handles cleanup"
+                Write-Status -Status "FAIL" -Message "Remove $appName" -Detail "Package persisted after removal attempt"
             }
         }
 
@@ -67,8 +84,10 @@ function Remove-BloatwareApps {
             Write-Status -Status "FAIL" -Message "Deprovision $appName" -Detail $_.Exception.Message
         }
 
-        # Belt-and-suspenders: ensure Deprovisioned registry key exists
-        $deprovKey = "$deprovBase\${appName}_8wekyb3d8bbwe"
+        # Belt-and-suspenders: ensure Deprovisioned registry key exists.
+        # Use actual PackageFamilyName when available (handles system-publisher suffix).
+        $familyName = if ($pkg) { $pkg.PackageFamilyName } else { "${appName}_8wekyb3d8bbwe" }
+        $deprovKey = "$deprovBase\$familyName"
         if (-not (Test-Path $deprovKey)) {
             New-Item -Path $deprovKey -Force | Out-Null
         }
@@ -90,12 +109,26 @@ function Remove-BloatwareApps {
                 continue
             }
 
+            # Override NonRemovable flag if set
+            if ($pkg.NonRemovable) {
+                try {
+                    $inboxKeys = Get-ChildItem $inboxBase -ErrorAction SilentlyContinue |
+                        Where-Object { $_.Name -match [regex]::Escape($pkgName) }
+                    foreach ($key in $inboxKeys) {
+                        Set-ItemProperty -Path $key.PSPath -Name "NonRemovable" -Value 0 -Type DWord -Force
+                    }
+                }
+                catch {
+                    Write-Status -Status "FAIL" -Message "Override NonRemovable for $pkgName" -Detail $_.Exception.Message
+                }
+            }
+
             $pkg | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
             $remaining = Get-AppxPackage -Name $pkgName -AllUsers -ErrorAction SilentlyContinue
             if ($null -eq $remaining) {
                 Write-Status -Status "DONE" -Message "Remove $pkgName" -Detail "Matched $pattern"
             } else {
-                Write-Status -Status "DONE" -Message "Remove $pkgName" -Detail "Matched $pattern; deprovision handles cleanup"
+                Write-Status -Status "FAIL" -Message "Remove $pkgName" -Detail "Matched $pattern; package persisted after removal attempt"
             }
 
             # Deprovision wildcard matches
@@ -111,7 +144,7 @@ function Remove-BloatwareApps {
             }
 
             # Belt-and-suspenders: ensure Deprovisioned registry key exists
-            $deprovKey = "$deprovBase\${pkgName}_8wekyb3d8bbwe"
+            $deprovKey = "$deprovBase\$($pkg.PackageFamilyName)"
             if (-not (Test-Path $deprovKey)) {
                 New-Item -Path $deprovKey -Force | Out-Null
             }
