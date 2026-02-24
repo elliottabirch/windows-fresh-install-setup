@@ -41,11 +41,11 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **UIQO-03**: Script removes Gallery, Home, and OneDrive entries from Explorer navigation pane `[EXISTING OneDrive only -- extend with Gallery/Home]`
 - [x] **UIQO-04**: Script sets Explorer default open location to This PC instead of Home `[NEW]`
 - [x] **UIQO-05**: Script disables folder type auto-detection in Explorer (prevents layout changes for media folders) `[NEW]`
-- [ ] **UIQO-06**: Script removes Recommended section from Start menu `[EXISTING -- partial via content delivery, extend]`
-- [ ] **UIQO-07**: Script removes Start menu ads and suggested app promotions `[EXISTING]`
-- [ ] **UIQO-08**: Script removes Task View and Chat/Teams icon from taskbar `[EXISTING Chat only -- extend with Task View]`
-- [ ] **UIQO-09**: Script sets taskbar to never combine buttons (show labels) `[NEW]`
-- [ ] **UIQO-10**: Script provides custom pinned app layout for Start menu (after bloatware removal) `[NEW]`
+- [x] **UIQO-06**: Script removes Recommended section from Start menu `[EXISTING -- partial via content delivery, extend]`
+- [x] **UIQO-07**: Script removes Start menu ads and suggested app promotions `[EXISTING]`
+- [x] **UIQO-08**: Script removes Task View and Chat/Teams icon from taskbar `[EXISTING Chat only -- extend with Task View]`
+- [x] **UIQO-09**: Script sets taskbar to never combine buttons (show labels) `[NEW]`
+- [x] **UIQO-10**: Script provides custom pinned app layout for Start menu (after bloatware removal) `[NEW]`
 
 ### Edge Suppression
 
@@ -173,11 +173,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UIQO-03 | Phase 4: UI and Quality of Life | Complete |
 | UIQO-04 | Phase 4: UI and Quality of Life | Complete |
 | UIQO-05 | Phase 4: UI and Quality of Life | Complete |
-| UIQO-06 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-07 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-08 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-09 | Phase 4: UI and Quality of Life | Pending |
-| UIQO-10 | Phase 4: UI and Quality of Life | Pending |
+| UIQO-06 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-07 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-08 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-09 | Phase 4: UI and Quality of Life | Complete |
+| UIQO-10 | Phase 4: UI and Quality of Life | Complete |
 | EDGE-01 | Phase 4: UI and Quality of Life | Pending |
 | EDGE-02 | Phase 4: UI and Quality of Life | Pending |
 | EDGE-03 | Phase 4: UI and Quality of Life | Pending |

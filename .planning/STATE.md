@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 4: UI and Quality of Life -- Plan 01 complete, 2 remaining.
+**Current focus:** Phase 4: UI and Quality of Life -- Plan 02 complete, 1 remaining.
 
 ## Current Position
 
 Phase: 4 of 9 (UI and Quality of Life)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing Phase 04
-Last activity: 2026-02-24 -- Plan 04-01 complete (Explorer defaults + nav pane cleanup)
+Last activity: 2026-02-24 -- Plan 04-02 complete (Start menu + taskbar customization)
 
-Progress: [####......] 39%
+Progress: [####......] 44%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 3 min
-- Total execution time: 0.33 hours
+- Total execution time: 0.37 hours
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [####......] 39%
 | 1. Framework Adaptation | 2 | 8 min | 4 min |
 | 2. Debloating | 2 | 5 min | 2.5 min |
 | 3. Privacy and Telemetry | 2 | 5 min | 2.5 min |
-| 4. UI and Quality of Life | 1 | 2 min | 2 min |
+| 4. UI and Quality of Life | 2 | 4 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 5 min, 3 min, 3 min, 2 min, 2 min
+- Last 5 plans: 3 min, 3 min, 2 min, 2 min, 2 min
 - Trend: stable/improving
 
 *Updated after each plan completion*
@@ -78,6 +78,10 @@ Recent decisions affecting current work:
 - [Plan 04-01]: Nav pane CLSID hiding uses Set-ItemProperty directly (not Set-RegistryTweak) for CLSID key creation pattern.
 - [Plan 04-01]: OneDrive nav pane entry explicitly skipped with note pointing to Phase 2 debloat.
 - [Plan 04-01]: 24H2 context menu comment documents deprecation risk and registry-only constraint.
+- [Plan 04-02]: HideRecommendedSection uses 4-layer approach: HKLM policy, PolicyManager, Education trick, Start_Layout.
+- [Plan 04-02]: ConfigureStartPins uses direct Set-ItemProperty (not Set-RegistryTweak) for String value with companion ProviderSet DWord.
+- [Plan 04-02]: TaskbarAl placed in Set-StartMenuDefaults (not Set-TaskbarDefaults) as left alignment is a Start menu layout decision.
+- [Plan 04-02]: System tray icon overflow documented as manual step with INFO message (EnableAutoTray ignored on Win11 22H2+).
 
 ### Pending Todos
 
@@ -92,5 +96,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 04-01-PLAN.md
-Resume file: .planning/phases/04-ui-and-quality-of-life/04-01-SUMMARY.md
+Stopped at: Completed 04-02-PLAN.md
+Resume file: .planning/phases/04-ui-and-quality-of-life/04-02-SUMMARY.md
