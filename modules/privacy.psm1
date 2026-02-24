@@ -109,6 +109,45 @@ function Set-PrivacyToggles {
         -Name "Start_TrackProgs" -Value 0 -Description "Disable app launch tracking"
 }
 
+# --- Private: Disable-WindowsSpotlight ---
+
+function Disable-WindowsSpotlight {
+    Write-Status -Status "INFO" -Message "Disabling Windows Spotlight and lock screen suggestions"
+
+    # Use ContentDeliveryManager HKCU keys (Home/Pro compatible).
+    # Do NOT use the Enterprise-only CloudContent "DisableWindowsSpotlight*" policy
+    # -- it has no effect on Home/Pro.
+    $cdmPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager"
+
+    Set-RegistryTweak -Path $cdmPath -Name "RotatingLockScreenEnabled" -Value 0 `
+        -Description "Disable Windows Spotlight on lock screen"
+
+    Set-RegistryTweak -Path $cdmPath -Name "RotatingLockScreenOverlayEnabled" -Value 0 `
+        -Description "Disable lock screen tips and fun facts overlay"
+
+    # Also set in debloat.psm1 Suppress-Notifications -- intentional redundancy for
+    # module self-containment (Set-RegistryTweak is idempotent, skips if already set)
+    Set-RegistryTweak -Path $cdmPath -Name "SubscribedContent-338387Enabled" -Value 0 `
+        -Description "Disable lock screen tips subscribed content"
+
+    # This specific CloudContent key works on Pro (harmless no-op on Home).
+    # NOT the same as the Enterprise-only "DisableWindowsSpotlight*" policy key.
+    Set-RegistryTweak -Path "HKCU:\Software\Policies\Microsoft\Windows\CloudContent" `
+        -Name "DisableSpotlightCollectionOnDesktop" -Value 1 `
+        -Description "Disable Windows Spotlight on desktop"
+}
+
+# --- Private: Set-DeliveryOptimization ---
+
+function Set-DeliveryOptimization {
+    Write-Status -Status "INFO" -Message "Setting Delivery Optimization to This PC only"
+
+    # DODownloadMode=0 disables P2P but keeps DO service for CDN acceleration. Do NOT disable DoSvc.
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" `
+        -Name "DODownloadMode" -Value 0 `
+        -Description "Set Delivery Optimization to HTTP Only (no P2P)"
+}
+
 # --- Exported: Invoke-Privacy ---
 
 function Invoke-Privacy {
