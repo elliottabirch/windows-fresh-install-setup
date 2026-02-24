@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Framework Adaptation** - Adapt pulled orchestrator and module system; establish idempotency patterns and restore point creation
 - [x] **Phase 2: Debloating** - Remove preinstalled bloatware, Copilot, Widgets, Cortana, Bing, OneDrive, and silent app installs
 - [x] **Phase 3: Privacy and Telemetry** - Disable telemetry collection, tracking services, advertising ID, and telemetry scheduled tasks
-- [ ] **Phase 4: UI and Quality of Life** - Restore classic context menu, clean up Explorer/Start/Taskbar, suppress Edge annoyances, set dark mode
+- [x] **Phase 4: UI and Quality of Life** - Restore classic context menu, clean up Explorer/Start/Taskbar, suppress Edge annoyances, set dark mode
 - [ ] **Phase 5: Program Installation** - Bootstrap winget, bulk install C: drive programs, create driver and dev prerequisite checklists
 - [ ] **Phase 6: E: Drive Re-Registration** - Restore PATH entries, Defender exclusions, and startup entries for portable apps on E: drive
 - [ ] **Phase 7: Gaming Optimization** - Disable VBS, set power plan, optimize services, apply performance registry tweaks, configure GPU settings
@@ -84,9 +84,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 04-01-PLAN.md -- Extend Explorer defaults (This PC, compact view, folder type auto-detect) and add nav pane cleanup (Gallery, Home removal)
-- [ ] 04-02-PLAN.md -- Add Start menu customization (Recommended hide, pin clearing, left-align) and extend taskbar (Task View, search, never-combine, news)
-- [ ] 04-03-PLAN.md -- Extend Edge suppression with 24H2 policies, verify dark mode, wire Invoke-UITweaks entry point
+- [x] 04-01-PLAN.md -- Extend Explorer defaults (This PC, compact view, folder type auto-detect) and add nav pane cleanup (Gallery, Home removal)
+- [x] 04-02-PLAN.md -- Add Start menu customization (Recommended hide, pin clearing, left-align) and extend taskbar (Task View, search, never-combine, news)
+- [x] 04-03-PLAN.md -- Extend Edge suppression with 24H2 policies, verify dark mode, wire Invoke-UITweaks entry point
 
 ### Phase 5: Program Installation
 **Goal**: All standard C: drive programs are installed via winget from a version-controlled package list, and checklists exist for drivers and dev prerequisites that require manual steps

@@ -49,9 +49,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Edge Suppression
 
-- [ ] **EDGE-01**: Script suppresses Edge first-run experience, default browser nag, sidebar, startup boost, sign-in prompts `[EXISTING]`
-- [ ] **EDGE-02**: Script disables Copilot in Edge, Bing Chat on new tab, Microsoft 365 Copilot icon `[EXISTING]`
-- [ ] **EDGE-03**: Script disables Edge shopping assistant, Microsoft Rewards, collections, new tab content `[EXISTING]`
+- [x] **EDGE-01**: Script suppresses Edge first-run experience, default browser nag, sidebar, startup boost, sign-in prompts `[EXISTING]`
+- [x] **EDGE-02**: Script disables Copilot in Edge, Bing Chat on new tab, Microsoft 365 Copilot icon `[EXISTING]`
+- [x] **EDGE-03**: Script disables Edge shopping assistant, Microsoft Rewards, collections, new tab content `[EXISTING]`
 
 ### Notification & Content Suppression
 
@@ -60,7 +60,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Dark Mode
 
-- [ ] **DARK-01**: Script sets dark mode for both system UI and apps `[EXISTING]`
+- [x] **DARK-01**: Script sets dark mode for both system UI and apps `[EXISTING]`
 
 ### Program Installation
 
@@ -178,12 +178,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UIQO-08 | Phase 4: UI and Quality of Life | Complete |
 | UIQO-09 | Phase 4: UI and Quality of Life | Complete |
 | UIQO-10 | Phase 4: UI and Quality of Life | Complete |
-| EDGE-01 | Phase 4: UI and Quality of Life | Pending |
-| EDGE-02 | Phase 4: UI and Quality of Life | Pending |
-| EDGE-03 | Phase 4: UI and Quality of Life | Pending |
+| EDGE-01 | Phase 4: UI and Quality of Life | Complete |
+| EDGE-02 | Phase 4: UI and Quality of Life | Complete |
+| EDGE-03 | Phase 4: UI and Quality of Life | Complete |
 | NOTF-01 | Phase 2: Debloating | Complete |
 | NOTF-02 | Phase 2: Debloating | Complete |
-| DARK-01 | Phase 4: UI and Quality of Life | Pending |
+| DARK-01 | Phase 4: UI and Quality of Life | Complete |
 | INST-01 | Phase 5: Program Installation | Pending |
 | INST-02 | Phase 5: Program Installation | Pending |
 | INST-03 | Phase 5: Program Installation | Pending |
