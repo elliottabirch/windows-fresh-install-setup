@@ -181,7 +181,31 @@ function Set-TaskbarDefaults {
     Set-RegistryTweak -Path $explorerAdvancedPath -Name "TaskbarMn" -Value 0 `
         -Description "Remove Chat/Teams button from taskbar"
 
-    # Note: Search and Task View are intentionally preserved (user decision)
+    # Remove Task View button (user doesn't use virtual desktops; Win+Tab still available)
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "ShowTaskViewButton" -Value 0 `
+        -Description "Remove Task View button from taskbar"
+
+    # Search: icon only (0=Hidden, 1=Icon only, 2=Search box, 3=Icon with label)
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Search" `
+        -Name "SearchboxTaskbarMode" -Value 1 -Description "Show search as icon only on taskbar"
+
+    # Never combine taskbar buttons (show labels). Natively restored in 23H2/24H2.
+    # TaskbarGlomLevel: 0=Always combine, 1=When full, 2=Never combine
+    Set-RegistryTweak -Path $explorerAdvancedPath -Name "TaskbarGlomLevel" -Value 2 `
+        -Description "Never combine taskbar buttons (show labels)"
+
+    # Disable News and Interests / weather widget on taskbar
+    # ShellFeedsTaskbarViewMode: 0=Icon+text, 1=Icon only, 2=Off
+    Set-RegistryTweak -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Feeds" `
+        -Name "ShellFeedsTaskbarViewMode" -Value 2 -Description "Disable News and Interests on taskbar"
+
+    # System tray: show all icons
+    # NOTE: EnableAutoTray is IGNORED on Windows 11 22H2+. Microsoft moved tray icon
+    # visibility to per-app binary-encoded values under NotifyIconSettings.
+    # There is no script-compatible master toggle. User must configure manually:
+    # Settings > Personalization > Taskbar > Other system tray icons > toggle each ON
+    Write-Status -Status "INFO" -Message "System tray icons: manual config required" `
+        -Detail "Settings > Personalization > Taskbar > Other system tray icons"
 }
 
 # --- Private: Suppress-EdgeNagging ---
