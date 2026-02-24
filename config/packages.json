@@ -7,10 +7,6 @@
         {
           "id": "Google.Chrome.EXE",
           "name": "Google Chrome"
-        },
-        {
-          "id": "Mozilla.Firefox",
-          "name": "Mozilla Firefox"
         }
       ]
     },
@@ -22,14 +18,34 @@
           "name": "Visual Studio Code"
         },
         {
+          "id": "Microsoft.VisualStudio.2022.Community",
+          "name": "Visual Studio Community 2022"
+        },
+        {
           "id": "Microsoft.VisualStudio.2022.BuildTools",
           "name": "Visual Studio Build Tools 2022",
-          "depends_on": ["Microsoft.VisualStudioCode"],
+          "depends_on": ["Microsoft.VisualStudio.2022.Community"],
           "override": "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
         },
         {
-          "id": "Git.Git",
-          "name": "Git"
+          "id": "GitHub.cli",
+          "name": "GitHub CLI"
+        },
+        {
+          "id": "DBeaver.DBeaver.Community",
+          "name": "DBeaver Community"
+        },
+        {
+          "id": "Microsoft.PowerShell.Preview",
+          "name": "PowerShell 7 Preview"
+        },
+        {
+          "id": "Oracle.JavaRuntimeEnvironment",
+          "name": "Java 8 Runtime"
+        },
+        {
+          "id": "Microsoft.CLRTypesSQLServer.2019",
+          "name": "Microsoft System CLR Types for SQL Server 2019"
         }
       ]
     },
@@ -39,10 +55,88 @@
         {
           "id": "SlackTechnologies.Slack",
           "name": "Slack"
+        }
+      ]
+    },
+    {
+      "name": "Productivity",
+      "packages": [
+        {
+          "id": "AgileBits.1Password",
+          "name": "1Password"
         },
         {
-          "id": "Discord.Discord",
-          "name": "Discord"
+          "id": "Quicken.Quicken",
+          "name": "Quicken"
+        }
+      ]
+    },
+    {
+      "name": "AI / LLM",
+      "packages": [
+        {
+          "id": "Anthropic.Claude",
+          "name": "Claude"
+        },
+        {
+          "id": "Ollama.Ollama",
+          "name": "Ollama"
+        }
+      ]
+    },
+    {
+      "name": "Media & Photography",
+      "packages": [
+        {
+          "id": "Adobe.CreativeCloud",
+          "name": "Adobe Creative Cloud"
+        },
+        {
+          "id": "darktable.darktable",
+          "name": "darktable"
+        },
+        {
+          "id": "DupeGuru.DupeGuru",
+          "name": "dupeGuru"
+        }
+      ]
+    },
+    {
+      "name": "Gaming",
+      "packages": [
+        {
+          "id": "Valve.Steam",
+          "name": "Steam"
+        },
+        {
+          "id": "EpicGames.EpicGamesLauncher",
+          "name": "Epic Games Launcher"
+        }
+      ]
+    },
+    {
+      "name": "System Utilities",
+      "packages": [
+        {
+          "id": "Tailscale.Tailscale",
+          "name": "Tailscale"
+        },
+        {
+          "id": "Parsec.Parsec",
+          "name": "Parsec"
+        }
+      ]
+    },
+    {
+      "name": "Peripheral Software",
+      "packages": [
+        {
+          "id": "Logitech.GHUB",
+          "name": "Logitech G HUB"
+        },
+        {
+          "id": "SteelSeries.GG",
+          "name": "SteelSeries GG"
         }
       ]
     }
