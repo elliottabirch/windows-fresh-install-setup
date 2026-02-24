@@ -65,11 +65,11 @@ Plans:
   3. Lock screen shows a plain wallpaper with no Spotlight images, tips, or suggestions
   4. Telemetry scheduled tasks (Consolidator, UsbCeip, DmClient, XblGameSaveTask) are disabled in Task Scheduler
   5. Delivery Optimization is set to "This PC only" (no P2P sharing with internet peers)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md -- Restructure privacy.psm1 into logical functions, fix telemetry level, add WerSvc/Tailored Experiences/Speech/FindMyDevice/per-app location
+- [ ] 03-02-PLAN.md -- Add Spotlight disable, Delivery Optimization, telemetry scheduled task disable, wire Invoke-Privacy
 
 ### Phase 4: UI and Quality of Life
 **Goal**: Windows 11 looks and behaves like a power user environment -- classic context menu, clean Explorer, decluttered Start and Taskbar, Edge tamed, dark mode everywhere
@@ -170,7 +170,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 |-------|----------------|--------|-----------|
 | 1. Framework Adaptation | 2/2 | Complete    | 2026-02-23 |
 | 2. Debloating | 2/2 | Complete    | 2026-02-24 |
-| 3. Privacy and Telemetry | 0/? | Not started | - |
+| 3. Privacy and Telemetry | 0/2 | Planned     | - |
 | 4. UI and Quality of Life | 0/? | Not started | - |
 | 5. Program Installation | 0/? | Not started | - |
 | 6. E: Drive Re-Registration | 0/? | Not started | - |
