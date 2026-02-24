@@ -87,5 +87,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 03-02-PLAN.md (Phase 03 complete)
-Resume file: .planning/phases/03-privacy-and-telemetry/03-02-SUMMARY.md
+Stopped at: Phase 4 context gathered
+Resume file: .planning/phases/04-ui-and-quality-of-life/04-CONTEXT.md
