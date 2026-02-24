@@ -170,7 +170,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 |-------|----------------|--------|-----------|
 | 1. Framework Adaptation | 2/2 | Complete    | 2026-02-23 |
 | 2. Debloating | 2/2 | Complete    | 2026-02-24 |
-| 3. Privacy and Telemetry | 0/2 | Planned     | - |
+| 3. Privacy and Telemetry | 1/2 | In Progress | - |
 | 4. UI and Quality of Life | 0/? | Not started | - |
 | 5. Program Installation | 0/? | Not started | - |
 | 6. E: Drive Re-Registration | 0/? | Not started | - |

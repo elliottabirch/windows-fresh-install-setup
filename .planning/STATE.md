@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 2 complete, ready for Phase 3: Privacy and Telemetry
+**Current focus:** Phase 3: Privacy and Telemetry -- Plan 01 complete, Plan 02 next
 
 ## Current Position
 
-Phase: 2 of 9 (Debloating) -- COMPLETE
-Plan: 2 of 2 in current phase
-Status: Phase Complete
-Last activity: 2026-02-24 -- Plan 02-02 complete (layered Copilot/Widgets/Cortana removal, notification suppression)
+Phase: 3 of 9 (Privacy and Telemetry) -- IN PROGRESS
+Plan: 1 of 2 in current phase
+Status: Plan 03-01 Complete
+Last activity: 2026-02-24 -- Plan 03-01 complete (privacy module restructure, telemetry fix, privacy toggles)
 
-Progress: [##........] 20%
+Progress: [###.......] 28%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: 4 min
-- Total execution time: 0.21 hours
+- Total execution time: 0.26 hours
 
 **By Phase:**
 
@@ -29,9 +29,10 @@ Progress: [##........] 20%
 |-------|-------|-------|----------|
 | 1. Framework Adaptation | 2 | 8 min | 4 min |
 | 2. Debloating | 2 | 5 min | 2.5 min |
+| 3. Privacy and Telemetry | 1 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min, 3 min, 5 min, 3 min
+- Last 5 plans: 2 min, 3 min, 5 min, 3 min, 3 min
 - Trend: stable
 
 *Updated after each plan completion*
@@ -65,6 +66,9 @@ Recent decisions affecting current work:
 - [Plan 02-02]: Bing search disable uses HKLM policy as primary (survives profile resets), HKCU BingSearchEnabled as secondary.
 - [Plan 02-02]: Cortana cleanup is defensive: SKIP on fresh 24H2, remove on upgrade scenarios.
 - [Plan 02-02]: FeatureManagementEnabled added to ContentDeliveryManager for 24H2 content delivery durability.
+- [Plan 03-01]: AllowTelemetry=1 not 0: Home/Pro ignores 0, set honest minimum with MaxTelemetryAllowed=1 cap.
+- [Plan 03-01]: Location uses HKCU ConsentStore Deny (REG_SZ) instead of HKLM global disable, preserving per-app override.
+- [Plan 03-01]: WerSvc added to service disables: stops crash data to Microsoft, local Event Viewer unaffected.
 
 ### Pending Todos
 
@@ -79,5 +83,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 02-02-PLAN.md (Phase 2 complete)
-Resume file: .planning/phases/02-debloating/02-02-SUMMARY.md
+Stopped at: Completed 03-01-PLAN.md
+Resume file: .planning/phases/03-privacy-and-telemetry/03-01-SUMMARY.md

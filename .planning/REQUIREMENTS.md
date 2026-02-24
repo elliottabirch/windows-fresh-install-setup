@@ -26,10 +26,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Privacy & Telemetry
 
-- [ ] **PRIV-01**: Script disables Windows diagnostic data / telemetry to minimum level `[EXISTING]`
-- [ ] **PRIV-02**: Script disables DiagTrack (Connected User Experiences) service `[EXISTING]`
-- [ ] **PRIV-03**: Script disables Advertising ID, Activity History, and Tailored Experiences `[EXISTING]`
-- [ ] **PRIV-04**: Script disables location tracking, speech/inking telemetry `[EXISTING]`
+- [x] **PRIV-01**: Script disables Windows diagnostic data / telemetry to minimum level `[EXISTING]`
+- [x] **PRIV-02**: Script disables DiagTrack (Connected User Experiences) service `[EXISTING]`
+- [x] **PRIV-03**: Script disables Advertising ID, Activity History, and Tailored Experiences `[EXISTING]`
+- [x] **PRIV-04**: Script disables location tracking, speech/inking telemetry `[EXISTING]`
 - [ ] **PRIV-05**: Script disables Windows Spotlight / lock screen suggestions and ads `[EXISTING -- partial, extend]`
 - [ ] **PRIV-06**: Script disables Delivery Optimization P2P sharing `[NEW]`
 - [ ] **PRIV-07**: Script disables telemetry scheduled tasks (Consolidator, UsbCeip, DmClient, XblGameSaveTask) `[NEW]`
@@ -161,10 +161,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DBLT-04 | Phase 2: Debloating | Complete |
 | DBLT-05 | Phase 2: Debloating | Complete |
 | DBLT-06 | Phase 2: Debloating | Complete |
-| PRIV-01 | Phase 3: Privacy and Telemetry | Pending |
-| PRIV-02 | Phase 3: Privacy and Telemetry | Pending |
-| PRIV-03 | Phase 3: Privacy and Telemetry | Pending |
-| PRIV-04 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-01 | Phase 3: Privacy and Telemetry | Complete |
+| PRIV-02 | Phase 3: Privacy and Telemetry | Complete |
+| PRIV-03 | Phase 3: Privacy and Telemetry | Complete |
+| PRIV-04 | Phase 3: Privacy and Telemetry | Complete |
 | PRIV-05 | Phase 3: Privacy and Telemetry | Pending |
 | PRIV-06 | Phase 3: Privacy and Telemetry | Pending |
 | PRIV-07 | Phase 3: Privacy and Telemetry | Pending |
