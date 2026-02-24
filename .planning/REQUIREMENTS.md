@@ -64,9 +64,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Program Installation
 
-- [ ] **INST-01**: Script bootstraps winget if not immediately available on fresh install `[NEW]`
-- [ ] **INST-02**: Repo contains version-controlled winget package list (JSON) of all C:-installed programs `[NEW]`
-- [ ] **INST-03**: Script performs bulk silent install of all packages from the winget list `[NEW]`
+- [x] **INST-01**: Script bootstraps winget if not immediately available on fresh install `[NEW]`
+- [x] **INST-02**: Repo contains version-controlled winget package list (JSON) of all C:-installed programs `[NEW]`
+- [x] **INST-03**: Script performs bulk silent install of all packages from the winget list `[NEW]`
 - [ ] **INST-04**: Repo contains driver installation checklist with direct download URLs (AMD chipset, NVIDIA GPU, Focusrite, Creative Sound Blaster) `[NEW]`
 
 ### E: Drive Re-Registration
@@ -184,9 +184,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NOTF-01 | Phase 2: Debloating | Complete |
 | NOTF-02 | Phase 2: Debloating | Complete |
 | DARK-01 | Phase 4: UI and Quality of Life | Complete |
-| INST-01 | Phase 5: Program Installation | Pending |
-| INST-02 | Phase 5: Program Installation | Pending |
-| INST-03 | Phase 5: Program Installation | Pending |
+| INST-01 | Phase 5: Program Installation | Complete |
+| INST-02 | Phase 5: Program Installation | Complete |
+| INST-03 | Phase 5: Program Installation | Complete |
 | INST-04 | Phase 5: Program Installation | Pending |
 | EDRV-01 | Phase 6: E: Drive Re-Registration | Pending |
 | EDRV-02 | Phase 6: E: Drive Re-Registration | Pending |

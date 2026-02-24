@@ -100,7 +100,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 05-01-PLAN.md -- Create packages.json schema and implement install module (WinGet bootstrap, topo sort, bulk install, retry)
+- [x] 05-01-PLAN.md -- Create packages.json schema and implement install module (WinGet bootstrap, topo sort, bulk install, retry)
 - [ ] 05-02-PLAN.md -- Create driver and WoW dev prerequisites checklists with interactive runner script
 - [ ] 05-03-PLAN.md -- Populate packages.json from user's program-discovery.md markings
 
@@ -173,7 +173,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 | 2. Debloating | 2/2 | Complete    | 2026-02-24 |
 | 3. Privacy and Telemetry | 2/2 | Complete | 2026-02-24 |
 | 4. UI and Quality of Life | 0/3 | Complete    | 2026-02-24 |
-| 5. Program Installation | 0/3 | Not started | - |
+| 5. Program Installation | 1/3 | In progress | - |
 | 6. E: Drive Re-Registration | 0/? | Not started | - |
 | 7. Gaming Optimization | 0/? | Not started | - |
 | 8. Configuration Backup and Checklists | 0/? | Not started | - |
