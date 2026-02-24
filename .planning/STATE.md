@@ -89,7 +89,7 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+1. **Set up Hyper-V test VM for script validation** — Test Phases 1-4 on a clean Windows 11 24H2 install before running on live machines. (`.planning/todos/pending/2026-02-24-set-up-hyper-v-test-vm-for-script-validation.md`)
 
 ### Blockers/Concerns
 
