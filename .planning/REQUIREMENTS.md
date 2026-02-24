@@ -17,12 +17,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Debloating
 
-- [ ] **DBLT-01**: Script removes preinstalled UWP bloatware (Candy Crush, TikTok, Spotify, Clipchamp, Solitaire, News, etc.) and prevents reinstall on new profiles `[EXISTING -- review app list for completeness]`
+- [x] **DBLT-01**: Script removes preinstalled UWP bloatware (Candy Crush, TikTok, Spotify, Clipchamp, Solitaire, News, etc.) and prevents reinstall on new profiles `[EXISTING -- review app list for completeness]`
 - [ ] **DBLT-02**: Script removes Copilot and blocks re-installation via Windows Update `[EXISTING]`
 - [ ] **DBLT-03**: Script removes Widgets from taskbar and disables background process `[EXISTING]`
 - [ ] **DBLT-04**: Script disables Cortana and removes background processes `[EXISTING]`
 - [ ] **DBLT-05**: Script disables Bing search integration in Start menu while keeping the search box visible `[EXISTING]`
-- [ ] **DBLT-06**: Script removes or neuters OneDrive (uninstall + remove Explorer nav entry) `[EXISTING]`
+- [x] **DBLT-06**: Script removes or neuters OneDrive (uninstall + remove Explorer nav entry) `[EXISTING]`
 
 ### Privacy & Telemetry
 
@@ -55,7 +55,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Notification & Content Suppression
 
-- [ ] **NOTF-01**: Script disables content delivery, silent app installs, OEM pre-installed apps, and soft landing tips `[EXISTING]`
+- [x] **NOTF-01**: Script disables content delivery, silent app installs, OEM pre-installed apps, and soft landing tips `[EXISTING]`
 - [ ] **NOTF-02**: Script disables all SubscribedContent types (Welcome Experience, tips, suggestions, Timeline) `[EXISTING]`
 
 ### Dark Mode
@@ -155,12 +155,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FRMW-01 | Phase 1: Framework Adaptation | Complete |
 | FRMW-02 | Phase 1: Framework Adaptation | Complete |
 | FRMW-03 | Phase 1: Framework Adaptation | Complete |
-| DBLT-01 | Phase 2: Debloating | Pending |
+| DBLT-01 | Phase 2: Debloating | Complete |
 | DBLT-02 | Phase 2: Debloating | Pending |
 | DBLT-03 | Phase 2: Debloating | Pending |
 | DBLT-04 | Phase 2: Debloating | Pending |
 | DBLT-05 | Phase 2: Debloating | Pending |
-| DBLT-06 | Phase 2: Debloating | Pending |
+| DBLT-06 | Phase 2: Debloating | Complete |
 | PRIV-01 | Phase 3: Privacy and Telemetry | Pending |
 | PRIV-02 | Phase 3: Privacy and Telemetry | Pending |
 | PRIV-03 | Phase 3: Privacy and Telemetry | Pending |
@@ -181,7 +181,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EDGE-01 | Phase 4: UI and Quality of Life | Pending |
 | EDGE-02 | Phase 4: UI and Quality of Life | Pending |
 | EDGE-03 | Phase 4: UI and Quality of Life | Pending |
-| NOTF-01 | Phase 2: Debloating | Pending |
+| NOTF-01 | Phase 2: Debloating | Complete |
 | NOTF-02 | Phase 2: Debloating | Pending |
 | DARK-01 | Phase 4: UI and Quality of Life | Pending |
 | INST-01 | Phase 5: Program Installation | Pending |
