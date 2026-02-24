@@ -108,6 +108,64 @@ function Remove-NavPaneClutter {
     Write-Status -Status "SKIP" -Message "OneDrive nav pane entry" -Detail "Handled by debloat module"
 }
 
+# --- Private: Set-StartMenuDefaults ---
+
+function Set-StartMenuDefaults {
+    Write-Status -Status "INFO" -Message "Configuring Start menu"
+
+    $explorerAdvancedPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+
+    # --- Hide Recommended section (UIQO-06) ---
+    # Layered approach: multiple paths for maximum edition coverage.
+    # Works confirmed on Pro/Enterprise. Home edition support uncertain --
+    # worst case: section remains visible but empty (content delivery suppressed by debloat module).
+
+    # Layer 1: HKLM Explorer policy (works on Pro+, may work on Home)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer" `
+        -Name "HideRecommendedSection" -Value 1 -Description "Hide Start Recommended section (policy)"
+
+    # Layer 2: PolicyManager path (reinforcement)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Microsoft\PolicyManager\current\device\Start" `
+        -Name "HideRecommendedSection" -Value 1 -Description "Hide Start Recommended section (PolicyManager)"
+
+    # Layer 3: Education environment trick (broader edition support including Home)
+    Set-RegistryTweak -Path "HKLM:\SOFTWARE\Microsoft\PolicyManager\current\device\Education" `
+        -Name "IsEducationEnvironment" -Value 1 -Description "Education environment flag (hides Recommended)"
+
+    # Layer 4: Start layout preference -- prioritize pinned apps over recommendations
+    Set-RegistryTweak -Path $explorerAdvancedPath `
+        -Name "Start_Layout" -Value 1 -Description "Start menu: more pins layout"
+
+    # --- Suppress Start menu ads and suggestions (UIQO-07) ---
+    # Start_IrisRecommendations controls the "Recommended" AI-powered suggestions.
+    # ContentDeliveryManager SubscribedContent is already suppressed by Phase 2 debloat.
+    Set-RegistryTweak -Path $explorerAdvancedPath `
+        -Name "Start_IrisRecommendations" -Value 0 -Description "Disable Start menu Iris recommendations"
+
+    # --- Clear default Start menu pins (UIQO-10) ---
+    # ConfigureStartPins JSON policy with empty pinnedList clears bloatware pins.
+    # Uses HKLM policy path. The user will pin their own apps manually after setup.
+    $startPinsPath = "HKLM:\SOFTWARE\Microsoft\PolicyManager\current\device\Start"
+    $emptyPinsJson = '{"pinnedList":[]}'
+    try {
+        if (-not (Test-Path $startPinsPath)) {
+            New-Item -Path $startPinsPath -Force | Out-Null
+        }
+        Set-ItemProperty -Path $startPinsPath -Name "ConfigureStartPins" -Value $emptyPinsJson -Type String -Force
+        # Also set ConfigureStartPins_ProviderSet to mark it as applied
+        Set-ItemProperty -Path $startPinsPath -Name "ConfigureStartPins_ProviderSet" -Value 1 -Type DWord -Force
+        Write-Status -Status "DONE" -Message "Clear default Start menu pins"
+    }
+    catch {
+        Write-Status -Status "FAIL" -Message "Clear default Start menu pins" -Detail $_.Exception.Message
+    }
+
+    # --- Left-align Start menu and taskbar ---
+    # TaskbarAl: 0=Left, 1=Center (Win11 default)
+    Set-RegistryTweak -Path $explorerAdvancedPath `
+        -Name "TaskbarAl" -Value 0 -Description "Left-align Start menu and taskbar"
+}
+
 # --- Private: Set-TaskbarDefaults ---
 
 function Set-TaskbarDefaults {
