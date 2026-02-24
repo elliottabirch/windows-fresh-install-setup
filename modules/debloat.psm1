@@ -1,72 +1,40 @@
 # modules/debloat.psm1
 # Debloating module: bloatware removal, OneDrive uninstall, Copilot/Widgets/Cortana/Bing suppression, notification/content delivery suppression.
 # Uses Write-Status from common.psm1 and Set-RegistryTweak from registry.psm1 (loaded by orchestrator).
+# Reads removal/keep lists from config/debloat.json.
+
+# --- Private: Get-DebloatConfig ---
+
+function Get-DebloatConfig {
+    $configPath = Join-Path $PSScriptRoot "..\config\debloat.json"
+    if (-not (Test-Path $configPath)) {
+        Write-Status -Status "FAIL" -Message "Debloat config not found" -Detail $configPath
+        return $null
+    }
+    return (Get-Content -Path $configPath -Raw | ConvertFrom-Json)
+}
 
 # --- Private: Remove-BloatwareApps ---
 
 function Remove-BloatwareApps {
-    # Curated list -- nuclear approach per user decision
-    # Keep: Microsoft.WindowsStore, Microsoft.WindowsCalculator, Microsoft.Windows.Photos, Microsoft.WindowsNotepad
-    $BloatwareApps = @(
-        "Microsoft.3DBuilder"
-        "Microsoft.549981C3F5F10"              # Cortana
-        "Microsoft.BingNews"
-        "Microsoft.BingSearch"
-        "Microsoft.BingWeather"
-        "Microsoft.Copilot"
-        "Microsoft.GamingServices"
-        "Microsoft.GetHelp"
-        "Microsoft.Getstarted"                  # Tips
-        "Microsoft.Microsoft3DViewer"
-        "Microsoft.MicrosoftOfficeHub"
-        "Microsoft.MicrosoftSolitaireCollection"
-        "Microsoft.MicrosoftStickyNotes"
-        "Microsoft.MixedReality.Portal"
-        "Microsoft.MSPaint"                     # Paint 3D (legacy; modern Paint is separate)
-        "Microsoft.Office.OneNote"
-        "Microsoft.OutlookForWindows"
-        "Microsoft.People"
-        "Microsoft.ScreenSketch"                # Snipping Tool replacement
-        "Microsoft.SkypeApp"
-        "Microsoft.Wallet"
-        "Microsoft.Windows.DevHome"
-        "Microsoft.WindowsAlarms"
-        "Microsoft.WindowsCamera"
-        "microsoft.windowscommunicationsapps"   # Mail & Calendar
-        "Microsoft.WindowsFeedbackHub"
-        "Microsoft.WindowsMaps"
-        "Microsoft.WindowsSoundRecorder"
-        "Microsoft.Xbox.TCUI"
-        "Microsoft.XboxApp"
-        "Microsoft.XboxGameOverlay"
-        "Microsoft.XboxGamingOverlay"
-        "Microsoft.XboxIdentityProvider"
-        "Microsoft.XboxSpeechToTextOverlay"
-        "Microsoft.YourPhone"                   # Phone Link
-        "Microsoft.ZuneMusic"                   # Groove Music
-        "Microsoft.ZuneVideo"                   # Movies & TV
-        "MicrosoftWindows.CrossDevice"
-        "SpotifyAB.SpotifyMusic"
-    )
+    $config = Get-DebloatConfig
+    if ($null -eq $config) { return }
 
-    # Wildcard patterns for OEM-provisioned promotional apps
-    $BloatwareWildcards = @(
-        "*CandyCrush*"
-        "*BubbleWitch*"
-        "*Disney*"
-        "*Dolby*"
-        "*EclipseManager*"
-        "*Facebook*"
-        "*Flipboard*"
-        "*Twitter*"
-        "*Minecraft*"
-        "*Royal Revolt*"
-        "*Sway*"
-        "*king.com*"
-        "*AdobeSystemsIncorporated*"
-    )
+    $BloatwareApps = $config.remove
+    $BloatwareWildcards = $config.remove_wildcards
+    $KeepList = $config.keep
+
+    # Validate: warn and skip any app that appears in both remove and keep
+    $conflicts = $BloatwareApps | Where-Object { $_ -in $KeepList }
+    foreach ($conflict in $conflicts) {
+        Write-Status -Status "WARN" -Message "Keep/remove conflict" -Detail "$conflict is in both lists -- skipping removal"
+    }
+    $BloatwareApps = $BloatwareApps | Where-Object { $_ -notin $KeepList }
 
     Write-Status -Status "INFO" -Message "Removing bloatware apps"
+
+    # Deprovisioned registry base path for belt-and-suspenders key creation
+    $deprovBase = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned"
 
     # Process exact-name apps
     foreach ($appName in $BloatwareApps) {
@@ -98,6 +66,12 @@ function Remove-BloatwareApps {
         catch {
             Write-Status -Status "FAIL" -Message "Deprovision $appName" -Detail $_.Exception.Message
         }
+
+        # Belt-and-suspenders: ensure Deprovisioned registry key exists
+        $deprovKey = "$deprovBase\${appName}_8wekyb3d8bbwe"
+        if (-not (Test-Path $deprovKey)) {
+            New-Item -Path $deprovKey -Force | Out-Null
+        }
     }
 
     # Process wildcard patterns
@@ -109,6 +83,13 @@ function Remove-BloatwareApps {
 
         foreach ($pkg in $matchedPkgs) {
             $pkgName = $pkg.Name
+
+            # Check keep list before removing wildcard-matched packages
+            if ($pkgName -in $KeepList) {
+                Write-Status -Status "SKIP" -Message "Remove $pkgName" -Detail "Protected by keep list (matched $pattern)"
+                continue
+            }
+
             $pkg | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
             $remaining = Get-AppxPackage -Name $pkgName -AllUsers -ErrorAction SilentlyContinue
             if ($null -eq $remaining) {
@@ -127,6 +108,12 @@ function Remove-BloatwareApps {
             }
             catch {
                 Write-Status -Status "FAIL" -Message "Deprovision $pkgName" -Detail $_.Exception.Message
+            }
+
+            # Belt-and-suspenders: ensure Deprovisioned registry key exists
+            $deprovKey = "$deprovBase\${pkgName}_8wekyb3d8bbwe"
+            if (-not (Test-Path $deprovKey)) {
+                New-Item -Path $deprovKey -Force | Out-Null
             }
         }
     }
