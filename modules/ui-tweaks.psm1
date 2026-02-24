@@ -70,6 +70,44 @@ function Set-ExplorerDefaults {
     }
 }
 
+# --- Private: Remove-NavPaneClutter ---
+
+function Remove-NavPaneClutter {
+    Write-Status -Status "INFO" -Message "Removing Explorer nav pane clutter"
+
+    # Gallery: Added in Win 11 22H2. CLSID from elevenforum.com/winaero.com.
+    $galleryClsid = "{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}"
+    $galleryPath = "HKCU:\Software\Classes\CLSID\$galleryClsid"
+    try {
+        if (-not (Test-Path $galleryPath)) {
+            New-Item -Path $galleryPath -Force | Out-Null
+        }
+        Set-ItemProperty -Path $galleryPath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord -Force
+        Write-Status -Status "DONE" -Message "Remove Gallery from Explorer nav pane"
+    }
+    catch {
+        Write-Status -Status "FAIL" -Message "Remove Gallery from Explorer nav pane" -Detail $_.Exception.Message
+    }
+
+    # Home: Added in Win 11 22H2. CLSID from elevenforum.com/winaero.com.
+    $homeClsid = "{f874310e-b6b7-47dc-bc84-b9e6b38f5903}"
+    $homePath = "HKCU:\Software\Classes\CLSID\$homeClsid"
+    try {
+        if (-not (Test-Path $homePath)) {
+            New-Item -Path $homePath -Force | Out-Null
+        }
+        Set-ItemProperty -Path $homePath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord -Force
+        Write-Status -Status "DONE" -Message "Remove Home from Explorer nav pane"
+    }
+    catch {
+        Write-Status -Status "FAIL" -Message "Remove Home from Explorer nav pane" -Detail $_.Exception.Message
+    }
+
+    # OneDrive nav pane: Already removed by Phase 2 debloat (OneDrive uninstall cleans nav entry).
+    # No action needed here -- defensive skip only.
+    Write-Status -Status "SKIP" -Message "OneDrive nav pane entry" -Detail "Handled by debloat module"
+}
+
 # --- Private: Set-TaskbarDefaults ---
 
 function Set-TaskbarDefaults {
