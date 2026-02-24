@@ -49,11 +49,11 @@ Plans:
   3. Widgets panel is inaccessible from the taskbar and its background process is not running
   4. Searching from Start menu returns local results only (no Bing web results)
   5. OneDrive is uninstalled and its Explorer navigation entry is removed
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md -- Create config/debloat.json and refactor debloat.psm1 to config-driven architecture with keep-list safety
+- [ ] 02-02-PLAN.md -- Rewrite Copilot/Widgets/Cortana/Bing functions with layered 24H2 removal, add Store auto-update disable, complete notification suppression
 
 ### Phase 3: Privacy and Telemetry
 **Goal**: Windows telemetry, tracking, and advertising features are disabled to the minimum functional level
