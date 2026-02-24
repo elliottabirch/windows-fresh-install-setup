@@ -355,6 +355,8 @@ function Invoke-UITweaks {
     [CmdletBinding()]
     param()
     Set-ExplorerDefaults
+    Remove-NavPaneClutter
+    Set-StartMenuDefaults
     Set-TaskbarDefaults
     Suppress-EdgeNagging
     Set-DarkMode
