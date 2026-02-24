@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 3: Privacy and Telemetry -- Plan 01 complete, Plan 02 next
+**Current focus:** Phase 3: Privacy and Telemetry -- COMPLETE. Ready for Phase 4 planning.
 
 ## Current Position
 
-Phase: 3 of 9 (Privacy and Telemetry) -- IN PROGRESS
-Plan: 1 of 2 in current phase
-Status: Plan 03-01 Complete
-Last activity: 2026-02-24 -- Plan 03-01 complete (privacy module restructure, telemetry fix, privacy toggles)
+Phase: 3 of 9 (Privacy and Telemetry) -- COMPLETE
+Plan: 2 of 2 in current phase (all complete)
+Status: Phase 03 Complete
+Last activity: 2026-02-24 -- Plan 03-02 complete (Spotlight, Delivery Optimization, telemetry scheduled tasks)
 
-Progress: [###.......] 28%
+Progress: [####......] 33%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 4 min
-- Total execution time: 0.26 hours
+- Total plans completed: 6
+- Average duration: 3 min
+- Total execution time: 0.30 hours
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [###.......] 28%
 |-------|-------|-------|----------|
 | 1. Framework Adaptation | 2 | 8 min | 4 min |
 | 2. Debloating | 2 | 5 min | 2.5 min |
-| 3. Privacy and Telemetry | 1 | 3 min | 3 min |
+| 3. Privacy and Telemetry | 2 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min, 3 min, 5 min, 3 min, 3 min
+- Last 5 plans: 3 min, 5 min, 3 min, 3 min, 2 min
 - Trend: stable
 
 *Updated after each plan completion*
@@ -69,6 +69,10 @@ Recent decisions affecting current work:
 - [Plan 03-01]: AllowTelemetry=1 not 0: Home/Pro ignores 0, set honest minimum with MaxTelemetryAllowed=1 cap.
 - [Plan 03-01]: Location uses HKCU ConsentStore Deny (REG_SZ) instead of HKLM global disable, preserving per-app override.
 - [Plan 03-01]: WerSvc added to service disables: stops crash data to Microsoft, local Event Viewer unaffected.
+- [Plan 03-02]: Spotlight uses ContentDeliveryManager HKCU keys (Home/Pro compatible), avoids Enterprise-only CloudContent policy.
+- [Plan 03-02]: DODownloadMode=0 registry-only: disables P2P but keeps DoSvc for CDN acceleration.
+- [Plan 03-02]: Scheduled tasks disabled (not deleted) for reversibility; Phase 9 remediation can re-disable.
+- [Plan 03-02]: SubscribedContent-338387Enabled intentionally duplicated between privacy and debloat modules for self-containment.
 
 ### Pending Todos
 
@@ -83,5 +87,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 03-01-PLAN.md
-Resume file: .planning/phases/03-privacy-and-telemetry/03-01-SUMMARY.md
+Stopped at: Completed 03-02-PLAN.md (Phase 03 complete)
+Resume file: .planning/phases/03-privacy-and-telemetry/03-02-SUMMARY.md

@@ -30,9 +30,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PRIV-02**: Script disables DiagTrack (Connected User Experiences) service `[EXISTING]`
 - [x] **PRIV-03**: Script disables Advertising ID, Activity History, and Tailored Experiences `[EXISTING]`
 - [x] **PRIV-04**: Script disables location tracking, speech/inking telemetry `[EXISTING]`
-- [ ] **PRIV-05**: Script disables Windows Spotlight / lock screen suggestions and ads `[EXISTING -- partial, extend]`
-- [ ] **PRIV-06**: Script disables Delivery Optimization P2P sharing `[NEW]`
-- [ ] **PRIV-07**: Script disables telemetry scheduled tasks (Consolidator, UsbCeip, DmClient, XblGameSaveTask) `[NEW]`
+- [x] **PRIV-05**: Script disables Windows Spotlight / lock screen suggestions and ads `[EXISTING -- partial, extend]`
+- [x] **PRIV-06**: Script disables Delivery Optimization P2P sharing `[NEW]`
+- [x] **PRIV-07**: Script disables telemetry scheduled tasks (Consolidator, UsbCeip, DmClient, XblGameSaveTask) `[NEW]`
 
 ### UI & Quality of Life
 
@@ -165,9 +165,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRIV-02 | Phase 3: Privacy and Telemetry | Complete |
 | PRIV-03 | Phase 3: Privacy and Telemetry | Complete |
 | PRIV-04 | Phase 3: Privacy and Telemetry | Complete |
-| PRIV-05 | Phase 3: Privacy and Telemetry | Pending |
-| PRIV-06 | Phase 3: Privacy and Telemetry | Pending |
-| PRIV-07 | Phase 3: Privacy and Telemetry | Pending |
+| PRIV-05 | Phase 3: Privacy and Telemetry | Complete |
+| PRIV-06 | Phase 3: Privacy and Telemetry | Complete |
+| PRIV-07 | Phase 3: Privacy and Telemetry | Complete |
 | UIQO-01 | Phase 4: UI and Quality of Life | Pending |
 | UIQO-02 | Phase 4: UI and Quality of Life | Pending |
 | UIQO-03 | Phase 4: UI and Quality of Life | Pending |
