@@ -71,9 +71,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### E: Drive Re-Registration
 
-- [ ] **EDRV-01**: Script restores PATH environment variable entries for all E:\Utilities programs from a config manifest `[NEW]`
-- [ ] **EDRV-02**: Script adds Windows Defender exclusions for flagged E:\Utilities programs (FanControl/Winring0, etc.) `[NEW]`
-- [ ] **EDRV-03**: Script creates startup entries (registry Run keys or Task Scheduler) for E:\Utilities programs that need auto-start (FanControl, HWiNFO, MSI Afterburner, RTSS) `[NEW]`
+- [x] **EDRV-01**: Script restores PATH environment variable entries for all E:\Utilities programs from a config manifest `[NEW]`
+- [x] **EDRV-02**: Script adds Windows Defender exclusions for flagged E:\Utilities programs (FanControl/Winring0, etc.) `[NEW]`
+- [x] **EDRV-03**: Script creates startup entries (registry Run keys or Task Scheduler) for E:\Utilities programs that need auto-start (FanControl, HWiNFO, MSI Afterburner, RTSS) `[NEW]`
 
 ### Gaming Optimization
 
@@ -188,9 +188,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INST-02 | Phase 5: Program Installation | Complete |
 | INST-03 | Phase 5: Program Installation | Complete |
 | INST-04 | Phase 5: Program Installation | Complete |
-| EDRV-01 | Phase 6: E: Drive Re-Registration | Pending |
-| EDRV-02 | Phase 6: E: Drive Re-Registration | Pending |
-| EDRV-03 | Phase 6: E: Drive Re-Registration | Pending |
+| EDRV-01 | Phase 6: E: Drive Re-Registration | Complete |
+| EDRV-02 | Phase 6: E: Drive Re-Registration | Complete |
+| EDRV-03 | Phase 6: E: Drive Re-Registration | Complete |
 | GAME-01 | Phase 7: Gaming Optimization | Pending |
 | GAME-02 | Phase 7: Gaming Optimization | Pending |
 | GAME-03 | Phase 7: Gaming Optimization | Pending |

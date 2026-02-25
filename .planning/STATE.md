@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 5: Program Installation -- Complete. All 3 plans executed. Ready for Phase 6.
+**Current focus:** Phase 6: E: Drive Re-Registration -- In progress. Plan 01 complete (config manifest + deduplication). Plan 02 next (module implementation).
 
 ## Current Position
 
-Phase: 5 of 9 (Program Installation) -- COMPLETE
-Plan: 3 of 3 in current phase
-Status: Phase 05 complete
-Last activity: 2026-02-24 -- Plan 05-03 complete (packages.json populated with real data, checklists updated)
+Phase: 6 of 9 (E: Drive Re-Registration)
+Plan: 1 of 2 in current phase
+Status: Plan 06-01 complete
+Last activity: 2026-02-25 -- Plan 06-01 complete (edrive.json manifest created, packages.json and manual-installs.md deduplicated)
 
-Progress: [######....] 67%
+Progress: [#######...] 72%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
+- Total plans completed: 13
 - Average duration: 3 min
-- Total execution time: 0.51 hours
+- Total execution time: 0.54 hours
 
 **By Phase:**
 
@@ -32,6 +32,7 @@ Progress: [######....] 67%
 | 3. Privacy and Telemetry | 2 | 5 min | 2.5 min |
 | 4. UI and Quality of Life | 3 | 6 min | 2 min |
 | 5. Program Installation | 3 | 7 min | 2.3 min |
+| 6. E: Drive Re-Registration | 1 | 2 min | 2 min |
 
 **Recent Trend:**
 - Last 5 plans: 2 min, 2 min, 2 min, 2 min, 2 min
@@ -42,6 +43,7 @@ Progress: [######....] 67%
 | Phase 05 P01 | 2min | 2 tasks | 2 files |
 | Phase 05 P02 | 2min | 2 tasks | 3 files |
 | Phase 05 P03 | 3min | 2 tasks | 4 files |
+| Phase 06 P01 | 2min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -99,20 +101,22 @@ Recent decisions affecting current work:
 - [Plan 05-03]: Firefox and Git removed from packages.json -- placeholder examples from Plan 01, not in user's inventory.
 - [Plan 05-03]: Discord moved from packages.json to manual-installs.md checklist (user marked C, no winget ID).
 - [Plan 05-03]: ASUS motherboard software gets own checklist (8 entries) as cohesive vendor-specific group.
+- [Plan 06-01]: U (Uninstall registry) flag added to ALL 17 E: drive apps for Settings > Apps visibility.
+- [Plan 06-01]: VS Code removed from packages.json but NOT added to edrive.json (not in E:\Utilities discovery list).
+- [Plan 06-01]: VLC removed from manual-installs.md per dedup todo even though not in edrive.json active apps.
 
 ### Pending Todos
 
 1. **Set up Hyper-V test VM for script validation** — Test Phases 1-4 on a clean Windows 11 24H2 install before running on live machines. (`.planning/todos/pending/2026-02-24-set-up-hyper-v-test-vm-for-script-validation.md`)
-2. **Deduplicate E: drive apps from winget and checklists** — Remove 4 packages from packages.json and 8 entries from manual-installs.md that overlap with E:\Utilities. Add fallback mechanism for when E: drive is absent. (`.planning/todos/pending/2026-02-25-deduplicate-e-drive-apps-from-winget-and-checklists.md`)
 
 ### Blockers/Concerns
 
 - Phase 4: Classic context menu 24H2 deprecation documented with dated comment (works as of 2026-02, no alternative).
-- Phase 6: E:\Utilities app manifest requires per-app audit -- cannot be scripted generically.
+- Phase 6: E:\Utilities app manifest created (edrive.json). Exe filenames are best-known conventions; user may need to verify/correct when populating real E: drive.
 - Phase 7: NVIDIA Control Panel settings cannot be automated via native PowerShell. May become checklist item.
 
 ## Session Continuity
 
-Last session: 2026-02-24
-Stopped at: Completed 05-03-PLAN.md (Phase 05 complete)
-Resume file: .planning/phases/05-testing/05-03-SUMMARY.md
+Last session: 2026-02-25
+Stopped at: Completed 06-01-PLAN.md
+Resume file: .planning/phases/06-e-drive-re-registration/06-01-SUMMARY.md
