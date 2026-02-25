@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 7: Gaming Optimization -- Complete. Both plans done (gaming.psm1 module + NVIDIA/launcher checklists). Ready for Phase 8.
+**Current focus:** Phase 8: Configuration Backup and Checklists -- Phase complete. Config-backup.psm1 module with registry export and AppData restore, plus manual checklists for peripherals, licensed software, and account logins. Ready for Phase 9.
 
 ## Current Position
 
-Phase: 7 of 9 (Gaming Optimization)
+Phase: 8 of 9 (Configuration Backup and Checklists)
 Plan: 2 of 2 in current phase
-Status: Phase 07 complete
-Last activity: 2026-02-25 -- Plan 07-02 complete (NVIDIA gaming checklist + game launcher library path checklist)
+Status: Plan 08-02 complete
+Last activity: 2026-02-25 -- Plan 08-02 complete (peripheral, licensed software, and account login checklists)
 
-Progress: [########..] 84%
+Progress: [#########.] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 16
+- Total plans completed: 17
 - Average duration: 3 min
-- Total execution time: 0.63 hours
+- Total execution time: 0.66 hours
 
 **By Phase:**
 
@@ -48,6 +48,7 @@ Progress: [########..] 84%
 | Phase 06 P02 | 2min | 1 tasks | 1 files |
 | Phase 07 P01 | 2min | 1 tasks | 1 files |
 | Phase 07 P02 | 2min | 2 tasks | 2 files |
+| Phase 08 P02 | 2min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -118,6 +119,8 @@ Recent decisions affecting current work:
 - [Plan 07-02]: NVIDIA settings remain manual checklist only (no registry automation) per locked decision.
 - [Plan 07-02]: DRS restore step positioned last in nvidia-gaming.md (after all Global Settings applied).
 - [Plan 07-02]: Game launcher paths all use D:\Games subfolders for dedicated games drive.
+- [Plan 08-02]: Config restore instructions reference E:\Backups paths matching appdata-backup.json manifest.
+- [Plan 08-02]: Account logins checklist covers cloud-synced apps only -- no file backup needed, just sign-in.
 
 ### Pending Todos
 
@@ -132,5 +135,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 07-01-PLAN.md (Phase 07 complete -- both plans done)
-Resume file: .planning/phases/07-gaming-optimization/07-01-SUMMARY.md
+Stopped at: Completed 08-02-PLAN.md (peripheral, licensed software, and account login checklists)
+Resume file: .planning/phases/08-configuration-backup-and-checklists/08-02-SUMMARY.md

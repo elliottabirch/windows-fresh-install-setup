@@ -101,9 +101,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Manual Steps & Checklists
 
 - [x] **MANL-01**: Repo contains checklist for driver installation with download URLs and install order `[NEW]`
-- [ ] **MANL-02**: Repo contains checklist for peripheral software installation (Logitech G Hub, Razer Synapse, SteelSeries GG, Azeron) with download URLs `[NEW]`
-- [ ] **MANL-03**: Repo contains checklist for licensed software installation (Adobe Creative Cloud, IMatch, Lightroom Classic, darktable) `[NEW]`
-- [ ] **MANL-04**: Repo contains checklist for account logins and sync setup (browser profile, VS Code Settings Sync, Steam, Battle.net, Epic) `[NEW -- dotfiles in windows-dev-setup cover VS Code/git/shell]`
+- [x] **MANL-02**: Repo contains checklist for peripheral software installation (Logitech G Hub, Razer Synapse, SteelSeries GG, Azeron) with download URLs `[NEW]`
+- [x] **MANL-03**: Repo contains checklist for licensed software installation (Adobe Creative Cloud, IMatch, Lightroom Classic, darktable) `[NEW]`
+- [x] **MANL-04**: Repo contains checklist for account logins and sync setup (browser profile, VS Code Settings Sync, Steam, Battle.net, Epic) `[NEW -- dotfiles in windows-dev-setup cover VS Code/git/shell]`
 - [x] **MANL-05**: Repo contains checklist for WoW development prerequisites (Lua runtime, AHK v2, Node.js, Python, C++ build tools) `[NEW]`
 
 ## v2 Requirements
@@ -206,9 +206,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UPDT-02 | Phase 9: Post-Update Remediation | Pending |
 | UPDT-03 | Phase 1: Framework Adaptation | Complete |
 | MANL-01 | Phase 5: Program Installation | Complete |
-| MANL-02 | Phase 8: Configuration Backup and Checklists | Pending |
-| MANL-03 | Phase 8: Configuration Backup and Checklists | Pending |
-| MANL-04 | Phase 8: Configuration Backup and Checklists | Pending |
+| MANL-02 | Phase 8: Configuration Backup and Checklists | Complete |
+| MANL-03 | Phase 8: Configuration Backup and Checklists | Complete |
+| MANL-04 | Phase 8: Configuration Backup and Checklists | Complete |
 | MANL-05 | Phase 5: Program Installation | Complete |
 
 **Coverage:**
