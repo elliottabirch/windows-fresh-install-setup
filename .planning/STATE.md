@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 10: Documentation and extended VM validation -- All plans complete. Project v1 finished.
+**Current focus:** Phase 11: Audit Gap Closure -- Close tech debt from v1.0 milestone audit (WARN bug, remediation drift, checklist overlap, doc fixes).
 
 ## Current Position
 
-Phase: 10 of 10 (Documentation and extended VM validation)
-Plan: 3 of 3 in current phase
-Status: All plans complete -- project v1 finished
-Last activity: 2026-02-25 -- Completed 10-03-PLAN.md
+Phase: 11 of 11 (Audit Gap Closure)
+Plan: 0 of 2 in current phase
+Status: Phase 11 not yet planned
+Last activity: 2026-02-25 -- Phase 11 gap closure added from milestone audit
 
-Progress: [##########] 100%
+Progress: [#########.] 97%
 
 ## Performance Metrics
 
