@@ -77,12 +77,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Gaming Optimization
 
-- [ ] **GAME-01**: Script disables VBS / Memory Integrity (Core Isolation) for 5-15% FPS improvement `[NEW]`
-- [ ] **GAME-02**: Script sets power plan to High Performance and verifies Game Mode is enabled `[NEW]`
-- [ ] **GAME-03**: Script disables unnecessary services (SysMain, DiagTrack, Xbox services when not using Xbox) `[NEW -- DiagTrack partially covered in PRIV-02]`
-- [ ] **GAME-04**: Script applies SystemResponsiveness (10%) and Win32PrioritySeparation (0x26) registry tweaks `[NEW]`
+- [x] **GAME-01**: Script disables VBS / Memory Integrity (Core Isolation) for 5-15% FPS improvement `[NEW]`
+- [x] **GAME-02**: Script sets power plan to High Performance and verifies Game Mode is enabled `[NEW]`
+- [x] **GAME-03**: Script disables unnecessary services (SysMain, DiagTrack, Xbox services when not using Xbox) `[NEW -- DiagTrack partially covered in PRIV-02]`
+- [x] **GAME-04**: Script applies SystemResponsiveness (10%) and Win32PrioritySeparation (0x26) registry tweaks `[NEW]`
 - [x] **GAME-05**: Script or checklist configures NVIDIA Control Panel settings (Power Management, Low Latency Mode, Shader Cache) `[NEW]`
-- [ ] **GAME-06**: Script exports/imports NVIDIA GPU profiles from DRS directory backup `[NEW]`
+- [x] **GAME-06**: Script exports/imports NVIDIA GPU profiles from DRS directory backup `[NEW]`
 - [x] **GAME-07**: Script or checklist re-points game launcher library paths to D: drive (Steam steamapps, Battle.net scan, Epic manifests) `[NEW]`
 
 ### Configuration Management
@@ -191,12 +191,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EDRV-01 | Phase 6: E: Drive Re-Registration | Complete |
 | EDRV-02 | Phase 6: E: Drive Re-Registration | Complete |
 | EDRV-03 | Phase 6: E: Drive Re-Registration | Complete |
-| GAME-01 | Phase 7: Gaming Optimization | Pending |
-| GAME-02 | Phase 7: Gaming Optimization | Pending |
-| GAME-03 | Phase 7: Gaming Optimization | Pending |
-| GAME-04 | Phase 7: Gaming Optimization | Pending |
+| GAME-01 | Phase 7: Gaming Optimization | Complete |
+| GAME-02 | Phase 7: Gaming Optimization | Complete |
+| GAME-03 | Phase 7: Gaming Optimization | Complete |
+| GAME-04 | Phase 7: Gaming Optimization | Complete |
 | GAME-05 | Phase 7: Gaming Optimization | Complete |
-| GAME-06 | Phase 7: Gaming Optimization | Pending |
+| GAME-06 | Phase 7: Gaming Optimization | Complete |
 | GAME-07 | Phase 7: Gaming Optimization | Complete |
 | CONF-01 | Phase 1: Framework Adaptation | Complete |
 | CONF-02 | Phase 8: Configuration Backup and Checklists | Pending |
