@@ -142,11 +142,11 @@ Plans:
   1. Before each change category, the module exports a registry backup (.reg file) that is stored in the repo for rollback reference
   2. A config manifest (JSON) documents known config file paths per application (AppData locations, etc.) and a script restores them from E: drive backup
   3. Checklists exist for peripheral software (Logitech G Hub, Razer Synapse, SteelSeries GG, Azeron), licensed software (Adobe CC, IMatch, Lightroom, darktable), and account logins/sync setup (browser, VS Code, Steam, Battle.net, Epic)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 08-01: TBD
-- [ ] 08-02: TBD
+- [ ] 08-01-PLAN.md -- Implement config-backup.psm1 with registry backup, appdata-backup.json manifest, bidirectional config backup/restore, modules.json update
+- [ ] 08-02-PLAN.md -- Create peripheral software, licensed software, and account logins checklists
 
 ### Phase 9: Post-Update Remediation
 **Goal**: A scheduled task automatically detects when Windows Update has reverted debloating, privacy, or UI changes and re-applies them
