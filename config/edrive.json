@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "base_path": "E:\\Utilities",
+  "apps": [
+    {
+      "name": "Awakened PoE Trade",
+      "path": "Awakened POE Trade",
+      "exe": "Awakened PoE Trade.exe",
+      "flags": ["M", "U"]
+    },
+    {
+      "name": "Cinebench",
+      "path": "Cinebench",
+      "exe": "Cinebench.exe",
+      "flags": ["M", "U"]
+    },
+    {
+      "name": "Core Temp",
+      "path": "Core Temp",
+      "exe": "Core Temp.exe",
+      "flags": ["M", "U", "D"],
+      "fallback": { "url": "https://www.alcpu.com/CoreTemp/" }
+    },
+    {
+      "name": "CSV2QFX",
+      "path": "CSV2QFX",
+      "exe": "CSV2QFX.exe",
+      "flags": ["M", "U"]
+    },
+    {
+      "name": "darktable",
+      "path": "darktable",
+      "exe": "darktable.exe",
+      "flags": ["M", "U"],
+      "fallback": { "winget": "darktable.darktable" }
+    },
+    {
+      "name": "DBeaver",
+      "path": "DBeaver",
+      "exe": "dbeaver.exe",
+      "flags": ["M", "U"],
+      "fallback": { "winget": "DBeaver.DBeaver.Community" }
+    },
+    {
+      "name": "DupeGuru",
+      "path": "DupeGuru",
+      "exe": "dupeguru.exe",
+      "flags": ["M", "U"],
+      "fallback": { "winget": "DupeGuru.DupeGuru" }
+    },
+    {
+      "name": "Exilence Next",
+      "path": "Exilence Next",
+      "exe": "ExilenceNext.exe",
+      "flags": ["M", "U"]
+    },
+    {
+      "name": "FanControl",
+      "path": "FanControl",
+      "exe": "FanControl.exe",
+      "flags": ["M", "U", "S", "D"],
+      "fallback": { "url": "https://getfancontrol.com/" }
+    },
+    {
+      "name": "HWiNFO64",
+      "path": "HWiNFO64",
+      "exe": "HWiNFO64.exe",
+      "flags": ["M", "U", "D"]
+    },
+    {
+      "name": "IMatch",
+      "path": "imatch6",
+      "exe": "IMatch.exe",
+      "flags": ["M", "U"],
+      "fallback": { "url": "https://www.photools.com/imatch/" }
+    },
+    {
+      "name": "LiveSplit",
+      "path": "LiveSplit",
+      "exe": "LiveSplit.exe",
+      "flags": ["M", "U"]
+    },
+    {
+      "name": "MSI Afterburner",
+      "path": "MSI Afterburner",
+      "exe": "MSIAfterburner.exe",
+      "flags": ["M", "U", "D"],
+      "fallback": { "url": "https://www.msi.com/Landing/afterburner/graphics-cards" }
+    },
+    {
+      "name": "OBS Studio",
+      "path": "obs-studio",
+      "exe": "obs64.exe",
+      "flags": ["M", "U"],
+      "fallback": { "url": "https://obsproject.com/download" }
+    },
+    {
+      "name": "Path of Building Community",
+      "path": "Path of Building Community",
+      "exe": "Path of Building.exe",
+      "flags": ["M", "U"]
+    },
+    {
+      "name": "RivaTuner Statistics Server",
+      "path": "RivaTuner Statistics Server",
+      "exe": "RTSS.exe",
+      "flags": ["M", "U", "D"],
+      "fallback": { "url": "https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/" }
+    },
+    {
+      "name": "Creative Sound Blaster Connect 2",
+      "path": "sound_blaster",
+      "exe": "Creative Sound Blaster Connect 2.exe",
+      "flags": ["M", "U"],
+      "fallback": { "url": "https://support.creative.com/Products/ProductDetails.aspx?catID=1&CatName=Sound+Blaster" }
+    }
+  ]
+}
