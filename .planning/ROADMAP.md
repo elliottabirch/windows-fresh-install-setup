@@ -196,7 +196,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 Plans:
 - [x] 10-01-PLAN.md -- Create main README.md and test/EXPECTATIONS.md
 - [x] 10-02-PLAN.md -- Extend validate-setup.ps1 with Phase 5-9 checks, remove -Phase, add JSON output
-- [ ] 10-03-PLAN.md -- Update test/README.md with full testing workflow
+- [x] 10-03-PLAN.md -- Update test/README.md with full testing workflow
 
 ### Phase 11: Audit Gap Closure
 
@@ -211,4 +211,8 @@ Plans:
   4. EDRV-01 and EDRV-03 requirement text amended to match actual implementation
   5. DOC-01..04 appear in REQUIREMENTS.md traceability table
   6. ROADMAP.md progress table shows correct counts/status for all phases
-**Plans:** 0/2 plans
+**Plans:** 2 plans
+
+Plans:
+- [ ] 11-01-PLAN.md -- Fix WARN ValidateSet bug, add 3 missing remediation settings, fix checklist double-prompting
+- [ ] 11-02-PLAN.md -- Amend EDRV-01 and EDRV-03 requirement text in REQUIREMENTS.md
