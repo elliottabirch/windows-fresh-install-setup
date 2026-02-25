@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 6: E: Drive Re-Registration -- In progress. Plan 01 complete (config manifest + deduplication). Plan 02 next (module implementation).
+**Current focus:** Phase 6: E: Drive Re-Registration -- Complete. Both plans done (config manifest + module implementation). Ready for Phase 7.
 
 ## Current Position
 
 Phase: 6 of 9 (E: Drive Re-Registration)
-Plan: 1 of 2 in current phase
-Status: Plan 06-01 complete
-Last activity: 2026-02-25 -- Plan 06-01 complete (edrive.json manifest created, packages.json and manual-installs.md deduplicated)
+Plan: 2 of 2 in current phase
+Status: Phase 06 complete
+Last activity: 2026-02-25 -- Plan 06-02 complete (edrive.psm1 module implemented with all 4 registration types)
 
-Progress: [#######...] 72%
+Progress: [########..] 78%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
+- Total plans completed: 14
 - Average duration: 3 min
-- Total execution time: 0.54 hours
+- Total execution time: 0.57 hours
 
 **By Phase:**
 
@@ -32,7 +32,7 @@ Progress: [#######...] 72%
 | 3. Privacy and Telemetry | 2 | 5 min | 2.5 min |
 | 4. UI and Quality of Life | 3 | 6 min | 2 min |
 | 5. Program Installation | 3 | 7 min | 2.3 min |
-| 6. E: Drive Re-Registration | 1 | 2 min | 2 min |
+| 6. E: Drive Re-Registration | 2 | 4 min | 2 min |
 
 **Recent Trend:**
 - Last 5 plans: 2 min, 2 min, 2 min, 2 min, 2 min
@@ -44,6 +44,7 @@ Progress: [#######...] 72%
 | Phase 05 P02 | 2min | 2 tasks | 3 files |
 | Phase 05 P03 | 3min | 2 tasks | 4 files |
 | Phase 06 P01 | 2min | 2 tasks | 4 files |
+| Phase 06 P02 | 2min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -104,6 +105,8 @@ Recent decisions affecting current work:
 - [Plan 06-01]: U (Uninstall registry) flag added to ALL 17 E: drive apps for Settings > Apps visibility.
 - [Plan 06-01]: VS Code removed from packages.json but NOT added to edrive.json (not in E:\Utilities discovery list).
 - [Plan 06-01]: VLC removed from manual-installs.md per dedup todo even though not in edrive.json active apps.
+- [Plan 06-02]: Flag processing order enforced as D->S->M->U regardless of config array order to prevent WinRing0 quarantine.
+- [Plan 06-02]: Publisher field set to "E: Drive Portable" on all uninstall entries for easy identification in Settings > Apps.
 
 ### Pending Todos
 
@@ -118,5 +121,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 06-01-PLAN.md
-Resume file: .planning/phases/06-e-drive-re-registration/06-01-SUMMARY.md
+Stopped at: Completed 06-02-PLAN.md
+Resume file: .planning/phases/06-e-drive-re-registration/06-02-SUMMARY.md
