@@ -20,7 +20,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 6: E: Drive Re-Registration** - Restore PATH entries, Defender exclusions, and startup entries for portable apps on E: drive
 - [x] **Phase 7: Gaming Optimization** - Disable VBS, set power plan, optimize services, apply performance registry tweaks, configure GPU settings
 - [ ] **Phase 8: Configuration Backup and Checklists** - Per-component registry backups, app config restore from E: drive, manual step checklists
-- [ ] **Phase 9: Post-Update Remediation** - Scheduled task to detect and re-apply changes reverted by Windows Update
+- [x] **Phase 9: Post-Update Remediation** - Scheduled task to detect and re-apply changes reverted by Windows Update
 
 ## Phase Details
 
@@ -158,7 +158,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 09-01-PLAN.md -- Implement remediation.psm1 with check-then-fix functions, CIM event-triggered scheduled task, lockfile debounce, toast notifications, and runner script
+- [x] 09-01-PLAN.md -- Implement remediation.psm1 with check-then-fix functions, CIM event-triggered scheduled task, lockfile debounce, toast notifications, and runner script
 
 ## Progress
 
@@ -177,4 +177,4 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 | 6. E: Drive Re-Registration | 0/? | Not started | - |
 | 7. Gaming Optimization | 2/2 | Complete | 2026-02-25 |
 | 8. Configuration Backup and Checklists | 0/? | Not started | - |
-| 9. Post-Update Remediation | 0/? | Not started | - |
+| 9. Post-Update Remediation | 1/1 | Complete | 2026-02-25 |

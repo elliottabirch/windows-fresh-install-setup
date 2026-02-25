@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 8: Configuration Backup and Checklists -- Phase complete. Config-backup.psm1 module with registry export and AppData restore, plus manual checklists for peripherals, licensed software, and account logins. Ready for Phase 9.
+**Current focus:** Phase 9: Post-Update Remediation -- Phase complete. All 9 phases done. remediation.psm1 with check-then-fix logic, CIM event-triggered scheduled task, BurntToast toast notification, lockfile debounce, JSON Lines logging.
 
 ## Current Position
 
-Phase: 8 of 9 (Configuration Backup and Checklists)
-Plan: 2 of 2 in current phase
-Status: Phase 08 complete
-Last activity: 2026-02-25 -- Plan 08-01 complete (config-backup.psm1 module, appdata-backup.json manifest)
+Phase: 9 of 9 (Post-Update Remediation)
+Plan: 1 of 1 in current phase
+Status: Phase 09 complete -- ALL PHASES DONE
+Last activity: 2026-02-25 -- Plan 09-01 complete (remediation.psm1 with scheduled task, toast, logging)
 
-Progress: [#########.] 90%
+Progress: [##########] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 18
+- Total plans completed: 19
 - Average duration: 3 min
-- Total execution time: 0.69 hours
+- Total execution time: 0.74 hours
 
 **By Phase:**
 
@@ -35,9 +35,10 @@ Progress: [#########.] 90%
 | 6. E: Drive Re-Registration | 2 | 4 min | 2 min |
 | 7. Gaming Optimization | 2 | 4 min | 2 min |
 | 8. Config Backup & Checklists | 2 | 4 min | 2 min |
+| 9. Post-Update Remediation | 1 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min, 2 min, 2 min, 2 min, 2 min
+- Last 5 plans: 2 min, 2 min, 2 min, 2 min, 3 min
 - Trend: stable/improving
 
 *Updated after each plan completion*
@@ -51,6 +52,7 @@ Progress: [#########.] 90%
 | Phase 07 P02 | 2min | 2 tasks | 2 files |
 | Phase 08 P01 | 2min | 1 tasks | 4 files |
 | Phase 08 P02 | 2min | 2 tasks | 3 files |
+| Phase 09 P01 | 3min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -128,6 +130,10 @@ Recent decisions affecting current work:
 - [Plan 08-01]: Excluded cloud-synced apps and portable E: drive apps from manifest -- they restore via cloud login or survive on E: drive.
 - [Plan 08-02]: Config restore instructions reference E:\Backups paths matching appdata-backup.json manifest.
 - [Plan 08-02]: Account logins checklist covers cloud-synced apps only -- no file backup needed, just sign-in.
+- [Plan 09-01]: Inline check lists in remediation.psm1 instead of importing Phase 2/3/4 modules (they do non-remediation work).
+- [Plan 09-01]: Two-task toast architecture: SYSTEM event task writes signal file, user-context logon task shows BurntToast notification.
+- [Plan 09-01]: JSON Lines log with ProgramData fallback always, E:\Backups additionally when available.
+- [Plan 09-01]: SysMain included in service remediation; Xbox services excluded (needed for controllers, less likely reverted).
 
 ### Pending Todos
 
@@ -142,5 +148,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 08-01-PLAN.md (Phase 08 complete -- both plans done)
-Resume file: .planning/phases/08-configuration-backup-and-checklists/08-01-SUMMARY.md
+Stopped at: Completed 09-01-PLAN.md (Phase 09 complete -- ALL PHASES DONE)
+Resume file: .planning/phases/09-post-update-remediation/09-01-SUMMARY.md

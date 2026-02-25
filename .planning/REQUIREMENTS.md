@@ -94,8 +94,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Post-Update Remediation
 
-- [ ] **UPDT-01**: Script or scheduled task detects when Windows Update has reverted debloating/privacy/UI changes `[NEW]`
-- [ ] **UPDT-02**: Remediation re-applies all registry tweaks, service disables, and bloatware removal idempotently `[NEW]`
+- [x] **UPDT-01**: Script or scheduled task detects when Windows Update has reverted debloating/privacy/UI changes `[NEW]`
+- [x] **UPDT-02**: Remediation re-applies all registry tweaks, service disables, and bloatware removal idempotently `[NEW]`
 - [x] **UPDT-03**: All scripts are designed to be idempotent (check current state before applying, safe to re-run) `[EXISTING pattern -- Set-RegistryTweak already idempotent]`
 
 ### Manual Steps & Checklists
@@ -202,8 +202,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONF-02 | Phase 8: Configuration Backup and Checklists | Complete |
 | CONF-03 | Phase 8: Configuration Backup and Checklists | Complete |
 | CONF-04 | Phase 8: Configuration Backup and Checklists | Complete |
-| UPDT-01 | Phase 9: Post-Update Remediation | Pending |
-| UPDT-02 | Phase 9: Post-Update Remediation | Pending |
+| UPDT-01 | Phase 9: Post-Update Remediation | Complete |
+| UPDT-02 | Phase 9: Post-Update Remediation | Complete |
 | UPDT-03 | Phase 1: Framework Adaptation | Complete |
 | MANL-01 | Phase 5: Program Installation | Complete |
 | MANL-02 | Phase 8: Configuration Backup and Checklists | Complete |
