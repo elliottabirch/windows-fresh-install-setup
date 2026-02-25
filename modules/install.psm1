@@ -298,6 +298,75 @@ function Invoke-BulkInstall {
     }
 }
 
+# --- Private: Invoke-ManualChecklists ---
+
+function Invoke-ManualChecklists {
+    <#
+    .SYNOPSIS
+    Discovers checklist markdown files and offers to walk through each one interactively
+    using the Invoke-Checklist.ps1 runner script.
+    #>
+    $checklistDir = Join-Path $PSScriptRoot "..\checklists"
+    $runnerScript = Join-Path $PSScriptRoot "..\scripts\Invoke-Checklist.ps1"
+
+    if (-not (Test-Path $checklistDir)) {
+        Write-Status -Status "SKIP" -Message "Manual checklists" -Detail "No checklists directory found"
+        return
+    }
+
+    if (-not (Test-Path $runnerScript)) {
+        Write-Status -Status "SKIP" -Message "Manual checklists" -Detail "Invoke-Checklist.ps1 not found"
+        return
+    }
+
+    $installChecklists = @("drivers.md", "manual-installs.md", "asus-motherboard.md", "wow-dev-prereqs.md")
+    $checklists = $installChecklists | ForEach-Object {
+        $path = Join-Path $checklistDir $_
+        if (Test-Path $path) { Get-Item $path }
+    } | Where-Object { $null -ne $_ }
+    if ($checklists.Count -eq 0) {
+        Write-Status -Status "SKIP" -Message "Manual checklists" -Detail "No checklist files found"
+        return
+    }
+
+    Write-Host ""
+    Write-Status -Status "INFO" -Message "Manual install checklists available" -Detail "$($checklists.Count) checklist(s)"
+    Write-Host ""
+    Write-Host "  Automated winget installs are done. The following checklists cover" -ForegroundColor Cyan
+    Write-Host "  drivers and programs that need manual download or configuration:" -ForegroundColor Cyan
+    Write-Host ""
+    for ($i = 0; $i -lt $checklists.Count; $i++) {
+        $name = [System.IO.Path]::GetFileNameWithoutExtension($checklists[$i].Name)
+        Write-Host "    $($i + 1). $name" -ForegroundColor White
+    }
+    Write-Host ""
+
+    $response = Read-Host "  Run manual install checklists? (y/n)"
+    if ($response -ne 'y') {
+        Write-Status -Status "SKIP" -Message "Manual checklists" -Detail "User skipped"
+        Write-Host ""
+        Write-Host "  To run later:" -ForegroundColor DarkGray
+        foreach ($cl in $checklists) {
+            Write-Host "    .\scripts\Invoke-Checklist.ps1 -ChecklistPath .\checklists\$($cl.Name)" -ForegroundColor DarkGray
+        }
+        return
+    }
+
+    foreach ($cl in $checklists) {
+        $name = [System.IO.Path]::GetFileNameWithoutExtension($cl.Name)
+        Write-Host ""
+        Write-Status -Status "INFO" -Message "Starting checklist: $name"
+
+        $skipThis = Read-Host "  Run '$name' checklist? (y/s=skip)"
+        if ($skipThis -eq 's') {
+            Write-Status -Status "SKIP" -Message "Checklist: $name"
+            continue
+        }
+
+        & $runnerScript -ChecklistPath $cl.FullName
+    }
+}
+
 # --- Exported: Invoke-Install ---
 
 function Invoke-Install {
@@ -306,45 +375,66 @@ function Invoke-Install {
     Entry point for program installation. Called by the orchestrator.
     Bootstraps WinGet, reads config/packages.json, resolves dependency order,
     and installs all packages sequentially in interactive mode.
+
+    .PARAMETER ChecklistsOnly
+    Skip winget package installation and go straight to manual install checklists.
+    Useful when packages are already installed and you only need the checklists.
     #>
     [CmdletBinding()]
-    param()
+    param(
+        [switch]$ChecklistsOnly
+    )
 
     Write-Status -Status "INFO" -Message "Program Installation" -Detail "Starting..."
 
-    # Step 1: Bootstrap WinGet
-    if (-not (Initialize-WinGet)) {
-        Write-Status -Status "FAIL" -Message "Program Installation" -Detail "Cannot proceed without WinGet"
-        return
+    # If not explicitly set, ask the user
+    if (-not $ChecklistsOnly) {
+        $mode = Read-Host "  Run mode: (a)ll = winget install + checklists, (c)hecklists only? [a]"
+        if ($mode -eq 'c') { $ChecklistsOnly = $true }
     }
 
-    # Step 2: Read package config
-    $config = Get-InstallConfig
-    if ($null -eq $config) { return }
+    if (-not $ChecklistsOnly) {
+        # Step 1: Bootstrap WinGet
+        if (-not (Initialize-WinGet)) {
+            Write-Status -Status "FAIL" -Message "Program Installation" -Detail "Cannot proceed without WinGet"
+            return
+        }
 
-    # Step 3: Extract flat package list from all categories
-    $allPackages = @()
-    foreach ($category in $config.categories) {
-        Write-Status -Status "INFO" -Message "Category: $($category.name)" -Detail "$($category.packages.Count) package(s)"
-        $allPackages += $category.packages
+        # Step 2: Read package config
+        $config = Get-InstallConfig
+        if ($null -eq $config) { return }
+
+        # Step 3: Extract flat package list from all categories
+        $allPackages = @()
+        foreach ($category in $config.categories) {
+            Write-Status -Status "INFO" -Message "Category: $($category.name)" -Detail "$($category.packages.Count) package(s)"
+            $allPackages += $category.packages
+        }
+
+        if ($allPackages.Count -eq 0) {
+            Write-Status -Status "INFO" -Message "No packages configured" -Detail "Add packages to config/packages.json"
+            Write-ModuleSummary "Program Installation"
+            return
+        }
+
+        Write-Status -Status "INFO" -Message "Total packages" -Detail "$($allPackages.Count) to process"
+
+        # Step 4: Resolve topological install order
+        $orderedPackages = Get-InstallOrder -Packages $allPackages
+
+        # Step 5: Install in order with failure tracking
+        $results = Invoke-BulkInstall -OrderedPackages $orderedPackages
+
+        # Step 6: Final summary
+        Write-Status -Status "INFO" -Message "Results" -Detail "Done: $($results.Done), Skip: $($results.Skip), Fail: $($results.Fail), DepSkip: $($results.DepSkip)"
+    }
+    else {
+        Write-Status -Status "SKIP" -Message "WinGet package installation" -Detail "ChecklistsOnly mode"
     }
 
-    if ($allPackages.Count -eq 0) {
-        Write-Status -Status "INFO" -Message "No packages configured" -Detail "Add packages to config/packages.json"
-        Write-ModuleSummary "Program Installation"
-        return
-    }
+    # Step 7: Offer manual install checklists
+    Invoke-ManualChecklists
 
-    Write-Status -Status "INFO" -Message "Total packages" -Detail "$($allPackages.Count) to process"
-
-    # Step 4: Resolve topological install order
-    $orderedPackages = Get-InstallOrder -Packages $allPackages
-
-    # Step 5: Install in order with failure tracking
-    $results = Invoke-BulkInstall -OrderedPackages $orderedPackages
-
-    # Step 6: Final summary
-    Write-Status -Status "INFO" -Message "Results" -Detail "Done: $($results.Done), Skip: $($results.Skip), Fail: $($results.Fail), DepSkip: $($results.DepSkip)"
     Write-ModuleSummary "Program Installation"
 }
 
