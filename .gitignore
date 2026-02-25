@@ -18,6 +18,9 @@ dotfiles/claude/settings.local.json
 # Local backup fallback (when E: drive absent)
 backups/
 
+# Test artifacts (machine-generated)
+test/validation-results.json
+
 # VM artifacts (large binaries)
 *.iso
 *.vhdx

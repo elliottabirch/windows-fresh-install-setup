@@ -8,6 +8,8 @@
     Thin wrapper that copies validate-setup.ps1 into the VM (if not already deployed),
     executes it via Invoke-Command -VMName, and streams results back to the host console.
 
+    Runs all phase checks unconditionally (validate-setup.ps1 no longer accepts a Phase parameter).
+
 .PARAMETER VMName
     Name of the target Hyper-V VM. Default: "FreshInstallTest"
 
@@ -16,9 +18,6 @@
 
 .PARAMETER DestinationPath
     Path inside the VM where the repo was deployed. Default: "C:\FreshInstallSetup"
-
-.PARAMETER Phase
-    Which phase(s) to validate. Default: All
 
 .PARAMETER Detailed
     Show details for passing checks.
@@ -31,7 +30,7 @@
     .\run-validation.ps1 -Credential $cred
 
 .EXAMPLE
-    .\run-validation.ps1 -Credential $cred -Phase Debloat -Detailed
+    .\run-validation.ps1 -Credential $cred -Detailed
 
 .EXAMPLE
     .\run-validation.ps1 -Credential $cred -IdempotencyCheck
@@ -43,9 +42,6 @@ param(
     [PSCredential]$Credential,
 
     [string]$DestinationPath = "C:\FreshInstallSetup",
-
-    [ValidateSet("All", "Framework", "Debloat", "Privacy", "UITweaks")]
-    [string]$Phase = "All",
 
     [switch]$Detailed,
 
@@ -112,7 +108,7 @@ if (-not $exists) {
 
 # --- Build argument string ---
 
-$argList = @("-Phase", $Phase)
+$argList = @()
 if ($Detailed)          { $argList += "-Detailed" }
 if ($IdempotencyCheck)  { $argList += "-IdempotencyCheck" }
 
