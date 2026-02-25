@@ -179,7 +179,7 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 | 8. Configuration Backup and Checklists | 2/2 | Complete | 2026-02-25 |
 | 9. Post-Update Remediation | 1/1 | Complete | 2026-02-25 |
 | 10. Documentation and VM Validation | 3/3 | Complete | 2026-02-25 |
-| 11. Audit Gap Closure | 0/2 | Not started | - |
+| 11. Audit Gap Closure | 1/2 | In Progress|  |
 
 ### Phase 10: Documentation and extended VM validation
 
@@ -211,7 +211,7 @@ Plans:
   4. EDRV-01 and EDRV-03 requirement text amended to match actual implementation
   5. DOC-01..04 appear in REQUIREMENTS.md traceability table
   6. ROADMAP.md progress table shows correct counts/status for all phases
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 11-01-PLAN.md -- Fix WARN ValidateSet bug, add 3 missing remediation settings, fix checklist double-prompting
