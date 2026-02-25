@@ -71,9 +71,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### E: Drive Re-Registration
 
-- [x] **EDRV-01**: Script restores PATH environment variable entries for all E:\Utilities programs from a config manifest `[NEW]`
+- [x] **EDRV-01**: Script creates Start Menu shortcuts for all E:\Utilities programs from a config manifest (changed from PATH entries per user decision during Phase 6 discovery) `[NEW]`
 - [x] **EDRV-02**: Script adds Windows Defender exclusions for flagged E:\Utilities programs (FanControl/Winring0, etc.) `[NEW]`
-- [x] **EDRV-03**: Script creates startup entries (registry Run keys or Task Scheduler) for E:\Utilities programs that need auto-start (FanControl, HWiNFO, MSI Afterburner, RTSS) `[NEW]`
+- [x] **EDRV-03**: Script creates startup entries (registry Run keys) for E:\Utilities programs that need auto-start (FanControl only per user discovery -- other apps use their own auto-start mechanisms) `[NEW]`
 
 ### Gaming Optimization
 
