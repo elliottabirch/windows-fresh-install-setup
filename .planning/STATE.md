@@ -11,15 +11,15 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 
 Phase: 11 of 11 (Audit Gap Closure)
 Plan: 2 of 2 in current phase
-Status: Phase 11 plan 02 complete
-Last activity: 2026-02-25 -- Amended EDRV-01 and EDRV-03 requirement text
+Status: Phase 11 complete (all plans)
+Last activity: 2026-02-25 -- Completed 11-01 code fixes (WARN, remediation, checklists)
 
-Progress: [#########.] 97%
+Progress: [##########] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 22
+- Total plans completed: 24
 - Average duration: 3 min
 - Total execution time: 0.85 hours
 
@@ -56,6 +56,7 @@ Progress: [#########.] 97%
 | Phase 10 P01 | 3min | 2 tasks | 2 files |
 | Phase 10 P02 | 5min | 2 tasks | 3 files |
 | Phase 10 P03 | 1min | 1 tasks | 1 files |
+| Phase 11 P01 | 1min | 2 tasks | 3 files |
 | Phase 11 P02 | 1min | 1 tasks | 1 files |
 
 ## Accumulated Context
@@ -145,6 +146,9 @@ Recent decisions affecting current work:
 - [Plan 10-02]: Registry backup checks fall back from repo backups/ to E:\Backups\Registry
 - [Plan 10-03]: Deploy section uses Option A/B pattern instead of messy fallback text
 - [Plan 10-03]: EXPECTATIONS.md referenced in both Phase 6 notes and standalone Expected Results section for discoverability
+- [Plan 11-01]: WARN color uses DarkYellow (PowerShell's amber/orange), no counter increment (informational like INFO)
+- [Plan 11-01]: Start_TrackDocs/Start_TrackProgs in Repair-UISettings as separate startTrackingKeys section
+- [Plan 11-01]: Explicit checklist arrays in install.psm1 instead of wildcard discovery to prevent double-prompting
 
 ### Pending Todos
 
@@ -163,5 +167,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 11-02-PLAN.md -- EDRV-01 and EDRV-03 requirement text amended
-Resume file: .planning/phases/11-audit-gap-closure/11-02-SUMMARY.md
+Stopped at: Completed 11-01-PLAN.md -- WARN status, remediation coverage, checklist scoping
+Resume file: .planning/phases/11-audit-gap-closure/11-01-SUMMARY.md
