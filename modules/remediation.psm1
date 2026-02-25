@@ -308,6 +308,7 @@ function Repair-ContentDelivery {
     $additionalKeys = @(
         @{ Path = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"; Name = "Start_IrisRecommendations"; Value = 0; Desc = "Start menu Iris recommendations" }
         @{ Path = "HKCU:\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement"; Name = "ScoobeSystemSettingEnabled"; Value = 0; Desc = "Finish setting up suggestions" }
+        @{ Path = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested"; Name = "Enabled"; Value = 0; Desc = "Suggested notifications toast disabled" }
     )
 
     foreach ($key in $additionalKeys) {
@@ -375,7 +376,20 @@ function Repair-UISettings {
         @{ Path = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Search"; Name = "SearchboxTaskbarMode"; Value = 1; Desc = "Search icon only" }
     )
 
+    # --- Start menu tracking (from debloat.psm1 and privacy.psm1) ---
+    $startTrackingKeys = @(
+        @{ Path = $explorerAdvancedPath; Name = "Start_TrackDocs"; Value = 0; Desc = "Recently opened items in Start" }
+        @{ Path = $explorerAdvancedPath; Name = "Start_TrackProgs"; Value = 0; Desc = "App launch tracking" }
+    )
+
     foreach ($key in $taskbarKeys) {
+        if (-not (Test-RegistryValue -Path $key.Path -Name $key.Name -ExpectedValue $key.Value)) {
+            Set-RegistryTweak -Path $key.Path -Name $key.Name -Value $key.Value -Description "Remediate: $($key.Desc)"
+            $remediated += $key.Name
+        }
+    }
+
+    foreach ($key in $startTrackingKeys) {
         if (-not (Test-RegistryValue -Path $key.Path -Name $key.Name -ExpectedValue $key.Value)) {
             Set-RegistryTweak -Path $key.Path -Name $key.Name -Value $key.Value -Description "Remediate: $($key.Desc)"
             $remediated += $key.Name

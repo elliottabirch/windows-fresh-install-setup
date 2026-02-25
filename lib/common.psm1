@@ -30,7 +30,7 @@ function Write-Status {
     #>
     param(
         [Parameter(Mandatory)]
-        [ValidateSet("DONE","SKIP","FAIL","INFO","RUN")]
+        [ValidateSet("DONE","SKIP","FAIL","INFO","RUN","WARN")]
         [string]$Status,
 
         [Parameter(Mandatory)]
@@ -45,6 +45,7 @@ function Write-Status {
         FAIL = "Red"
         INFO = "Cyan"
         RUN  = "White"
+        WARN = "DarkYellow"
     }
 
     $color = $colors[$Status]
