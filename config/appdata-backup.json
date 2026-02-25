@@ -64,6 +64,27 @@
             "backup_dir": "Parsec",
             "type": "directory",
             "notes": "config.json"
+        },
+        {
+            "name": "Azeron Software",
+            "source": "%APPDATA%\\azeron-software-v1",
+            "backup_dir": "Azeron",
+            "type": "directory",
+            "notes": "store.db (profiles/keybinds), Preferences, Local Storage. Logs and cache are included but small."
+        },
+        {
+            "name": "Overwolf Settings",
+            "source": "%LOCALAPPDATA%\\Overwolf\\Settings",
+            "backup_dir": "Overwolf\\Settings",
+            "type": "directory",
+            "notes": "7 XML settings files (accounts, general, media, browser places, cache, stats)"
+        },
+        {
+            "name": "CurseForge Data",
+            "source": "%LOCALAPPDATA%\\Overwolf\\Curse",
+            "backup_dir": "Overwolf\\Curse",
+            "type": "directory",
+            "notes": "GameInstances (addon lists per game), database. FileCache (249MB) is included but regenerates."
         }
     ]
 }
