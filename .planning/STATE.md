@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 10: Documentation and extended VM validation -- Plan 01 complete. Next: extend validate-setup.ps1 for Phases 5-9, update test/README.md with full testing workflow.
+**Current focus:** Phase 10: Documentation and extended VM validation -- Plan 02 complete. Next: update test/README.md with full testing workflow.
 
 ## Current Position
 
 Phase: 10 of 10 (Documentation and extended VM validation)
-Plan: 1 of 3 in current phase
-Status: Plan 10-01 complete (README.md + test/EXPECTATIONS.md)
-Last activity: 2026-02-25 -- Completed 10-01-PLAN.md
+Plan: 2 of 3 in current phase
+Status: Plan 10-02 complete (validate-setup.ps1 Phase 5-9 extension)
+Last activity: 2026-02-25 -- Completed 10-02-PLAN.md
 
-Progress: [#########.] 97%
+Progress: [#########.] 98%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 19
+- Total plans completed: 21
 - Average duration: 3 min
-- Total execution time: 0.74 hours
+- Total execution time: 0.83 hours
 
 **By Phase:**
 
@@ -38,7 +38,7 @@ Progress: [#########.] 97%
 | 9. Post-Update Remediation | 1 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min, 2 min, 2 min, 2 min, 3 min
+- Last 5 plans: 2 min, 2 min, 3 min, 3 min, 5 min
 - Trend: stable/improving
 
 *Updated after each plan completion*
@@ -54,6 +54,7 @@ Progress: [#########.] 97%
 | Phase 08 P02 | 2min | 2 tasks | 3 files |
 | Phase 09 P01 | 3min | 2 tasks | 2 files |
 | Phase 10 P01 | 3min | 2 tasks | 2 files |
+| Phase 10 P02 | 5min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -136,6 +137,10 @@ Recent decisions affecting current work:
 - [Plan 09-01]: JSON Lines log with ProgramData fallback always, E:\Backups additionally when available.
 - [Plan 09-01]: SysMain included in service remediation; Xbox services excluded (needed for controllers, less likely reverted).
 - [Phase 10]: Run-all mode documented as menu option 0, not -RunAll flag (parameter does not exist in setup.ps1)
+- [Plan 10-02]: Phase 6 checks gate on E:\Utilities presence -- SKIP all when absent (VM-safe)
+- [Plan 10-02]: ConvertTo-Json -Depth 3 explicit for PowerShell 5.1 compatibility
+- [Plan 10-02]: Representative WinGet checks use exact IDs from packages.json (Chrome, Steam, 1Password, GitHub CLI)
+- [Plan 10-02]: Registry backup checks fall back from repo backups/ to E:\Backups\Registry
 
 ### Pending Todos
 
@@ -154,5 +159,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 10-01-PLAN.md
-Resume file: .planning/phases/10-documentation-and-extended-vm-validation/10-01-SUMMARY.md
+Stopped at: Completed 10-02-PLAN.md
+Resume file: .planning/phases/10-documentation-and-extended-vm-validation/10-02-SUMMARY.md
