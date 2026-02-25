@@ -88,9 +88,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Configuration Management
 
 - [x] **CONF-01**: Script creates automatic system restore point before any modifications begin `[EXISTING]`
-- [ ] **CONF-02**: Script exports per-component registry backup before each change category (stored in repo) `[NEW]`
-- [ ] **CONF-03**: Repo contains app config backup/restore manifest listing known config file paths per application (AppData, etc.) `[NEW]`
-- [ ] **CONF-04**: Script restores application configs from backup location on E: drive `[NEW]`
+- [x] **CONF-02**: Script exports per-component registry backup before each change category (stored in repo) `[NEW]`
+- [x] **CONF-03**: Repo contains app config backup/restore manifest listing known config file paths per application (AppData, etc.) `[NEW]`
+- [x] **CONF-04**: Script restores application configs from backup location on E: drive `[NEW]`
 
 ### Post-Update Remediation
 
@@ -199,9 +199,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GAME-06 | Phase 7: Gaming Optimization | Complete |
 | GAME-07 | Phase 7: Gaming Optimization | Complete |
 | CONF-01 | Phase 1: Framework Adaptation | Complete |
-| CONF-02 | Phase 8: Configuration Backup and Checklists | Pending |
-| CONF-03 | Phase 8: Configuration Backup and Checklists | Pending |
-| CONF-04 | Phase 8: Configuration Backup and Checklists | Pending |
+| CONF-02 | Phase 8: Configuration Backup and Checklists | Complete |
+| CONF-03 | Phase 8: Configuration Backup and Checklists | Complete |
+| CONF-04 | Phase 8: Configuration Backup and Checklists | Complete |
 | UPDT-01 | Phase 9: Post-Update Remediation | Pending |
 | UPDT-02 | Phase 9: Post-Update Remediation | Pending |
 | UPDT-03 | Phase 1: Framework Adaptation | Complete |

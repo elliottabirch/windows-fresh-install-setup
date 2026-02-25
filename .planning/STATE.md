@@ -11,17 +11,17 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 
 Phase: 8 of 9 (Configuration Backup and Checklists)
 Plan: 2 of 2 in current phase
-Status: Plan 08-02 complete
-Last activity: 2026-02-25 -- Plan 08-02 complete (peripheral, licensed software, and account login checklists)
+Status: Phase 08 complete
+Last activity: 2026-02-25 -- Plan 08-01 complete (config-backup.psm1 module, appdata-backup.json manifest)
 
 Progress: [#########.] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 17
+- Total plans completed: 18
 - Average duration: 3 min
-- Total execution time: 0.66 hours
+- Total execution time: 0.69 hours
 
 **By Phase:**
 
@@ -34,6 +34,7 @@ Progress: [#########.] 90%
 | 5. Program Installation | 3 | 7 min | 2.3 min |
 | 6. E: Drive Re-Registration | 2 | 4 min | 2 min |
 | 7. Gaming Optimization | 2 | 4 min | 2 min |
+| 8. Config Backup & Checklists | 2 | 4 min | 2 min |
 
 **Recent Trend:**
 - Last 5 plans: 2 min, 2 min, 2 min, 2 min, 2 min
@@ -48,6 +49,7 @@ Progress: [#########.] 90%
 | Phase 06 P02 | 2min | 1 tasks | 1 files |
 | Phase 07 P01 | 2min | 1 tasks | 1 files |
 | Phase 07 P02 | 2min | 2 tasks | 2 files |
+| Phase 08 P01 | 2min | 1 tasks | 4 files |
 | Phase 08 P02 | 2min | 2 tasks | 3 files |
 
 ## Accumulated Context
@@ -119,6 +121,11 @@ Recent decisions affecting current work:
 - [Plan 07-02]: NVIDIA settings remain manual checklist only (no registry automation) per locked decision.
 - [Plan 07-02]: DRS restore step positioned last in nvidia-gaming.md (after all Global Settings applied).
 - [Plan 07-02]: Game launcher paths all use D:\Games subfolders for dedicated games drive.
+- [Plan 08-01]: Registry backup uses reg.exe export for 3 specific hives (HKCU, HKLM\SOFTWARE, HKLM\SYSTEM\CurrentControlSet) with E: drive primary and repo backups/ fallback.
+- [Plan 08-01]: AppData manifest uses %APPDATA%/%LOCALAPPDATA% environment variable tokens expanded at runtime -- never hardcodes usernames.
+- [Plan 08-01]: Invoke-ConfigBackup runs RESTORE direction on fresh install; Backup-AppData is standalone for pre-reinstall capture.
+- [Plan 08-01]: Config-backup module runs first in orchestrator (order 5) to capture clean registry state before debloat/privacy/UI changes.
+- [Plan 08-01]: Excluded cloud-synced apps and portable E: drive apps from manifest -- they restore via cloud login or survive on E: drive.
 - [Plan 08-02]: Config restore instructions reference E:\Backups paths matching appdata-backup.json manifest.
 - [Plan 08-02]: Account logins checklist covers cloud-synced apps only -- no file backup needed, just sign-in.
 
@@ -135,5 +142,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 08-02-PLAN.md (peripheral, licensed software, and account login checklists)
-Resume file: .planning/phases/08-configuration-backup-and-checklists/08-02-SUMMARY.md
+Stopped at: Completed 08-01-PLAN.md (Phase 08 complete -- both plans done)
+Resume file: .planning/phases/08-configuration-backup-and-checklists/08-01-SUMMARY.md
