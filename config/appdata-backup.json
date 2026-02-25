@@ -1,0 +1,69 @@
+{
+    "version": 1,
+    "backup_root": "E:\\Backups",
+    "apps": [
+        {
+            "name": "OBS Studio",
+            "source": "%APPDATA%\\obs-studio",
+            "backup_dir": "OBS Studio",
+            "type": "directory",
+            "notes": "Profiles, scenes, plugins, global.ini"
+        },
+        {
+            "name": "darktable",
+            "source": "%LOCALAPPDATA%\\darktable",
+            "backup_dir": "darktable",
+            "type": "directory",
+            "notes": "Database (library.db, data.db), presets, styles, darktablerc"
+        },
+        {
+            "name": "IMatch 6",
+            "source": "%APPDATA%\\photools.com\\IMatch6",
+            "backup_dir": "IMatch6",
+            "type": "directory",
+            "notes": "Settings database, presets, templates"
+        },
+        {
+            "name": "Lightroom Classic",
+            "source": "%APPDATA%\\Adobe\\Lightroom",
+            "backup_dir": "Lightroom",
+            "type": "directory",
+            "notes": "Preferences, develop presets, templates"
+        },
+        {
+            "name": "Adobe CameraRaw",
+            "source": "%APPDATA%\\Adobe\\CameraRaw",
+            "backup_dir": "CameraRaw",
+            "type": "directory",
+            "notes": "Shared Camera Raw settings/presets for Lightroom + Photoshop"
+        },
+        {
+            "name": "Logitech G Hub",
+            "source": "%LOCALAPPDATA%\\LGHUB",
+            "backup_dir": "LGHUB",
+            "type": "directory",
+            "notes": "settings.db, settings.json, profiles"
+        },
+        {
+            "name": "SteelSeries GG",
+            "source": "%LOCALAPPDATA%\\SteelSeries\\GG",
+            "backup_dir": "SteelSeries GG",
+            "type": "directory",
+            "notes": "App config, PRISM profiles"
+        },
+        {
+            "name": "Quicken",
+            "source": "%APPDATA%\\Quicken",
+            "backup_dir": "Quicken",
+            "type": "directory",
+            "notes": "QUSER.INI and config subdirectory"
+        },
+        {
+            "name": "Parsec",
+            "source": "%APPDATA%\\Parsec",
+            "backup_dir": "Parsec",
+            "type": "directory",
+            "notes": "config.json"
+        }
+    ]
+}

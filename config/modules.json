@@ -72,11 +72,11 @@
             "name": "Configuration Backup & Restore",
             "group": "Configuration",
             "phase": 8,
-            "order": 70,
-            "depends": ["install"],
+            "order": 5,
+            "depends": [],
             "script": "modules/config-backup.psm1",
             "function": "Invoke-ConfigBackup",
-            "requiresAdmin": false
+            "requiresAdmin": true
         },
         {
             "id": "remediation",

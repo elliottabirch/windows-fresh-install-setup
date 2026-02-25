@@ -15,6 +15,9 @@ Desktop.ini
 # Claude Code local settings (not portable)
 dotfiles/claude/settings.local.json
 
+# Local backup fallback (when E: drive absent)
+backups/
+
 # VM artifacts (large binaries)
 *.iso
 *.vhdx
