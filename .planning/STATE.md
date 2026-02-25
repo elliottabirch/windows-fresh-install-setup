@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 6: E: Drive Re-Registration -- Complete. Both plans done (config manifest + module implementation). Ready for Phase 7.
+**Current focus:** Phase 7: Gaming Optimization -- Complete. Both plans done (gaming.psm1 module + NVIDIA/launcher checklists). Ready for Phase 8.
 
 ## Current Position
 
-Phase: 6 of 9 (E: Drive Re-Registration)
+Phase: 7 of 9 (Gaming Optimization)
 Plan: 2 of 2 in current phase
-Status: Phase 06 complete
-Last activity: 2026-02-25 -- Plan 06-02 complete (edrive.psm1 module implemented with all 4 registration types)
+Status: Phase 07 complete
+Last activity: 2026-02-25 -- Plan 07-02 complete (NVIDIA gaming checklist + game launcher library path checklist)
 
-Progress: [########..] 78%
+Progress: [########..] 83%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 16
 - Average duration: 3 min
-- Total execution time: 0.57 hours
+- Total execution time: 0.63 hours
 
 **By Phase:**
 
@@ -33,6 +33,7 @@ Progress: [########..] 78%
 | 4. UI and Quality of Life | 3 | 6 min | 2 min |
 | 5. Program Installation | 3 | 7 min | 2.3 min |
 | 6. E: Drive Re-Registration | 2 | 4 min | 2 min |
+| 7. Gaming Optimization | 2 | 4 min | 2 min |
 
 **Recent Trend:**
 - Last 5 plans: 2 min, 2 min, 2 min, 2 min, 2 min
@@ -45,6 +46,8 @@ Progress: [########..] 78%
 | Phase 05 P03 | 3min | 2 tasks | 4 files |
 | Phase 06 P01 | 2min | 2 tasks | 4 files |
 | Phase 06 P02 | 2min | 1 tasks | 1 files |
+| Phase 07 P01 | 2min | 1 tasks | 1 files |
+| Phase 07 P02 | 2min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -107,6 +110,14 @@ Recent decisions affecting current work:
 - [Plan 06-01]: VLC removed from manual-installs.md per dedup todo even though not in edrive.json active apps.
 - [Plan 06-02]: Flag processing order enforced as D->S->M->U regardless of config array order to prevent WinRing0 quarantine.
 - [Plan 06-02]: Publisher field set to "E: Drive Portable" on all uninstall entries for easy identification in Settings > Apps.
+- [Plan 07-01]: VBS/HVCI disabled via registry only -- no bcdedit hypervisorlaunchtype off to preserve WSL2/Hyper-V/Docker.
+- [Plan 07-01]: DiagTrack excluded from gaming service disables -- already handled by privacy.psm1 (PRIV-02).
+- [Plan 07-01]: Restore-NvidiaDRS exported but NOT called in Invoke-Gaming -- nvidia-gaming.md checklist instructs DRS restore after driver install.
+- [Plan 07-01]: DRS backup path hardcoded to E:\Backups\NVIDIA\Drs -- single machine, no config variability.
+- [Plan 07-01]: Checklist trigger targets only nvidia-gaming.md and game-launchers.md (not all checklists in directory).
+- [Plan 07-02]: NVIDIA settings remain manual checklist only (no registry automation) per locked decision.
+- [Plan 07-02]: DRS restore step positioned last in nvidia-gaming.md (after all Global Settings applied).
+- [Plan 07-02]: Game launcher paths all use D:\Games subfolders for dedicated games drive.
 
 ### Pending Todos
 
@@ -116,10 +127,10 @@ Recent decisions affecting current work:
 
 - Phase 4: Classic context menu 24H2 deprecation documented with dated comment (works as of 2026-02, no alternative).
 - Phase 6: E:\Utilities app manifest created (edrive.json). Exe filenames are best-known conventions; user may need to verify/correct when populating real E: drive.
-- Phase 7: NVIDIA Control Panel settings cannot be automated via native PowerShell. May become checklist item.
+- Phase 7: NVIDIA Control Panel settings resolved as interactive checklist (nvidia-gaming.md) -- not automatable via PowerShell.
 
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 06-02-PLAN.md
-Resume file: .planning/phases/06-e-drive-re-registration/06-02-SUMMARY.md
+Stopped at: Completed 07-01-PLAN.md (Phase 07 complete -- both plans done)
+Resume file: .planning/phases/07-gaming-optimization/07-01-SUMMARY.md

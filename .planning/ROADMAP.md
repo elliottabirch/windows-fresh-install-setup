@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: UI and Quality of Life** - Restore classic context menu, clean up Explorer/Start/Taskbar, suppress Edge annoyances, set dark mode
 - [ ] **Phase 5: Program Installation** - Bootstrap winget, bulk install C: drive programs, create driver and dev prerequisite checklists
 - [ ] **Phase 6: E: Drive Re-Registration** - Restore PATH entries, Defender exclusions, and startup entries for portable apps on E: drive
-- [ ] **Phase 7: Gaming Optimization** - Disable VBS, set power plan, optimize services, apply performance registry tweaks, configure GPU settings
+- [x] **Phase 7: Gaming Optimization** - Disable VBS, set power plan, optimize services, apply performance registry tweaks, configure GPU settings
 - [ ] **Phase 8: Configuration Backup and Checklists** - Per-component registry backups, app config restore from E: drive, manual step checklists
 - [ ] **Phase 9: Post-Update Remediation** - Scheduled task to detect and re-apply changes reverted by Windows Update
 
@@ -131,8 +131,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 07-01-PLAN.md -- Implement gaming.psm1 with scriptable Windows tweaks (VBS/HVCI, power plan, services, registry), DRS backup/restore, and checklist trigger
-- [ ] 07-02-PLAN.md -- Create NVIDIA Control Panel checklist and game launcher library path checklist
+- [x] 07-01-PLAN.md -- Implement gaming.psm1 with scriptable Windows tweaks (VBS/HVCI, power plan, services, registry), DRS backup/restore, and checklist trigger
+- [x] 07-02-PLAN.md -- Create NVIDIA Control Panel checklist and game launcher library path checklist
 
 ### Phase 8: Configuration Backup and Checklists
 **Goal**: Application configurations are restored from E: drive backups, and comprehensive checklists cover all manual steps that cannot be automated
@@ -175,6 +175,6 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 | 4. UI and Quality of Life | 0/3 | Complete    | 2026-02-24 |
 | 5. Program Installation | 2/3 | In Progress|  |
 | 6. E: Drive Re-Registration | 0/? | Not started | - |
-| 7. Gaming Optimization | 0/? | Not started | - |
+| 7. Gaming Optimization | 2/2 | Complete | 2026-02-25 |
 | 8. Configuration Backup and Checklists | 0/? | Not started | - |
 | 9. Post-Update Remediation | 0/? | Not started | - |
