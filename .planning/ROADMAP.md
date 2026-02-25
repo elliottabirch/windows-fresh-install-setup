@@ -128,11 +128,11 @@ Plans:
   3. SysMain service is disabled and non-essential Xbox services are disabled (without breaking Xbox Game Bar)
   4. NVIDIA Control Panel shows power management set to Prefer Maximum Performance, Low Latency Mode enabled, and shader cache is on (via script or documented checklist)
   5. Steam, Battle.net, and Epic Games library paths point to D: drive game folders
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 07-01: TBD
-- [ ] 07-02: TBD
+- [ ] 07-01-PLAN.md -- Implement gaming.psm1 with scriptable Windows tweaks (VBS/HVCI, power plan, services, registry), DRS backup/restore, and checklist trigger
+- [ ] 07-02-PLAN.md -- Create NVIDIA Control Panel checklist and game launcher library path checklist
 
 ### Phase 8: Configuration Backup and Checklists
 **Goal**: Application configurations are restored from E: drive backups, and comprehensive checklists cover all manual steps that cannot be automated
