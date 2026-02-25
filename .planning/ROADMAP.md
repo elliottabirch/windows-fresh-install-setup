@@ -16,10 +16,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Debloating** - Remove preinstalled bloatware, Copilot, Widgets, Cortana, Bing, OneDrive, and silent app installs
 - [x] **Phase 3: Privacy and Telemetry** - Disable telemetry collection, tracking services, advertising ID, and telemetry scheduled tasks
 - [x] **Phase 4: UI and Quality of Life** - Restore classic context menu, clean up Explorer/Start/Taskbar, suppress Edge annoyances, set dark mode
-- [ ] **Phase 5: Program Installation** - Bootstrap winget, bulk install C: drive programs, create driver and dev prerequisite checklists
-- [ ] **Phase 6: E: Drive Re-Registration** - Restore PATH entries, Defender exclusions, and startup entries for portable apps on E: drive
+- [x] **Phase 5: Program Installation** - Bootstrap winget, bulk install C: drive programs, create driver and dev prerequisite checklists
+- [x] **Phase 6: E: Drive Re-Registration** - Restore PATH entries, Defender exclusions, and startup entries for portable apps on E: drive
 - [x] **Phase 7: Gaming Optimization** - Disable VBS, set power plan, optimize services, apply performance registry tweaks, configure GPU settings
-- [ ] **Phase 8: Configuration Backup and Checklists** - Per-component registry backups, app config restore from E: drive, manual step checklists
+- [x] **Phase 8: Configuration Backup and Checklists** - Per-component registry backups, app config restore from E: drive, manual step checklists
 - [x] **Phase 9: Post-Update Remediation** - Scheduled task to detect and re-apply changes reverted by Windows Update
 
 ## Phase Details
@@ -115,8 +115,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 06-01-PLAN.md -- Create config/edrive.json with all 17 active apps and deduplicate packages.json/manual-installs.md
-- [ ] 06-02-PLAN.md -- Implement edrive.psm1 with Start Menu shortcuts, startup entries, Defender exclusions, uninstall entries, and fallback reporting
+- [x] 06-01-PLAN.md -- Create config/edrive.json with all 17 active apps and deduplicate packages.json/manual-installs.md
+- [x] 06-02-PLAN.md -- Implement edrive.psm1 with Start Menu shortcuts, startup entries, Defender exclusions, uninstall entries, and fallback reporting
 
 ### Phase 7: Gaming Optimization
 **Goal**: The system is tuned for gaming performance with only evidence-based optimizations applied, and GPU settings are restored from backup
@@ -145,8 +145,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 08-01-PLAN.md -- Implement config-backup.psm1 with registry backup, appdata-backup.json manifest, bidirectional config backup/restore, modules.json update
-- [ ] 08-02-PLAN.md -- Create peripheral software, licensed software, and account logins checklists
+- [x] 08-01-PLAN.md -- Implement config-backup.psm1 with registry backup, appdata-backup.json manifest, bidirectional config backup/restore, modules.json update
+- [x] 08-02-PLAN.md -- Create peripheral software, licensed software, and account logins checklists
 
 ### Phase 9: Post-Update Remediation
 **Goal**: A scheduled task automatically detects when Windows Update has reverted debloating, privacy, or UI changes and re-applies them
@@ -169,15 +169,17 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Framework Adaptation | 2/2 | Complete    | 2026-02-23 |
-| 2. Debloating | 2/2 | Complete    | 2026-02-24 |
+| 1. Framework Adaptation | 2/2 | Complete | 2026-02-23 |
+| 2. Debloating | 2/2 | Complete | 2026-02-24 |
 | 3. Privacy and Telemetry | 2/2 | Complete | 2026-02-24 |
-| 4. UI and Quality of Life | 0/3 | Complete    | 2026-02-24 |
-| 5. Program Installation | 2/3 | In Progress|  |
-| 6. E: Drive Re-Registration | 0/? | Not started | - |
+| 4. UI and Quality of Life | 3/3 | Complete | 2026-02-24 |
+| 5. Program Installation | 3/3 | Complete | 2026-02-24 |
+| 6. E: Drive Re-Registration | 2/2 | Complete | 2026-02-24 |
 | 7. Gaming Optimization | 2/2 | Complete | 2026-02-25 |
-| 8. Configuration Backup and Checklists | 0/? | Not started | - |
+| 8. Configuration Backup and Checklists | 2/2 | Complete | 2026-02-25 |
 | 9. Post-Update Remediation | 1/1 | Complete | 2026-02-25 |
+| 10. Documentation and VM Validation | 3/3 | Complete | 2026-02-25 |
+| 11. Audit Gap Closure | 0/2 | Not started | - |
 
 ### Phase 10: Documentation and extended VM validation
 
@@ -195,3 +197,18 @@ Plans:
 - [x] 10-01-PLAN.md -- Create main README.md and test/EXPECTATIONS.md
 - [x] 10-02-PLAN.md -- Extend validate-setup.ps1 with Phase 5-9 checks, remove -Phase, add JSON output
 - [ ] 10-03-PLAN.md -- Update test/README.md with full testing workflow
+
+### Phase 11: Audit Gap Closure
+
+**Goal:** Close all tech debt identified by v1.0 milestone audit — fix latent WARN bug, complete remediation coverage, eliminate checklist double-prompting, and synchronize requirement documentation
+**Depends on:** Phase 10
+**Requirements:** FRMW-03 (fix), UPDT-02 (fix), MANL-01 (fix), MANL-05 (fix), DOC-01, DOC-02, DOC-03, DOC-04
+**Gap Closure:** Closes gaps from v1.0 milestone audit
+**Success Criteria** (what must be TRUE):
+  1. Write-Status accepts WARN as a valid status (lib/common.psm1 ValidateSet includes WARN)
+  2. Remediation module checks Start_TrackDocs, Start_TrackProgs, and SystemToast.Suggested\Enabled for reversion
+  3. install.psm1 Invoke-ManualChecklists targets only install-specific checklists (drivers, manual-installs, asus-motherboard, wow-dev-prereqs) — no double-prompting in Run-All mode
+  4. EDRV-01 and EDRV-03 requirement text amended to match actual implementation
+  5. DOC-01..04 appear in REQUIREMENTS.md traceability table
+  6. ROADMAP.md progress table shows correct counts/status for all phases
+**Plans:** 0/2 plans

@@ -106,6 +106,13 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **MANL-04**: Repo contains checklist for account logins and sync setup (browser profile, VS Code Settings Sync, Steam, Battle.net, Epic) `[NEW -- dotfiles in windows-dev-setup cover VS Code/git/shell]`
 - [x] **MANL-05**: Repo contains checklist for WoW development prerequisites (Lua runtime, AHK v2, Node.js, Python, C++ build tools) `[NEW]`
 
+### Documentation
+
+- [x] **DOC-01**: README.md exists at repo root as concise personal reference with overview, prerequisites, quick start, module table, config files, checklists, test VM reference, and architecture sections `[NEW]`
+- [x] **DOC-02**: validate-setup.ps1 covers all 9 phases with JSON output, no -Phase parameter, and 25-30 Phase 5-9 checks `[NEW]`
+- [x] **DOC-03**: test/EXPECTATIONS.md documents expected SKIP/DONE behavior for every module on a Hyper-V test VM `[NEW]`
+- [x] **DOC-04**: test/README.md has full end-to-end testing workflow with Phase 5-9 notes and remediation trigger test `[NEW]`
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -210,12 +217,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MANL-03 | Phase 8: Configuration Backup and Checklists | Complete |
 | MANL-04 | Phase 8: Configuration Backup and Checklists | Complete |
 | MANL-05 | Phase 5: Program Installation | Complete |
+| DOC-01 | Phase 10: Documentation and VM Validation | Complete |
+| DOC-02 | Phase 10: Documentation and VM Validation | Complete |
+| DOC-03 | Phase 10: Documentation and VM Validation | Complete |
+| DOC-04 | Phase 10: Documentation and VM Validation | Complete |
 
 **Coverage:**
-- v1 requirements: 58 total (21 existing/extend, 37 new)
-- Mapped to phases: 58
+- v1 requirements: 62 total (21 existing/extend, 41 new)
+- Mapped to phases: 62
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-22*
-*Last updated: 2026-02-22 -- traceability updated during roadmap creation*
+*Last updated: 2026-02-25 -- DOC-01..04 added, Phase 11 gap closure phase created*
