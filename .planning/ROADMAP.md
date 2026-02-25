@@ -181,9 +181,17 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 
 ### Phase 10: Documentation and extended VM validation
 
-**Goal:** [To be planned]
+**Goal:** Main README.md exists as concise personal reference, validate-setup.ps1 covers all 9 phases with JSON output, and test documentation covers full end-to-end VM workflow
 **Depends on:** Phase 9
-**Plans:** 0 plans
+**Requirements:** DOC-01, DOC-02, DOC-03, DOC-04
+**Success Criteria** (what must be TRUE):
+  1. README.md at repo root documents all commands, module execution order, config files, checklists, and architecture
+  2. validate-setup.ps1 runs all phase checks unconditionally (no -Phase parameter) with 25-30 new checks for Phases 5-9
+  3. test/EXPECTATIONS.md documents expected SKIP/DONE behavior for every module on a Hyper-V test VM
+  4. test/README.md has full end-to-end testing workflow with Phase 5-9 notes and remediation trigger test
+**Plans:** 3 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 10 to break down)
+- [ ] 10-01-PLAN.md -- Create main README.md and test/EXPECTATIONS.md
+- [ ] 10-02-PLAN.md -- Extend validate-setup.ps1 with Phase 5-9 checks, remove -Phase, add JSON output
+- [ ] 10-03-PLAN.md -- Update test/README.md with full testing workflow
