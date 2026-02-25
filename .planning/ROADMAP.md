@@ -112,11 +112,11 @@ Plans:
   1. After running the module, typing any E:\Utilities program name (e.g., `code`, `vlc`, `obs64`) in a terminal launches the correct executable from E: drive
   2. Windows Defender does not flag FanControl or other known false-positive programs from E:\Utilities during normal operation
   3. FanControl, HWiNFO, MSI Afterburner, and RTSS start automatically on boot without manual intervention
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
+- [ ] 06-01-PLAN.md -- Create config/edrive.json with all 17 active apps and deduplicate packages.json/manual-installs.md
+- [ ] 06-02-PLAN.md -- Implement edrive.psm1 with Start Menu shortcuts, startup entries, Defender exclusions, uninstall entries, and fallback reporting
 
 ### Phase 7: Gaming Optimization
 **Goal**: The system is tuned for gaming performance with only evidence-based optimizations applied, and GPU settings are restored from backup
