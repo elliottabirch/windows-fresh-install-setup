@@ -8,6 +8,8 @@ files:
   - .planning/phases/06-e-drive-re-registration/edrive-discovery.md
 ---
 
+**Completed:** 2026-02-25 (Phase 06, Plan 01, Task 2)
+
 ## Problem
 
 During Phase 6 discussion, we identified ~18 programs that overlap between E:\Utilities (portable apps) and the winget packages / manual-installs checklist. The decision was to use E: drive versions for these apps and remove them from the automated install pipeline. Without this cleanup, fresh installs would install winget copies of apps that already exist on E:.

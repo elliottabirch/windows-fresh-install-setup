@@ -14,10 +14,6 @@
       "name": "Dev Tools",
       "packages": [
         {
-          "id": "Microsoft.VisualStudioCode",
-          "name": "Visual Studio Code"
-        },
-        {
           "id": "Microsoft.VisualStudio.2022.Community",
           "name": "Visual Studio Community 2022"
         },
@@ -30,10 +26,6 @@
         {
           "id": "GitHub.cli",
           "name": "GitHub CLI"
-        },
-        {
-          "id": "DBeaver.DBeaver.Community",
-          "name": "DBeaver Community"
         },
         {
           "id": "Microsoft.PowerShell.Preview",
@@ -90,14 +82,6 @@
         {
           "id": "Adobe.CreativeCloud",
           "name": "Adobe Creative Cloud"
-        },
-        {
-          "id": "darktable.darktable",
-          "name": "darktable"
-        },
-        {
-          "id": "DupeGuru.DupeGuru",
-          "name": "dupeGuru"
         }
       ]
     },
