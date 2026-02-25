@@ -103,6 +103,7 @@ Recent decisions affecting current work:
 ### Pending Todos
 
 1. **Set up Hyper-V test VM for script validation** — Test Phases 1-4 on a clean Windows 11 24H2 install before running on live machines. (`.planning/todos/pending/2026-02-24-set-up-hyper-v-test-vm-for-script-validation.md`)
+2. **Deduplicate E: drive apps from winget and checklists** — Remove 4 packages from packages.json and 8 entries from manual-installs.md that overlap with E:\Utilities. Add fallback mechanism for when E: drive is absent. (`.planning/todos/pending/2026-02-25-deduplicate-e-drive-apps-from-winget-and-checklists.md`)
 
 ### Blockers/Concerns
 
