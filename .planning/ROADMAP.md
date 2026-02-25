@@ -155,10 +155,10 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. After a Windows cumulative update, a scheduled task triggers and re-applies all registry tweaks, service disables, and bloatware removal without manual intervention
   2. The remediation script is idempotent -- running it when nothing has been reverted produces no errors and no unnecessary changes
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 09-01: TBD
+- [ ] 09-01-PLAN.md -- Implement remediation.psm1 with check-then-fix functions, CIM event-triggered scheduled task, lockfile debounce, toast notifications, and runner script
 
 ## Progress
 
