@@ -1,6 +1,6 @@
-# Hyper-V Test VM Infrastructure
+# Hyper-V Test VM Infrastructure -- End-to-End Validation of Phases 1-9
 
-Test the fresh-install setup scripts in an isolated Hyper-V VM before running on real hardware.
+Test the fresh-install setup scripts in an isolated Hyper-V VM before running on real hardware. Covers all 9 phases: framework, debloat, privacy, UI tweaks, program installation, E: drive, gaming, config backup, and remediation.
 
 ## Prerequisites
 
@@ -44,17 +44,17 @@ $cred = Get-Credential   # VM's local admin credentials
 .\test\deploy-to-vm.ps1 -Credential $cred -Snapshot
 ```
 
-run from host:
-```powershell
-  Invoke-Command -VMName "FreshInstallTest" -Credential $cred -ScriptBlock {
-      Set-ExecutionPolicy Bypass -Scope Process -Force
-      cd C:\FreshInstallSetup
-      .\setup.ps1
-  }
-```
-OR IF THAT DOESTN WORK TRY
+**Option A: PowerShell Direct (preferred)**
 
-Then connect to the VM and run setup:
+```powershell
+Invoke-Command -VMName "FreshInstallTest" -Credential $cred -ScriptBlock {
+    Set-ExecutionPolicy Bypass -Scope Process -Force
+    cd C:\FreshInstallSetup
+    .\setup.ps1
+}
+```
+
+**Option B: Interactive via vmconnect (fallback)**
 
 ```powershell
 vmconnect localhost "FreshInstallTest"
@@ -64,14 +64,15 @@ cd C:\FreshInstallSetup
 # Select option 0 (Run All)
 ```
 
+> Setup takes 20-40 minutes on VM (mostly WinGet installs in Phase 5).
+
 ### 5. Validate
 
 ```powershell
-
-      .\test\run-validation.ps1 -Credential $cred -Detailed
-
-
+.\test\run-validation.ps1 -Credential $cred -Detailed
 ```
+
+Results are also saved to `test/validation-results.json` inside the VM for tracking.
 
 ### 6. Save post-setup state
 
@@ -102,6 +103,64 @@ vmconnect localhost "FreshInstallTest"
 .\test\run-validation.ps1 -Credential $cred -IdempotencyCheck
 ```
 
+## Phase-Specific Notes
+
+### Phase 5: Program Installation
+
+- WinGet bootstrap runs automatically if needed
+- Package installs take 15-30 minutes on VM
+- Some packages may prompt for restarts (Visual Studio)
+- Validation checks 4 representative packages from different categories
+
+### Phase 6: E: Drive
+
+- All checks SKIP on VM (no E: drive)
+- This validates graceful degradation
+- See [EXPECTATIONS.md](EXPECTATIONS.md) for full SKIP/DONE breakdown
+
+### Phase 7: Gaming
+
+- VBS/HVCI registry changes apply but have no real effect on VM (no VBS in VM)
+- Power plan and service changes work normally
+- NVIDIA DRS backup/restore SKIPs (no GPU driver)
+
+### Phase 8: Config Backup
+
+- Registry backup works (creates .reg files in backups/Registry/)
+- AppData restore SKIPs (no E:\Backups on VM)
+
+### Phase 9: Remediation
+
+- Scheduled tasks register successfully
+- See "Remediation Trigger Test" section for manual trigger validation
+
+## Remediation Trigger Test
+
+```powershell
+# Inside VM (or via Invoke-Command):
+
+# 1. Clear any previous lockfile
+Remove-Item "$env:ProgramData\FreshInstallSetup\remediation.lock" -ErrorAction SilentlyContinue
+
+# 2. Manually trigger remediation task
+Start-ScheduledTask -TaskName "FreshInstallSetup-Remediation"
+
+# 3. Wait for completion
+Start-Sleep -Seconds 15
+
+# 4. Check log output
+Get-Content "$env:ProgramData\FreshInstallSetup\remediation.log" -Tail 10
+
+# 5. Verify signal file was created (triggers toast task)
+Test-Path "$env:ProgramData\FreshInstallSetup\remediation-signal.txt"
+```
+
+This tests the full remediation pipeline (check-then-fix, logging, signal file) without needing a real Windows Update. The event trigger is standard Windows Task Scheduler infrastructure -- testing it would be testing Microsoft, not our code.
+
+## Expected Results
+
+See [EXPECTATIONS.md](EXPECTATIONS.md) for per-module expected SKIP/DONE behavior on the test VM. Compare validation output against these expectations to distinguish real failures from expected SKIPs (e.g., all E: drive checks should SKIP on VM).
+
 ## Scripts Reference
 
 | Script | Runs on | Purpose |
@@ -110,17 +169,15 @@ vmconnect localhost "FreshInstallTest"
 | `deploy-to-vm.ps1` | Host | Copies repo into VM via PowerShell Direct |
 | `validate-setup.ps1` | VM (or via `run-validation.ps1`) | Data-driven PASS/FAIL validation of all phases |
 | `run-validation.ps1` | Host | Runs validation inside VM via PowerShell Direct |
+| `validation-results.json` | VM (generated) | JSON summary of validation results (machine-generated, gitignored) |
 
 ### validate-setup.ps1 Options
 
 ```powershell
-# Validate specific phase
-.\validate-setup.ps1 -Phase Debloat
-
 # Show details for all checks (not just failures)
 .\validate-setup.ps1 -Detailed
 
-# Validate all phases with idempotency header
+# Validate with idempotency header
 .\validate-setup.ps1 -IdempotencyCheck
 ```
 
