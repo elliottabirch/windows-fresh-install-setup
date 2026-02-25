@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** After running the setup scripts on a fresh Windows install, the machine is 90% functional -- programs installed, bloat removed, settings applied -- with a clear checklist for the remaining manual steps.
-**Current focus:** Phase 9: Post-Update Remediation -- Phase complete. All 9 phases done. remediation.psm1 with check-then-fix logic, CIM event-triggered scheduled task, BurntToast toast notification, lockfile debounce, JSON Lines logging.
+**Current focus:** Phase 10: Documentation and extended VM validation -- Not yet planned. Create main README.md, extend validate-setup.ps1 for Phases 5-9, update test/README.md with full testing workflow.
 
 ## Current Position
 
-Phase: 9 of 9 (Post-Update Remediation)
-Plan: 1 of 1 in current phase
-Status: Phase 09 complete -- ALL PHASES DONE
-Last activity: 2026-02-25 -- Plan 09-01 complete (remediation.psm1 with scheduled task, toast, logging)
+Phase: 10 of 10 (Documentation and extended VM validation)
+Plan: 0 of ? in current phase
+Status: Phase 10 not yet planned
+Last activity: 2026-02-25 -- Phase 10 added to roadmap
 
-Progress: [##########] 100%
+Progress: [#########.] 95%
 
 ## Performance Metrics
 
@@ -138,6 +138,10 @@ Recent decisions affecting current work:
 ### Pending Todos
 
 1. **Set up Hyper-V test VM for script validation** — Test Phases 1-4 on a clean Windows 11 24H2 install before running on live machines. (`.planning/todos/pending/2026-02-24-set-up-hyper-v-test-vm-for-script-validation.md`)
+
+### Roadmap Evolution
+
+- Phase 10 added: Documentation and extended VM validation
 
 ### Blockers/Concerns
 

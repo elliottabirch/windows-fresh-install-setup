@@ -178,3 +178,12 @@ Note: Phases 2 and 3 are independent of each other (both depend only on Phase 1)
 | 7. Gaming Optimization | 2/2 | Complete | 2026-02-25 |
 | 8. Configuration Backup and Checklists | 0/? | Not started | - |
 | 9. Post-Update Remediation | 1/1 | Complete | 2026-02-25 |
+
+### Phase 10: Documentation and extended VM validation
+
+**Goal:** [To be planned]
+**Depends on:** Phase 9
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 10 to break down)
