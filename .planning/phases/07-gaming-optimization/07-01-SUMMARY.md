@@ -71,7 +71,7 @@ Each task was committed atomically:
 
 1. **Task 1: Implement gaming.psm1 registry tweaks, service disables, and power plan** - `ea951de` (feat)
 
-**Plan metadata:** [pending] (docs: complete plan)
+**Plan metadata:** `9bc38e5` (docs: complete plan)
 
 ## Files Created/Modified
 - `modules/gaming.psm1` - Full gaming optimization module: 8 functions (6 private + 2 exported), handles VBS/HVCI, power plan, Game Mode, service disables, registry tweaks, DRS backup/restore, checklist trigger

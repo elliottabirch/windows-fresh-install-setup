@@ -30,7 +30,7 @@ function Write-StepHeader {
     param([string]$StepNumber, [string]$StepName)
     Write-Host ""
     Write-Host ("=" * 70) -ForegroundColor DarkGray
-    Write-Host "  Step $StepNumber: $StepName" -ForegroundColor Cyan
+    Write-Host "  Step ${StepNumber}: $StepName" -ForegroundColor Cyan
     Write-Host ("=" * 70) -ForegroundColor DarkGray
 }
 
