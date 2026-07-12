@@ -1,4 +1,13 @@
-# Windows Fresh Install Setup
+# Windows Fresh Install Setup — DEPRECATED
+
+> **This repository is deprecated and archived (read-only).**
+>
+> Its contents were imported, with full history, into the **homelab monorepo**
+> under [`fresh-install/`](https://github.com/elliottabirch/homelab/tree/master/fresh-install).
+> All further changes happen there — this repo is no longer maintained and must
+> not be committed to. Local clone: `~/code/homelab` / `C:\code\homelab`.
+
+---
 
 Automated Windows 11 post-install configuration. Strips bloatware, disables telemetry, applies UI preferences, installs programs, re-registers E: drive portable apps, tunes gaming performance, and defends changes against Windows Update.
 
